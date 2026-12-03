@@ -24,6 +24,8 @@ class BlackForestLabsAdapter(ImageAdapter):
     async_result = True
     poll_attempts = 12
     poll_delay_seconds = 1.0
+    # One FLUX job returns one image.
+    one_image_per_call = True
 
     def endpoint(self, model: str, base_url: str | None = None) -> str:
         base = (base_url or self.spec.base_url).rstrip("/")

@@ -45,11 +45,13 @@ class GoogleImageAdapter(ImageAdapter):
     def payload(self, request: ImageRequest) -> dict[str, Any]:
         options = request.options or {}
         if self._is_gemini(request.model):
+            width, height = aspect_pair(request.aspect_ratio)
             return {
                 "contents": [{"role": "user", "parts": [{"text": request.prompt}]}],
                 "generationConfig": {
                     "responseModalities": ["TEXT", "IMAGE"],
                     "candidateCount": max(1, min(4, request.count)),
+                    "imageConfig": {"aspectRatio": f"{width}:{height}"},
                 },
             }
         width, height = aspect_pair(request.aspect_ratio)

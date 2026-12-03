@@ -1792,11 +1792,12 @@ body.image-mode .mode-switch-button[data-mode="image"] { font-weight: 600; }
 .aspect-button.is-active { border-color: var(--accent); background: var(--accent-soft); }
 .aspect-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .aspect-shape { display: block; background: var(--text-muted); border-radius: 1px; }
-.aspect-shape[data-aspect="square"] { width: 16px; height: 16px; }
-.aspect-shape[data-aspect="landscape"] { width: 22px; height: 14px; }
-.aspect-shape[data-aspect="portrait"] { width: 14px; height: 22px; }
-.aspect-shape[data-aspect="wide"] { width: 26px; height: 11px; }
-.aspect-shape[data-aspect="tall"] { width: 11px; height: 26px; }
+.aspect-button.is-active .aspect-shape { background: var(--accent); }
+.aspect-shape[data-aspect="1:1"] { width: 16px; height: 16px; }
+.aspect-shape[data-aspect="16:9"] { width: 22px; height: 14px; }
+.aspect-shape[data-aspect="9:16"] { width: 14px; height: 22px; }
+.aspect-shape[data-aspect="4:3"] { width: 26px; height: 11px; }
+.aspect-shape[data-aspect="3:4"] { width: 11px; height: 26px; }
 .seed-row { display: flex; gap: var(--sp-2); }
 .seed-row .input { flex: 1; }
 

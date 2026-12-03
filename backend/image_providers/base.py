@@ -119,6 +119,9 @@ class ImageAdapter:
     async_result = False
     poll_attempts = 10
     poll_delay_seconds = 1.0
+    # True when one provider call can only ever return one image, so the
+    # service repeats the call to satisfy the requested count.
+    one_image_per_call = False
 
     def endpoint(self, model: str, base_url: str | None = None) -> str:
         base = (base_url or self.spec.base_url).rstrip("/")

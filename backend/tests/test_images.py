@@ -221,6 +221,59 @@ def test_stability_uses_form_fields(client, upstream, public_urls):
     assert "json" not in call
 
 
+def test_stability_count_repeats_the_call_with_stepped_seeds(client, upstream, public_urls):
+    fake = upstream(FakeResponse(json_body={"image": b64(WEBP), "seed": 12}))
+    response = post_image(
+        client,
+        image_payload(provider="stability", model="core", aspect_ratio="3:4", count=3, seed=10),
+    )
+    assert response.status_code == 200
+    assert len(response.json()["images"]) == 3
+    posts = [call for call in fake.calls if call["method"] == "POST"]
+    assert len(posts) == 3
+    assert [call["files"]["seed"][1] for call in posts] == ["10", "11", "12"]
+    assert all(call["files"]["aspect_ratio"][1] == "3:4" for call in posts)
+
+
+def test_openai_count_stays_in_one_call(client, upstream, public_urls):
+    fake = upstream(FakeResponse(json_body={"data": [{"b64_json": b64(PNG)}]}))
+    response = post_image(
+        client, image_payload(provider="openai", model="gpt-image-1", count=3)
+    )
+    assert response.status_code == 200
+    assert len(fake.calls) == 1
+    assert fake.calls[0]["json"]["n"] == 3
+
+
+def test_google_gemini_image_sends_aspect_ratio_and_count(client, upstream, public_urls):
+    fake = upstream(
+        json_body={
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {"inlineData": {"mimeType": "image/png", "data": b64(PNG)}},
+                        ]
+                    }
+                }
+            ]
+        }
+    )
+    response = post_image(
+        client,
+        image_payload(
+            provider="google",
+            model="gemini-2.5-flash-image",
+            aspect_ratio="16:9",
+            count=2,
+        ),
+    )
+    assert response.status_code == 200
+    config = fake.calls[0]["json"]["generationConfig"]
+    assert config["candidateCount"] == 2
+    assert config["imageConfig"]["aspectRatio"] == "16:9"
+
+
 def test_together_and_openrouter_shapes(client, upstream, public_urls):
     for provider, host in (
         ("together", "api.together.xyz"),
@@ -276,6 +329,40 @@ def test_bfl_polls_the_job_url(client, upstream, public_urls, monkeypatch):
     assert response.json()["images"][0]["seed"] == 4
     methods = [call["method"] for call in fake.calls]
     assert methods == ["POST", "GET", "GET", "GET"]
+
+
+def test_bfl_count_repeats_each_job(client, upstream, public_urls, monkeypatch):
+    monkeypatch.setattr(IMAGE_ADAPTERS["bfl"], "poll_delay_seconds", 0)
+    # Calls run per job first; the finished images are downloaded afterwards,
+    # so the byte responses come last.
+    job = lambda job_id, sample: [
+        FakeResponse(
+            json_body={
+                "id": job_id,
+                "status": "Pending",
+                "polling_url": f"https://api.bfl.ai/v1/get_result?id={job_id}",
+            }
+        ),
+        FakeResponse(json_body={"status": "Pending"}),
+        FakeResponse(
+            json_body={"status": "Ready", "result": {"sample": sample, "seed": 4}}
+        ),
+    ]
+    download = FakeResponse(body=PNG, headers={"content-type": "image/png"})
+    fake = upstream(
+        responses=job("job-1", "https://fal.media/bfl-1.png")
+        + job("job-2", "https://fal.media/bfl-2.png")
+        + [download, download]
+    )
+    response = post_image(
+        client, image_payload(provider="bfl", model="flux-pro-1.1", count=2)
+    )
+    assert response.status_code == 200, response.text
+    assert len(response.json()["images"]) == 2
+    methods = [call["method"] for call in fake.calls]
+    assert methods == ["POST", "GET", "GET", "POST", "GET", "GET", "GET", "GET"]
+    urls = [call["url"] for call in fake.calls]
+    assert urls[-2:] == ["https://fal.media/bfl-1.png", "https://fal.media/bfl-2.png"]
 
 
 def test_custom_image_endpoint_keeps_the_base_url(client, upstream, public_urls):

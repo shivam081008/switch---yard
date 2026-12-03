@@ -12,13 +12,14 @@ from __future__ import annotations
 import asyncio
 import base64
 import ipaddress
+from dataclasses import replace
 from typing import Any, Mapping
 
 import httpx
 
 from . import http_client
 from .config import Settings
-from .image_providers.base import ImageAdapter, ImageRequest, RawImage
+from .image_providers.base import MAX_IMAGES, ImageAdapter, ImageRequest, RawImage
 from .providers.base import (
     UpstreamFailure,
     classify_exception,
@@ -208,6 +209,88 @@ def _usage_dict(adapter: ImageAdapter, headers: Mapping[str, str]) -> dict[str, 
     return data
 
 
+async def _generate_once(
+    client: Any,
+    adapter: ImageAdapter,
+    request: ImageRequest,
+    url: str,
+    headers: dict[str, str],
+    extensions: Mapping[str, Any],
+) -> tuple[list[RawImage], dict[str, Any] | None]:
+    """One provider call, including polling for async adapters."""
+    payload = adapter.payload(request)
+    kwargs: dict[str, Any] = {"headers": headers, "extensions": extensions}
+    if adapter.multipart:
+        kwargs["files"] = _form_fields(payload)
+    else:
+        kwargs["json"] = payload
+    try:
+        response = await client.post(url, **kwargs)
+    except httpx.HTTPError as exc:
+        raise classify_exception(exc) from exc
+
+    if response.status_code >= 300:
+        raw = await response.aread()
+        raise classify_status(
+            response.status_code,
+            raw[:4000].decode("utf-8", "replace"),
+            _retry_after(response),
+        )
+    usage = _usage_dict(adapter, response.headers)
+    body = response.json()
+    if not isinstance(body, dict):
+        raise UpstreamFailure(
+            "request_error", "The provider sent a response that could not be read."
+        )
+    error = body.get("error")
+    if error:
+        message = ""
+        if isinstance(error, Mapping):
+            message = str(error.get("message") or error.get("code") or "")
+        elif isinstance(error, str):
+            message = error
+        failure = classify_status(400, message)
+        raise failure
+
+    if adapter.async_result:
+        images = adapter.parse_poll(body)
+        polling = adapter.polling_url(body)
+        polls = 0
+        while images is None and polls < adapter.poll_attempts:
+            if not polling:
+                raise UpstreamFailure(
+                    "request_error", "The provider did not return a result address."
+                )
+            poll_url, poll_host, poll_extensions = _pinned_url(polling)
+            await asyncio.sleep(adapter.poll_delay_seconds)
+            try:
+                polled = await client.get(
+                    poll_url,
+                    headers={**poll_host, "Accept": "application/json"},
+                    extensions=poll_extensions,
+                )
+            except httpx.HTTPError as exc:
+                raise classify_exception(exc) from exc
+            if polled.status_code >= 300:
+                raise classify_status(polled.status_code, "")
+            body = polled.json()
+            if not isinstance(body, dict):
+                raise UpstreamFailure(
+                    "request_error", "The provider sent a result that could not be read."
+                )
+            images = adapter.parse_poll(body)
+            polls += 1
+        if images is None:
+            raise UpstreamFailure(
+                "request_error", "The provider did not finish the image in time."
+            )
+    else:
+        images = adapter.parse(body)
+    if not images:
+        raise UpstreamFailure("request_error", "The provider returned no image.")
+    return images, usage
+
+
 async def generate_images(
     settings: Settings,
     adapter: ImageAdapter,
@@ -215,7 +298,11 @@ async def generate_images(
     *,
     key: str,
 ) -> dict[str, Any]:
-    """Run one image call and return normalised, browser safe results."""
+    """Run the image request and return normalised, browser safe results.
+
+    Adapters that return one image per call are called once per requested
+    image; the rest receive the count in a single call.
+    """
     if not key or not key.strip():
         raise UpstreamFailure("key_rejected", "No API key was sent with this request.")
     if not request.model.strip():
@@ -224,76 +311,21 @@ async def generate_images(
     url, host_header, extensions = _prepare_target(adapter, request.model, request.base_url)
     headers = adapter.headers(key.strip())
     headers.update(host_header)
-    payload = adapter.payload(request)
+    wanted = max(1, min(MAX_IMAGES, request.count))
+    repetitions = wanted if adapter.one_image_per_call else 1
     client = http_client.build_client(settings)
     try:
-        kwargs: dict[str, Any] = {"headers": headers, "extensions": extensions}
-        if adapter.multipart:
-            kwargs["files"] = _form_fields(payload)
-        else:
-            kwargs["json"] = payload
-        try:
-            response = await client.post(url, **kwargs)
-        except httpx.HTTPError as exc:
-            raise classify_exception(exc) from exc
-
-        if response.status_code >= 300:
-            raw = await response.aread()
-            raise classify_status(
-                response.status_code,
-                raw[:4000].decode("utf-8", "replace"),
-                _retry_after(response),
+        images: list[RawImage] = []
+        usage = None
+        for index in range(repetitions):
+            call_request = request
+            if adapter.one_image_per_call and request.seed is not None:
+                # One seed per image, or every repeat would be identical.
+                call_request = replace(request, seed=request.seed + index)
+            call_images, usage = await _generate_once(
+                client, adapter, call_request, url, headers, extensions
             )
-        usage = _usage_dict(adapter, response.headers)
-        body = response.json()
-        if not isinstance(body, dict):
-            raise UpstreamFailure(
-                "request_error", "The provider sent a response that could not be read."
-            )
-        error = body.get("error")
-        if error:
-            message = ""
-            if isinstance(error, Mapping):
-                message = str(error.get("message") or error.get("code") or "")
-            elif isinstance(error, str):
-                message = error
-            failure = classify_status(400, message)
-            raise failure
-
-        if adapter.async_result:
-            images = adapter.parse_poll(body)
-            polling = adapter.polling_url(body)
-            polls = 0
-            while images is None and polls < adapter.poll_attempts:
-                if not polling:
-                    raise UpstreamFailure(
-                        "request_error", "The provider did not return a result address."
-                    )
-                poll_url, poll_host, poll_extensions = _pinned_url(polling)
-                await asyncio.sleep(adapter.poll_delay_seconds)
-                try:
-                    polled = await client.get(
-                        poll_url,
-                        headers={**poll_host, "Accept": "application/json"},
-                        extensions=poll_extensions,
-                    )
-                except httpx.HTTPError as exc:
-                    raise classify_exception(exc) from exc
-                if polled.status_code >= 300:
-                    raise classify_status(polled.status_code, "")
-                body = polled.json()
-                if not isinstance(body, dict):
-                    raise UpstreamFailure(
-                        "request_error", "The provider sent a result that could not be read."
-                    )
-                images = adapter.parse_poll(body)
-                polls += 1
-            if images is None:
-                raise UpstreamFailure(
-                    "request_error", "The provider did not finish the image in time."
-                )
-        else:
-            images = adapter.parse(body)
+            images.extend(call_images)
     finally:
         closer = getattr(client, "aclose", None)
         if closer is not None:

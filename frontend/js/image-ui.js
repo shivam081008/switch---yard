@@ -61,11 +61,11 @@ export function buildModeSwitch({ mode = "text", onChange } = {}) {
   };
 }
 
-function aspectControls({ options, spec, update }) {
+function aspectControls({ getOptions, spec, update }) {
   if (!supports(spec, "aspect_ratio") && !supports(spec, "size")) return null;
   const group = el("div", { class: "aspect-group", role: "group", "aria-label": t("image.options.aspect") });
   for (const preset of ASPECT_PRESETS) {
-    const active = options.aspectRatio === preset.id;
+    const active = getOptions().aspectRatio === preset.id;
     const button = el(
       "button",
       {
@@ -77,7 +77,13 @@ function aspectControls({ options, spec, update }) {
       [el("span", { class: "aspect-shape", "data-aspect": preset.id, "aria-hidden": "true" })]
     );
     button.addEventListener("click", () => {
-      const next = normalizeImageOptions({ ...options, aspectRatio: preset.id, size: preset.size });
+      // Read the live options: building from the snapshot taken when the
+      // panel was created would silently reset count, seed and the rest.
+      const next = normalizeImageOptions({
+        ...getOptions(),
+        aspectRatio: preset.id,
+        size: preset.size,
+      });
       update(next);
       for (const sibling of group.querySelectorAll(".aspect-button")) {
         sibling.classList.remove("is-active");
@@ -85,7 +91,7 @@ function aspectControls({ options, spec, update }) {
       }
       button.classList.add("is-active");
       button.setAttribute("aria-pressed", "true");
-      const sizeInput = group.parentElement.querySelector(".image-size-input");
+      const sizeInput = group.closest("#image-options-panel")?.querySelector(".image-size-input");
       if (sizeInput) sizeInput.value = next.size;
     });
     group.append(button);
@@ -109,7 +115,7 @@ export function buildOptionsPanel({ entry, options, onChange, onReset } = {}) {
     onChange(value);
   };
 
-  const aspects = aspectControls({ options: value, spec, update });
+  const aspects = aspectControls({ getOptions: () => value, spec, update });
   if (aspects) body.append(el("div", { class: "field" }, [
     el("span", { class: "label", text: t("image.options.aspect") }),
     aspects,

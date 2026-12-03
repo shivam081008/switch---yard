@@ -19,6 +19,8 @@ class StabilityImageAdapter(ImageAdapter):
         supports=("negative_prompt", "aspect_ratio", "seed", "count"),
     )
     multipart = True
+    # The stable-image endpoint generates one image per call.
+    one_image_per_call = True
 
     def endpoint(self, model: str, base_url: str | None = None) -> str:
         base = (base_url or self.spec.base_url).rstrip("/")
