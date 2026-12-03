@@ -22,6 +22,7 @@ import { normalizeSeenHints } from "./hints.js";
 import { clampVolume } from "./notifications.js";
 import { clampSidebarWidth } from "./sidebar.js";
 import { normalizeDetails } from "./details.js";
+import { normalizeUsageRates, normalizeSpendAlert } from "./usage-history.js";
 import { clampThreshold, loadQuotas } from "./usage.js";
 import { normalizeImageOptions } from "./image-options.js";
 
@@ -185,6 +186,8 @@ export function defaultSettings() {
     imageMaxBytes: APP_CONFIG.maxImageBytes,
     embedImageMetadata: false,
     snapshotsIncludeImages: false,
+    usageRates: {},
+    spendAlertUsd: 0,
   };
 }
 
@@ -457,6 +460,8 @@ export function normalizeSettings(raw) {
       typeof source.snapshotsIncludeImages === "boolean"
         ? source.snapshotsIncludeImages
         : defaults.snapshotsIncludeImages,
+    usageRates: normalizeUsageRates(source.usageRates),
+    spendAlertUsd: normalizeSpendAlert(source.spendAlertUsd),
   };
 }
 
@@ -1198,6 +1203,8 @@ function safeSettingsForExport(settings) {
     imageMaxBytes: normalized.imageMaxBytes,
     embedImageMetadata: normalized.embedImageMetadata,
     snapshotsIncludeImages: normalized.snapshotsIncludeImages,
+    usageRates: JSON.parse(JSON.stringify(normalized.usageRates)),
+    spendAlertUsd: normalized.spendAlertUsd,
   };
 }
 

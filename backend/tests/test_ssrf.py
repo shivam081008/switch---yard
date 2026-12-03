@@ -108,6 +108,33 @@ def test_redirects_are_never_followed_in_the_client():
         asyncio.run(client.aclose())
 
 
+def test_client_ignores_environment_proxies(monkeypatch):
+    """Ambient proxy variables must not route pinned calls through a
+    proxy, and a bracketed IPv6 literal in NO_PROXY must not crash
+    client construction (httpx turns "[::1]" into the unparseable mount
+    pattern "all://*[::1]")."""
+    for name in (
+        "HTTP_PROXY",
+        "HTTPS_PROXY",
+        "ALL_PROXY",
+        "http_proxy",
+        "https_proxy",
+        "all_proxy",
+    ):
+        monkeypatch.setenv(name, "http://proxy.example.invalid:3128")
+    monkeypatch.setenv("NO_PROXY", "localhost,127.0.0.1,::1,[::1]")
+    monkeypatch.setenv("no_proxy", "localhost,127.0.0.1,::1,[::1]")
+    settings = load_settings()
+    client = http_client.build_client(settings)
+    try:
+        assert client.follow_redirects is False
+        assert client.trust_env is False
+    finally:
+        import asyncio
+
+        asyncio.run(client.aclose())
+
+
 def test_custom_endpoint_is_rejected_before_any_request(client, upstream, monkeypatch):
     fake = upstream(FakeResponse(chunks=openai_sse(["never"])))
     monkeypatch.setattr(security, "default_resolver", lambda host: ["10.0.0.9"])

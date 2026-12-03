@@ -55,8 +55,9 @@ backups/
 Thumbs.db
 desktop.ini
 
-# Build output
-dist/
+# Build output (bundles are committed on purpose: the app must run with
+# plain `uvicorn` and no build step, so frontend/dist/ ships in the tree.
+# Rebuild with `npm run build` in frontend/ after editing js/.)
 build/
 *.egg-info/
 

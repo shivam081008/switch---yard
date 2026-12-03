@@ -499,6 +499,9 @@ body.drawer-open {
 }
 
 .footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-muted);
   font-size: var(--fs-12);
   text-decoration: none;

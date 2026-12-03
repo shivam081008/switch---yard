@@ -192,6 +192,18 @@
                   <span class="enhance-label" data-i18n="chat.enhance">Convert to master prompt</span>
                 </button>
                 <button class="btn btn-sm" type="button" id="enhance-cancel" data-i18n="chat.enhance.cancel" hidden>Cancel</button>
+                <button
+                  class="btn btn-sm prompts-button"
+                  type="button"
+                  id="prompts-button"
+                  data-i18n-aria-label="prompts.button"
+                  aria-label="Prompt library"
+                  data-i18n-title="prompts.buttonTitle"
+                  title="Prompt library"
+                >
+                  <span class="btn-icon-slot" id="prompts-icon"></span>
+                  <span class="prompts-label" data-i18n="prompts.button">Prompts</span>
+                </button>
                 <button class="btn btn-sm" type="button" id="stop-button" data-i18n="chat.stop" hidden>Stop</button>
                 <button
                   class="composer-send"
@@ -220,7 +232,7 @@
       </div>
     </main>
 
-    <script type="module" src="/js/chat.js?v=ASSET_VERSION"></script>
+    <script type="module" src="/dist/chat.js?v=ASSET_VERSION"></script>
       <script src="/js/motion.js?v=ASSET_VERSION"></script>
   </body>
 </html>

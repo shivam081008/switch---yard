@@ -25,6 +25,7 @@ import { providerName, setCustomApis } from "./providers.js";
 import { chatsToHtml, chatsToText, chatToText, exportFilename } from "./exports.js";
 import { loadMarkdownRenderer } from "./markdown.js";
 import { TAB_EVENT, createTabSync } from "./multitab.js";
+import { MIN_SEARCH_QUERY, searchChats } from "./global-search.js";
 
 function exportDialog(chat, renderChats) {
   const dialog = el("dialog", { class: "dialog", "aria-labelledby": "export-title" });
@@ -146,6 +147,66 @@ function safeFilename(title) {
   return `${title.replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "chat"}.md`;
 }
 
+function renderMatches(list, term) {
+  const empty = qs("#chats-empty");
+  const count = qs("#chats-count");
+  const visible = state.chats.filter((chat) => (state.showArchived ? true : !chat.archived));
+  const results = searchChats(visible, term);
+  if (count) setText(count, t("chats.search.matches", { count: results.length }));
+  if (empty) empty.hidden = true;
+  if (!results.length) {
+    list.append(
+      el("li", { class: "chats-no-matches" }, [
+        el("p", { text: t("chats.search.none", { term: state.search.trim() }) }),
+      ])
+    );
+    return;
+  }
+  for (const result of results) {
+    const chat = state.chats.find((entry) => entry.id === result.chatId);
+    if (!chat) continue;
+    const href = result.messageId
+      ? `/app/chat?chat=${encodeURIComponent(chat.id)}&message=${encodeURIComponent(result.messageId)}`
+      : `/app/chat?chat=${encodeURIComponent(chat.id)}`;
+    const snippet = el("p", { class: "chat-row-snippet" });
+    snippet.append(
+      document.createTextNode(result.snippet.slice(0, result.matchStart)),
+      el("mark", {
+        text: result.snippet.slice(result.matchStart, result.matchStart + result.matchLength),
+      }),
+      document.createTextNode(result.snippet.slice(result.matchStart + result.matchLength))
+    );
+    list.append(
+      el("li", { class: "chat-row chat-row-match" }, [
+        el("div", { class: "chat-row-main" }, [
+          el("a", { class: "chat-row-title", href }, [el("span", { text: result.title })]),
+          el("p", { class: "chat-row-meta", text: matchMeta(result, chat) }),
+          snippet,
+        ]),
+      ])
+    );
+  }
+}
+
+function matchMeta(result, chat) {
+  if (result.titleMatch) {
+    return t("chats.meta", {
+      count: chat.messages.length,
+      relative: formatRelative(chat.updatedAt),
+      date: formatDate(chat.createdAt),
+    });
+  }
+  const message = chat.messages.find((entry) => entry.id === result.messageId);
+  const provider = message && message.details && message.details.provider;
+  const who =
+    result.role === "user"
+      ? t("chats.search.you")
+      : provider
+        ? providerName(provider)
+        : t("chats.search.assistant");
+  return `${who} · ${formatRelative(chat.updatedAt)}`;
+}
+
 function renderList() {
   const list = qs("#chats-list");
   const empty = qs("#chats-empty");
@@ -153,6 +214,10 @@ function renderList() {
   if (!list) return;
   clear(list);
   const term = state.search.trim().toLowerCase();
+  if (term.length >= MIN_SEARCH_QUERY) {
+    renderMatches(list, term);
+    return;
+  }
   const chats = state.chats
     .filter((chat) => (state.showArchived ? true : !chat.archived))
     .filter((chat) => {
@@ -601,6 +666,14 @@ async function init() {
       state.search = search.value;
       renderList();
     });
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get("q");
+    if (preset) {
+      search.value = preset;
+      state.search = preset;
+      renderList();
+    }
+    if (params.get("search") === "1") search.focus();
   }
   const newButton = qs("#chats-new");
   if (newButton) newButton.addEventListener("click", () => window.location.assign("/app/chat?new=1"));

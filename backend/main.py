@@ -228,7 +228,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     mimetypes.add_type("font/woff2", ".woff2")
 
-    for name in ("css", "js", "assets", "locales"):
+    for name in ("css", "js", "assets", "locales", "dist"):
         directory = settings.frontend_dir / name
         if directory.is_dir():
             app.mount(f"/{name}", StaticFiles(directory=directory), name=name)

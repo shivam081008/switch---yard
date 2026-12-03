@@ -20,9 +20,16 @@ const SHELL = [
   "/css/pages.css",
   "/js/theme-init.js",
   "/js/display-init.js",
-  "/js/app.js",
-  "/js/i18n.js",
   "/js/version.js",
+  "/dist/app.js",
+  "/dist/chat.js",
+  "/dist/chats.js",
+  "/dist/compare.js",
+  "/dist/dashboard.js",
+  "/dist/images-page.js",
+  "/dist/landing.js",
+  "/dist/settings.js",
+  "/dist/whats-new.js",
   "/locales/en.json",
 ];
 
@@ -71,6 +78,7 @@ function cacheable(url) {
     path === "/manifest.webmanifest" ||
     path.startsWith("/css/") ||
     path.startsWith("/js/") ||
+    path.startsWith("/dist/") ||
     path.startsWith("/assets/") ||
     path.startsWith("/locales/")
   );

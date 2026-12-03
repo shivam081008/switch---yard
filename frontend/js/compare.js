@@ -15,6 +15,7 @@ import {
   getSessionStorage,
   loadProviderConfigs,
   loadSettings,
+  openChatDatabase,
 } from "./storage.js";
 import { providerName } from "./providers.js";
 import { streamChat } from "./api.js";
@@ -195,7 +196,8 @@ async function useAnswer(entry, answer) {
     return;
   }
   try {
-    const store = createChatStore({ area });
+    const database = await openChatDatabase();
+    const store = createChatStore({ area, database });
     const chat = await store.get(chatId);
     if (!chat) {
       showToast(t("compare.noActiveChat"), { kind: "warn" });

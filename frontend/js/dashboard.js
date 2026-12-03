@@ -6,7 +6,7 @@
  * language controls) so it looks and behaves like every other page.
  */
 import { initLayout } from "./ui/layout.js";
-import { formatRelative, onLanguageChange, t, translateDocument } from "./i18n.js";
+import { formatNumber, formatRelative, onLanguageChange, t, translateDocument } from "./i18n.js";
 import {
   createChatStore,
   createJsonArea,
@@ -14,9 +14,19 @@ import {
   loadProviderConfigs,
   loadSettings,
   openChatDatabase,
+  saveSettings,
 } from "./storage.js";
 import { createImageLibrary } from "./images-store.js";
 import { providerName } from "./providers.js";
+import { showToast } from "./ui/toast.js";
+import {
+  currentMonthTokens,
+  estimateSpend,
+  normalizeSpendAlert,
+  normalizeUsageRates,
+  spendAlertState,
+  summarizeUsage,
+} from "./usage-history.js";
 
 const byId = (id) => document.getElementById(id);
 const area = createJsonArea(getLocalStorage());
@@ -157,6 +167,140 @@ function paintThreshold(settings) {
     : t("app.switch.off");
 }
 
+function formatUsd(value) {
+  return formatNumber(value, { style: "currency", currency: "USD" });
+}
+
+function paintUsage(settings, chats) {
+  const summaryNode = byId("usage-summary");
+  const alertNode = byId("usage-alert");
+  const list = byId("usage-list");
+  const empty = byId("usage-empty");
+  const rowsHost = byId("usage-rates-rows");
+  const alertInput = byId("usage-alert-input");
+  if (!summaryNode || !list || !rowsHost) return;
+
+  const summary = summarizeUsage(chats);
+  const spend = estimateSpend(summary, settings.usageRates);
+  const month = currentMonthTokens(summary);
+  summaryNode.textContent = t("app.usage.summary", {
+    monthTokens: formatNumber(month.promptTokens + month.replyTokens),
+    totalTokens: formatNumber(summary.total.promptTokens + summary.total.replyTokens),
+    messages: formatNumber(summary.total.messages),
+  });
+
+  const alertState = spendAlertState(spend.totalUsd, settings.spendAlertUsd);
+  if (alertNode) {
+    alertNode.hidden = alertState !== "over";
+    if (alertState === "over") {
+      alertNode.textContent = t("app.usage.alertOver", {
+        spend: formatUsd(spend.totalUsd),
+        cap: formatUsd(settings.spendAlertUsd),
+      });
+    }
+  }
+
+  const entries = Object.values(summary.byProvider).sort(
+    (a, b) => b.promptTokens + b.replyTokens - (a.promptTokens + a.replyTokens)
+  );
+  if (empty) empty.hidden = summary.total.messages > 0;
+  list.replaceChildren();
+  for (const entry of entries) {
+    const row = document.createElement("li");
+    row.className = "usage-row";
+    const name = document.createElement("span");
+    name.className = "usage-row-name";
+    name.textContent = entry.provider === "unknown" ? t("app.usage.unknown") : providerName(entry.provider);
+    const tokens = document.createElement("span");
+    tokens.className = "usage-row-tokens";
+    tokens.textContent = t("app.usage.tokens", {
+      count: formatNumber(entry.promptTokens + entry.replyTokens),
+    });
+    const meta = document.createElement("span");
+    meta.className = "usage-row-meta";
+    const priced = spend.byProvider[entry.provider];
+    meta.textContent =
+      priced && priced.rated
+        ? t("app.usage.spend", { spend: formatUsd(priced.spendUsd) })
+        : t("app.usage.noRate");
+    row.append(name, tokens, meta);
+    const replies = document.createElement("span");
+    replies.className = "usage-row-meta";
+    replies.textContent = t("app.usage.replies", { count: formatNumber(entry.messages) });
+    row.append(replies);
+    list.append(row);
+  }
+
+  const rateIds = [...new Set([...entries.map((entry) => entry.provider), ...Object.keys(settings.usageRates || {})])].sort(
+    (a, b) => providerName(a).localeCompare(providerName(b))
+  );
+  rowsHost.replaceChildren();
+  for (const providerId of rateIds) {
+    if (providerId === "unknown") continue;
+    const rate = (settings.usageRates || {})[providerId] || {};
+    const row = document.createElement("div");
+    row.className = "usage-rate-row";
+    const heading = document.createElement("strong");
+    heading.textContent = providerName(providerId);
+    const inputField = document.createElement("label");
+    inputField.className = "usage-rate-field";
+    const inputLabel = document.createElement("span");
+    inputLabel.textContent = t("app.usage.inputRate");
+    const input = document.createElement("input");
+    input.className = "input";
+    input.type = "number";
+    input.min = "0";
+    input.step = "0.01";
+    input.inputMode = "decimal";
+    input.dataset.provider = providerId;
+    input.dataset.kind = "input";
+    input.value = rate.inputPerMillion ? String(rate.inputPerMillion) : "";
+    inputField.append(inputLabel, input);
+    const outputField = document.createElement("label");
+    outputField.className = "usage-rate-field";
+    const outputLabel = document.createElement("span");
+    outputLabel.textContent = t("app.usage.outputRate");
+    const output = document.createElement("input");
+    output.className = "input";
+    output.type = "number";
+    output.min = "0";
+    output.step = "0.01";
+    output.inputMode = "decimal";
+    output.dataset.provider = providerId;
+    output.dataset.kind = "output";
+    output.value = rate.outputPerMillion ? String(rate.outputPerMillion) : "";
+    outputField.append(outputLabel, output);
+    row.append(heading, inputField, outputField);
+    rowsHost.append(row);
+  }
+  if (alertInput) alertInput.value = settings.spendAlertUsd ? String(settings.spendAlertUsd) : "";
+}
+
+function saveUsageRates(event) {
+  event.preventDefault();
+  const rowsHost = byId("usage-rates-rows");
+  const alertInput = byId("usage-alert-input");
+  const raw = {};
+  if (rowsHost) {
+    for (const input of rowsHost.querySelectorAll("input[data-provider]")) {
+      const provider = input.dataset.provider;
+      const kind = input.dataset.kind;
+      if (!raw[provider]) raw[provider] = {};
+      raw[provider][kind === "input" ? "inputPerMillion" : "outputPerMillion"] = Number(input.value);
+    }
+  }
+  const settings = loadSettings(area);
+  const next = {
+    ...settings,
+    usageRates: normalizeUsageRates(raw),
+    spendAlertUsd: normalizeSpendAlert(alertInput ? alertInput.value : 0),
+  };
+  saveSettings(area, next);
+  window.dispatchEvent(new CustomEvent("switchyard:settings", { detail: { settings: next } }));
+  showToast(t("app.usage.saved"));
+  refreshAll();
+}
+
 function paintNews() {
   const node = byId("whats-new-snippet");
   if (node) node.textContent = t("app.news.snippet");
@@ -170,6 +314,7 @@ async function refreshAll() {
   greet();
   paintProviders(configs, settings);
   paintRecent(cachedChats);
+  paintUsage(settings, cachedChats);
   paintThreshold(settings);
   paintNews();
   checklist({ providers: Object.keys(configs || {}), chats: cachedChats, settings });
@@ -180,8 +325,12 @@ async function start() {
   initLayout({ area });
   document.getElementById("dashboard-heading")?.focus();
 
+  const ratesForm = byId("usage-rates-form");
+  if (ratesForm) ratesForm.addEventListener("submit", saveUsageRates);
+
   try {
-    const store = createChatStore({ area });
+    const database = await openChatDatabase();
+    const store = createChatStore({ area, database });
     cachedChats = await store.list();
   } catch (error) {
     cachedChats = [];

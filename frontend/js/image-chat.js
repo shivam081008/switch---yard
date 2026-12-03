@@ -631,7 +631,8 @@ export function createImageChat({
 
   async function retryLast(chosen = null) {
     if (!lastFailure || job) return;
-    const { prompt, chat, assistant, options, thresholdSwitched = false } = lastFailure;
+    const { prompt, chat, assistant, options } = lastFailure;
+    let { thresholdSwitched = false } = lastFailure;
     const entry = chosen || activeEntry();
     if (!entry) return;
     lastFailure = null;

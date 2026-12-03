@@ -173,7 +173,22 @@ npm test
 ```
 
 `npm install` only fetches `jsdom`, which the markdown tests use to run the real DOMPurify build.
-The app itself has no build step and no npm runtime dependencies. All vendor files are committed.
+The app itself has no npm runtime dependencies. All vendor files are committed.
+
+### Frontend bundles
+
+The pages load minified bundles from `frontend/dist/`, built with esbuild from the
+ES modules under `frontend/js/`. The built files are committed, so the app runs
+with plain `uvicorn` and no build step. After editing anything under `frontend/js/`,
+rebuild from the `switchyard/frontend` directory:
+
+```bash
+npm run build
+```
+
+`theme-init.js`, `display-init.js` and `motion.js` are deliberately not bundled:
+the first two must run before first paint, and `motion.js` is already deferred by
+its position at the end of `<body>`.
 
 Locale parity check, from `switchyard`:
 

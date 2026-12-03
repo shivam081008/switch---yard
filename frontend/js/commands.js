@@ -191,6 +191,20 @@ export const COMMANDS = [
     run: () => window.location.assign("/chats"),
   },
   {
+    id: "prompts.open",
+    labelKey: "command.prompts",
+    keywords: ["prompt", "prompts", "library", "template", "templates", "snippet", "saved"],
+    group: "group.chat",
+    run: () => window.location.assign("/app/chat?prompts=1"),
+  },
+  {
+    id: "chats.search",
+    labelKey: "command.searchChats",
+    keywords: ["search", "find", "messages", "all chats", "history"],
+    group: "group.chat",
+    run: () => window.location.assign("/app/chats?search=1"),
+  },
+  {
     id: "chat.rename",
     labelKey: "command.renameChat",
     keywords: ["rename", "title", "chat"],

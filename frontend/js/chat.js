@@ -88,6 +88,7 @@ import { applyAccent, applyDyslexiaFont } from "./appearance.js";
 import { computeVirtualWindow } from "./scroll.js";
 import { estimateHeights, scrollForMessage, shouldVirtualize } from "./virtual.js";
 import { createComposerExtras } from "./composer.js";
+import { openPromptsPicker } from "./prompts-picker.js";
 import { decorateTables, detailsPanel, timestampNode, attachSelectionQuote } from "./message-extras.js";
 import { bucketForMessage } from "./datetime.js";
 import { containsMath, loadKatex, renderMathInElement } from "./math.js";
@@ -1196,6 +1197,24 @@ function undoEnhance() {
   announceEnhance(t("chat.enhance.undoDone"));
 }
 
+function openPromptLibrary() {
+  openPromptsPicker({
+    area: area(),
+    returnFocusTo: qs("#prompts-button"),
+    onInsert: (text) => insertPromptText(text),
+  });
+}
+
+/** Insert library text into the composer, never destroying a draft. */
+function insertPromptText(text) {
+  const input = qs("#composer-input");
+  if (!input) return;
+  const current = input.value.trim();
+  input.value = current ? `${current}\n\n${text}` : text;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.focus();
+}
+
 async function startConversion() {
   const input = qs("#composer-input");
   if (!input) return;
@@ -1857,6 +1876,8 @@ function bindComposer() {
   }
   const enhanceButton = qs("#enhance-button");
   if (enhanceButton) enhanceButton.addEventListener("click", () => startConversion());
+  const promptsButton = qs("#prompts-button");
+  if (promptsButton) promptsButton.addEventListener("click", () => openPromptLibrary());
   const enhanceAgain = qs("#enhance-again");
   if (enhanceAgain) enhanceAgain.addEventListener("click", () => startConversion());
   const enhanceUndo = qs("#enhance-undo");
@@ -2011,6 +2032,7 @@ function paintComposerIcons() {
     ["#sidebar-toggle-icon", "menu", 16],
     ["#send-icon", "arrowUp", 14],
     ["#enhance-icon", "spark", 14],
+    ["#prompts-icon", "textMode", 14],
     ["#chat-search-icon", "search", 14],
   ];
   for (const [selector, name, size] of slots) {
@@ -2093,6 +2115,13 @@ async function findInChat() {
     return;
   }
   if (state.chatUI) state.chatUI.detachScroll();
+  jumpToMessageIndex(index);
+}
+
+/** Scroll a message into view and flash it. Shared by find and deep links. */
+function jumpToMessageIndex(index) {
+  const chat = state.chat;
+  if (!chat) return;
   const log = qs("#chat-log");
   if (log) {
     const heights = estimateHeights(chat.messages);
@@ -2112,6 +2141,7 @@ async function findInChat() {
     window.setTimeout(() => node.classList.remove("is-found"), 2500);
   });
 }
+
 
 function commandHooks() {
   return {
@@ -2390,6 +2420,12 @@ async function init() {
       seeded.dispatchEvent(new Event("input", { bubbles: true }));
     }
   }
+  if (params.get("prompts") === "1") {
+    const clean = new URL(window.location.href);
+    clean.searchParams.delete("prompts");
+    window.history.replaceState({}, "", clean);
+    window.setTimeout(openPromptLibrary, 0);
+  }
   const stored = state.area.get(ACTIVE_CHAT_KEY, null);
   const chatId = isNew ? null : wanted || stored;
 
@@ -2412,6 +2448,14 @@ async function init() {
   renderModelButton();
   renderAutoSwitch();
   renderMessages();
+  const jumpMessageId = params.get("message");
+  if (jumpMessageId && state.chat) {
+    const jumpIndex = state.chat.messages.findIndex((message) => message.id === jumpMessageId);
+    if (jumpIndex >= 0) {
+      if (state.chatUI) state.chatUI.detachScroll();
+      jumpToMessageIndex(jumpIndex);
+    }
+  }
   refreshUsageReadout();
   setComposerState(false);
   const log = qs("#chat-log");

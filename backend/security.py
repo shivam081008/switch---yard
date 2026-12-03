@@ -60,7 +60,7 @@ def security_headers(settings: Settings) -> dict[str, str]:
 def cache_control_for(path: str, query: str, settings: Settings) -> str:
     if path in ("/sw.js", "/manifest.webmanifest"):
         return "no-cache"
-    if path.startswith(("/css/", "/js/", "/assets/")):
+    if path.startswith(("/css/", "/js/", "/dist/", "/assets/")):
         if f"v={settings.asset_version}" in query:
             return "public, max-age=31536000, immutable"
         if path.startswith("/js/"):

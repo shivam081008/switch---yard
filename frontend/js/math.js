@@ -128,6 +128,24 @@ export function mathSegments(text, render) {
 let loader = null;
 let cache = null;
 
+/**
+ * Resolve the KaTeX API from a dynamic import. The vendored build is UMD:
+ * imported as an ES module it sets a global (`self.katex`) and the module
+ * namespace comes back empty, so `module.default || module` has no
+ * renderToString. Prefer a real export, then fall back to the global.
+ */
+function resolveKatex(module) {
+  const candidates = [
+    module && module.default,
+    module,
+    typeof globalThis !== "undefined" ? globalThis.katex : null,
+  ];
+  for (const candidate of candidates) {
+    if (candidate && typeof candidate.renderToString === "function") return candidate;
+  }
+  return (module && module.default) || module;
+}
+
 /** Load the vendored KaTeX once, only when a message needs it. */
 export async function loadKatex() {
   if (cache) return cache;
@@ -137,7 +155,7 @@ export async function loadKatex() {
       import("./vendor/purify.es.mjs"),
     ])
       .then(([module, purified]) => {
-        const katex = module.default || module;
+        const katex = resolveKatex(module);
         cache = { katex, purifier: purified.default };
         if (typeof document !== "undefined" && !document.querySelector("link[data-katex]")) {
           const link = document.createElement("link");

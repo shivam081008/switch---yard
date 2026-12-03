@@ -68,6 +68,27 @@
           </p>
         </section>
 
+        <section class="card dash-card" aria-labelledby="usage-title">
+          <h2 id="usage-title" data-i18n="app.usage.title">Usage and cost</h2>
+          <p id="usage-summary"></p>
+          <p id="usage-alert" class="usage-alert" role="alert" hidden></p>
+          <ul class="usage-list" id="usage-list"></ul>
+          <p id="usage-empty" hidden data-i18n="app.usage.empty">
+            No replies yet. Token totals appear after your first reply.
+          </p>
+          <form id="usage-rates-form" class="usage-form">
+            <div id="usage-rates-rows"></div>
+            <div class="field">
+              <label class="label" for="usage-alert-input" data-i18n="app.usage.alertLabel">Monthly spend alert in USD (0 turns it off)</label>
+              <input class="input" type="number" id="usage-alert-input" min="0" step="1" inputmode="decimal">
+            </div>
+            <p class="field-hint" data-i18n="app.usage.note">
+              Token counts are local estimates; providers count differently. Spend is estimated only from the rates you enter.
+            </p>
+            <button class="btn btn-sm btn-primary" type="submit" data-i18n="app.usage.save">Save rates and alert</button>
+          </form>
+        </section>
+
         <section class="card dash-card" aria-labelledby="recent-title">
           <h2 id="recent-title" data-i18n="app.recent.title">Recent chats</h2>
           <ul class="recent-list" id="recent-list"></ul>
@@ -109,7 +130,7 @@
     </main>
 
     <footer class="site-footer" id="site-footer"></footer>
-    <script type="module" src="/js/dashboard.js?v=ASSET_VERSION"></script>
+    <script type="module" src="/dist/dashboard.js?v=ASSET_VERSION"></script>
       <script src="/js/motion.js?v=ASSET_VERSION"></script>
   </body>
 </html>
