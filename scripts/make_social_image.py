@@ -31,6 +31,26 @@ def font(size: int) -> ImageFont.FreeTypeFont:
         return ImageFont.load_default()
 
 
+def _rail_points(
+    draw: ImageDraw.ImageDraw,
+    left: int,
+    top: int,
+    start: tuple[float, float],
+    control: tuple[float, float],
+    end: tuple[float, float],
+    scale: float,
+    width: int,
+) -> None:
+    """Sample a quadratic rail curve (straight down, then diverging)."""
+    points = []
+    for step in range(17):
+        t = step / 16
+        x = (1 - t) ** 2 * start[0] + 2 * (1 - t) * t * control[0] + t**2 * end[0]
+        y = (1 - t) ** 2 * start[1] + 2 * (1 - t) * t * control[1] + t**2 * end[1]
+        points.append((left + x * scale, top + y * scale))
+    draw.line(points, fill=RAIL, width=width, joint="curve")
+
+
 def draw_mark(draw: ImageDraw.ImageDraw, left: int, top: int, size: int) -> None:
     scale = size / 32.0
     draw.rounded_rectangle(
@@ -39,21 +59,22 @@ def draw_mark(draw: ImageDraw.ImageDraw, left: int, top: int, size: int) -> None
         fill=ACCENT,
     )
     rail = max(1, int(2.4 * scale))
+    _rail_points(draw, left, top, (10.5, 5.5), (10.5, 21), (6, 25.5), scale, rail)
+    _rail_points(draw, left, top, (21.5, 5.5), (21.5, 21), (26, 25.5), scale, rail)
     draw.line(
-        [(left + 9 * scale, top + 8.5 * scale), (left + 15 * scale, top + 8.5 * scale)],
-        fill=RAIL,
-        width=rail,
-    )
-    draw.line(
-        [(left + 9 * scale, top + 23.5 * scale), (left + 15 * scale, top + 23.5 * scale)],
-        fill=RAIL,
-        width=rail,
-    )
-    draw.line(
-        [(left + 14 * scale, top + 23.5 * scale), (left + 23.5 * scale, top + 12 * scale)],
+        [(left + 12 * scale, top + 21 * scale), (left + 19 * scale, top + 14 * scale)],
         fill=(255, 255, 255),
         width=max(2, int(3 * scale)),
     )
+    dot = 2 * scale
+    for centre in ((12 * scale, 21 * scale), (19 * scale, 14 * scale)):
+        draw.ellipse(
+            [
+                (left + centre[0] - dot, top + centre[1] - dot),
+                (left + centre[0] + dot, top + centre[1] + dot),
+            ],
+            fill=(255, 255, 255),
+        )
 
 
 def main() -> None:

@@ -20,8 +20,19 @@ RAIL = (185, 230, 219)
 BLADE = (255, 255, 255)
 
 
+def _rail_points(start: tuple[float, float], control: tuple[float, float], end: tuple[float, float], scale: float) -> list[tuple[float, float]]:
+    """Sample a quadratic rail curve (straight down, then diverging)."""
+    points = []
+    for step in range(17):
+        t = step / 16
+        x = (1 - t) ** 2 * start[0] + 2 * (1 - t) * t * control[0] + t**2 * end[0]
+        y = (1 - t) ** 2 * start[1] + 2 * (1 - t) * t * control[1] + t**2 * end[1]
+        points.append((x * scale, y * scale))
+    return points
+
+
 def draw_mark(size: int) -> Image.Image:
-    """Draw the switchyard mark: two rails and a lever between them."""
+    """Draw the switchyard mark: two rails diverging at a switch blade."""
     scale = size / 32.0
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
@@ -31,24 +42,26 @@ def draw_mark(size: int) -> Image.Image:
 
     rail_width = max(1, int(round(2.4 * scale)))
     draw.line(
-        [(9 * scale, 8.5 * scale), (15 * scale, 8.5 * scale)],
+        _rail_points((10.5, 5.5), (10.5, 21), (6, 25.5), scale),
         fill=RAIL,
         width=rail_width,
+        joint="curve",
     )
     draw.line(
-        [(9 * scale, 23.5 * scale), (15 * scale, 23.5 * scale)],
+        _rail_points((21.5, 5.5), (21.5, 21), (26, 25.5), scale),
         fill=RAIL,
         width=rail_width,
+        joint="curve",
     )
 
     blade_width = max(2, int(round(3 * scale)))
     draw.line(
-        [(14 * scale, 23.5 * scale), (23.5 * scale, 12 * scale)],
+        [(12 * scale, 21 * scale), (19 * scale, 14 * scale)],
         fill=BLADE,
         width=blade_width,
     )
-    dot = 2.4 * scale
-    for centre in ((14 * scale, 23.5 * scale), (23.5 * scale, 12 * scale)):
+    dot = 2 * scale
+    for centre in ((12 * scale, 21 * scale), (19 * scale, 14 * scale)):
         draw.ellipse(
             [
                 (centre[0] - dot, centre[1] - dot),
