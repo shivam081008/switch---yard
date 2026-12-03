@@ -246,6 +246,39 @@
         threshold, with image counts instead of tokens for a local quota.
       </p>
 
+      <h2>The prompt library</h2>
+      <p>
+        The prompt library is a list of reusable texts stored in this browser under the key
+        switchyard.prompts, with a limit of 50. The four starters are not stored: they are built
+        from the locale files each time the picker opens, so editing one always saves a new
+        stored copy. A prompt has a name, an optional folder, and a body; the picker groups by
+        folder and filters by name, folder, and body text.
+      </p>
+      <p>
+        Variable placeholders use double braces. The picker finds them in order, asks for each
+        value, and replaces every placeholder before the text reaches the message bar. Nothing
+        is sent to a provider at this stage: insertion only edits the draft, and the draft keeps
+        any text already typed. This is separate from presets, which are stored per chat as a
+        system prompt and are sent with every request in that chat.
+      </p>
+
+      <h2>Usage totals and cross-chat search</h2>
+      <p>
+        After each reply, the chat stores the reply details, including the provider, model, and
+        the locally estimated prompt and reply token counts. The dashboard reads every stored
+        chat and adds those counts by provider and by calendar month. Spend multiplies the counts
+        by the rates stored in settings; a provider with no rate contributes no spend, and no
+        price is ever assumed.
+      </p>
+      <p>
+        Cross-chat search runs over the chats already loaded on the Chats page, with no index and
+        no server call. It folds case and accents, finds title matches first, then up to three
+        matching messages per chat, and builds each snippet from the message text with the match
+        offset inside it. A result link carries the chat id and the message id; the chat page
+        scrolls to that message and flashes it once. Short queries fall back to the older title
+        and message filter, so a single character never triggers the match view.
+      </p>
+
       <h2>When a model stops in the middle of an answer</h2>
       <p>
         Text that already arrived stays on screen. If the failure is one of the switchable kinds,
