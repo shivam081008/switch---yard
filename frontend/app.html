@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.dashboard.title">Dashboard | Switchyard</title>
+    <meta
+      name="description"
+      content="Your keys, chats and settings at a glance. Everything on this page is stored in this browser."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/app.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 id="dashboard-heading" tabindex="-1" data-i18n="app.dashboard.heading">Dashboard</h1>
+        <p class="lede" id="dashboard-greeting" data-i18n="app.greeting.plain">
+          Everything you have set up in this browser.
+        </p>
+      </div>
+
+      <div class="dash-grid">
+        <section class="card dash-card" aria-labelledby="checklist-title">
+          <h2 id="checklist-title" data-i18n="app.checklist.title">Set up</h2>
+          <ul class="checklist" id="checklist"></ul>
+          <p id="checklist-done" hidden data-i18n="app.checklist.done">
+            Everything on the list is done.
+          </p>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="providers-title">
+          <h2 id="providers-title" data-i18n="app.providers.title">Providers</h2>
+          <ul class="provider-list" id="provider-list"></ul>
+          <p id="providers-empty" hidden>
+            <span data-i18n="app.providers.empty">No provider is set up yet.</span>
+            <a href="/app/settings/keys" data-i18n="app.providers.add">Add a key</a>
+          </p>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="recent-title">
+          <h2 id="recent-title" data-i18n="app.recent.title">Recent chats</h2>
+          <ul class="recent-list" id="recent-list"></ul>
+          <p id="recent-empty" hidden data-i18n="app.recent.empty">
+            No chats yet. Start one and it appears here.
+          </p>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="images-title">
+          <h2 id="images-title" data-i18n="app.images.title">Recent images</h2>
+          <div class="image-strip" id="image-strip"></div>
+          <p id="images-empty" hidden data-i18n="app.images.empty">
+            Nothing in the gallery yet.
+          </p>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="switch-title">
+          <h2 id="switch-title" data-i18n="app.switch.title">Automatic switching</h2>
+          <p id="switch-summary"></p>
+          <a class="btn btn-sm" href="/app/settings/chat" data-i18n="app.switch.change">Change the setting</a>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="quick-title">
+          <h2 id="quick-title" data-i18n="app.quick.title">Quick actions</h2>
+          <div class="quick-actions">
+            <a class="btn btn-sm" href="/app/chat" data-i18n="app.quick.newChat">New chat</a>
+            <a class="btn btn-sm" href="/app/compare" data-i18n="app.quick.compare">Compare models</a>
+            <a class="btn btn-sm" href="/app/studio" data-i18n="app.quick.studio">Open Studio</a>
+            <a class="btn btn-sm" href="/app/settings/keys" data-i18n="app.quick.keys">API keys</a>
+          </div>
+        </section>
+
+        <section class="card dash-card" aria-labelledby="news-title">
+          <h2 id="news-title" data-i18n="app.news.title">What's new</h2>
+          <p id="whats-new-snippet"></p>
+          <a class="btn btn-sm" href="/whats-new" data-i18n="app.news.all">All changes</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/dashboard.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

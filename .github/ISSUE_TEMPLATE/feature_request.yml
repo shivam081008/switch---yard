@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to Switchyard
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that is difficult or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest change that would solve the problem.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: This keeps all data in the browser and adds no tracking or CDN assets.
+          required: true
+        - label: This does not require sending keys or chat content to the backend.
+          required: true

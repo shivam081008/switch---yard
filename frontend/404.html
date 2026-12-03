@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.notFound">Page not found | Switchyard</title>
+    <meta name="description" content="That page does not exist. Return to the chat, your chats or settings." />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/404" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Page not found | Switchyard" />
+    <meta property="og:description" content="That page does not exist. Return to the chat, your chats or settings." />
+    <meta property="og:url" content="SITE_URL/404" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Page not found | Switchyard" />
+    <meta name="twitter:description" content="That page does not exist. Return to the chat, your chats or settings." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page not-found">
+      <h1 data-i18n="notFound.title">Page not found</h1>
+      <p class="lede" data-i18n="notFound.text">
+        The address you opened does not match any page in Switchyard. It may have been mistyped, or
+        the chat it pointed to was deleted from this browser.
+      </p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/" data-i18n="notFound.chat">Go to the chat</a>
+        <a class="btn" href="/chats" data-i18n="notFound.chats">Your chats</a>
+        <a class="btn" href="/settings" data-i18n="notFound.settings">Settings</a>
+        <a class="btn" href="/help" data-i18n="notFound.help">Help</a>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/app.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

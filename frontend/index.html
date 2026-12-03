@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.chat">Chat | Switchyard</title>
+    <meta
+      name="description"
+      content="Talk to several AI models with your own API keys. When one runs out of tokens or hits a rate limit, Switchyard continues the same conversation on the next model."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chat | Switchyard" />
+    <meta property="og:description" content="Talk to several AI models with your own API keys. When one runs out of tokens or hits a rate limit, Switchyard continues the same conversation on the next model." />
+    <meta property="og:url" content="SITE_URL/" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chat | Switchyard" />
+    <meta name="twitter:description" content="Talk to several AI models with your own API keys. When one runs out of tokens or hits a rate limit, Switchyard continues the same conversation on the next model." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body class="chat-app">
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="chat-page">
+      <h1 class="sr-only" data-i18n="nav.chat">Chat</h1>
+      <div class="chat-layout">
+        <aside class="chat-sidebar" id="chat-sidebar" data-i18n-aria-label="chat.sidebar.label" aria-label="Your chats">
+          <div class="sidebar-head">
+            <h2 class="sidebar-title" data-i18n="chat.sidebar.title">Chats</h2>
+            <button class="btn btn-primary btn-sm" type="button" id="new-chat">
+              <span class="btn-icon-slot" id="new-chat-icon"></span>
+              <span data-i18n="chat.new">New chat</span>
+            </button>
+          </div>
+          <div class="search-field">
+            <span class="search-icon" id="chat-search-icon"></span>
+            <label class="sr-only" for="chat-search" data-i18n="chat.search.label">Search your chats</label>
+            <input
+              class="input input-search"
+              type="search"
+              id="chat-search"
+              data-i18n-placeholder="chat.search.placeholder"
+              placeholder="Search chats"
+              autocomplete="off"
+              aria-keyshortcuts="/"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <ul class="chat-list" id="chat-list"></ul>
+          <p class="sidebar-empty" id="sidebar-empty" data-i18n="chat.sidebar.empty">No chats yet. Start one below.</p>
+          <button
+            class="archived-toggle"
+            type="button"
+            id="archived-toggle"
+            aria-pressed="false"
+            hidden
+          >
+            <span data-i18n="chat.archived.show">Show archived</span>
+          </button>
+        </aside>
+
+        <section class="chat-main" aria-label="Conversation">
+          <div class="chat-toolbar">
+            <button
+              class="icon-btn sidebar-toggle"
+              type="button"
+              id="sidebar-toggle"
+              aria-expanded="false"
+              aria-controls="chat-sidebar"
+              data-i18n-aria-label="chat.sidebar.label"
+              aria-label="Show chat list"
+              data-i18n-title="chat.sidebar.title"
+              title="Chat list"
+            >
+              <span class="btn-icon-slot" id="sidebar-toggle-icon"></span>
+            </button>
+
+            <button
+              class="model-chip"
+              type="button"
+              id="model-picker-button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              data-i18n-title="chat.toolbar.model.change"
+              title="Change model"
+            >
+              <span class="model-chip-text">
+                <span class="model-chip-provider" id="active-model-provider"></span>
+                <span class="model-chip-name" id="active-model-name"></span>
+              </span>
+              <span class="status-dot" id="active-model-dot" data-status="not-configured" aria-hidden="true"></span>
+            </button>
+            <span class="sr-only" id="active-model-status" role="status"></span>
+            <div class="usage-slot" id="usage-slot"></div>
+
+            <button
+              class="switch"
+              type="button"
+              id="auto-switch-toggle"
+              role="switch"
+              aria-checked="true"
+              data-i18n-aria-label="chat.autoswitch.label"
+              aria-label="Switch models automatically"
+            >
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-label" data-i18n="chat.autoswitch.labelShort">Auto switch</span>
+            </button>
+
+            <button
+              class="btn btn-sm"
+              type="button"
+              id="chat-settings-button"
+              data-i18n="chat.settings.title"
+            >
+              Chat instructions
+            </button>
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden></div>
+
+          <div
+            class="chat-log"
+            id="chat-log"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            data-i18n-aria-label="chat.messages.label"
+            aria-label="Messages"
+          ></div>
+
+          <div id="chat-actions"></div>
+          <div class="image-job-host" id="image-job" hidden></div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <div id="image-options" class="image-options" hidden></div>
+            <div class="composer-box">
+              <label class="sr-only" for="composer-input" data-i18n="chat.composer.label">Your message</label>
+              <textarea
+                class="composer-input"
+                id="composer-input"
+                rows="1"
+                data-i18n-placeholder="chat.composer.placeholder"
+                placeholder="Ask a question"
+              ></textarea>
+              <div class="composer-bar">
+                <div id="mode-switch"></div>
+                <button
+                  class="btn btn-sm enhance-button"
+                  type="button"
+                  id="enhance-button"
+                  data-i18n-aria-label="chat.enhance"
+                  aria-label="Convert to master prompt"
+                  aria-keyshortcuts="Control+Shift+M"
+                  data-i18n-title="chat.enhance.title"
+                  title="Convert to master prompt (Ctrl+Shift+M)"
+                  disabled
+                >
+                  <span class="btn-icon-slot" id="enhance-icon"></span>
+                  <span class="enhance-label" data-i18n="chat.enhance">Convert to master prompt</span>
+                </button>
+                <button class="btn btn-sm" type="button" id="enhance-cancel" data-i18n="chat.enhance.cancel" hidden>Cancel</button>
+                <button class="btn btn-sm" type="button" id="stop-button" data-i18n="chat.stop" hidden>Stop</button>
+                <button
+                  class="composer-send"
+                  type="submit"
+                  id="send-button"
+                  data-i18n-aria-label="chat.send"
+                  aria-label="Send message"
+                  data-i18n-title="chat.send.title"
+                  title="Send message (Enter)"
+                >
+                  <span class="btn-icon-slot" id="send-icon"></span>
+                </button>
+              </div>
+            </div>
+            <p class="composer-note" id="enhance-error" hidden></p>
+            <div class="enhance-actions" id="enhance-actions" hidden>
+              <button class="btn btn-sm" type="button" id="enhance-undo" data-i18n="common.undo">Undo</button>
+              <button class="btn btn-sm" type="button" id="enhance-again" data-i18n="chat.enhance.again">Convert again</button>
+            </div>
+            <p class="sr-only" id="enhance-status" role="status" aria-live="polite"></p>
+            <p class="composer-hint" id="composer-hint" data-i18n="chat.composer.hint">
+              Enter sends, Shift and Enter adds a line, Ctrl and K opens the command palette, Ctrl and Shift and K switches model.
+            </p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/js/chat.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

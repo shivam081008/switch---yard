@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.images">Images | Switchyard</title>
+    <meta
+      name="description"
+      content="Every image generated in this browser, with search, filters, downloads and deletion."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/images" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Images | Switchyard" />
+    <meta property="og:description" content="Every image generated in this browser, with search, filters, downloads and deletion." />
+    <meta property="og:url" content="SITE_URL/images" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Images | Switchyard" />
+    <meta name="twitter:description" content="Every image generated in this browser, with search, filters, downloads and deletion." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/assets/favicon-32.png?v=ASSET_VERSION" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ASSET_VERSION" sizes="180x180" />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 data-i18n="images.title">Images</h1>
+        <p class="lede" data-i18n="images.lede">
+          Images generated in this browser. They are stored here only, and deleting one is
+          immediate unless you undo it.
+        </p>
+      </div>
+
+      <div class="images-toolbar">
+        <div class="search-field">
+          <label class="sr-only" for="images-search" data-i18n="images.search">Search prompts</label>
+          <input
+            class="input input-search"
+            type="search"
+            id="images-search"
+            data-i18n-placeholder="images.searchPlaceholder"
+            placeholder="Search prompts"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label class="label" for="images-model" data-i18n="images.filterModel">Model</label>
+          <select class="input" id="images-model"></select>
+        </div>
+        <div class="field">
+          <label class="label" for="images-sort" data-i18n="images.sort">Sort</label>
+          <select class="input" id="images-sort">
+            <option value="new" data-i18n="images.sortNew">Newest first</option>
+            <option value="old" data-i18n="images.sortOld">Oldest first</option>
+          </select>
+        </div>
+        <div class="images-toolbar-actions">
+          <button class="btn btn-sm" type="button" id="images-select-all" data-i18n="images.selectAll">
+            Select all
+          </button>
+          <button class="btn btn-sm" type="button" id="images-download" data-i18n="images.downloadSelected" disabled>
+            Download selected
+          </button>
+          <button class="btn btn-sm btn-danger-quiet" type="button" id="images-delete" data-i18n="images.deleteSelected" disabled>
+            Delete selected
+          </button>
+        </div>
+      </div>
+
+      <p class="muted" id="images-count" role="status"></p>
+      <p class="muted" id="images-empty" data-i18n="images.empty" hidden>
+        No images yet. Switch the message bar to Image and generate one.
+      </p>
+      <div class="image-gallery" id="image-gallery"></div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/images-page.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

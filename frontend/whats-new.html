@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="whatsNew.title">What's new | Switchyard</title>
+    <meta name="description" content="The Switchyard changelog, newest first, with the date and features of every release." />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/whats-new" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="What's new | Switchyard" />
+    <meta property="og:description" content="The Switchyard changelog, newest first, with the date and features of every release." />
+    <meta property="og:url" content="SITE_URL/whats-new" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What's new | Switchyard" />
+    <meta name="twitter:description" content="The Switchyard changelog, newest first, with the date and features of every release." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 data-i18n="whatsNew.title">What's new</h1>
+        <p class="lede" data-i18n="whatsNew.lede">
+          Every release, newest first. The list is written from the features in this repository,
+          not from a template.
+        </p>
+      </div>
+      <div id="release-list"></div>
+    </main>
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/whats-new.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+# Install with: python -m pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^frontend/js/vendor/
+      - id: end-of-file-fixer
+        exclude: ^frontend/js/vendor/
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+      - id: check-json
+      - id: check-yaml
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.7
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: switchyard-audit
+        name: policy audit (emoji, em dashes, CDN URLs, secrets)
+        entry: python scripts/audit.py
+        language: system
+        pass_filenames: false
+        files: \.(py|js|html|css|json|md|yml|yaml)$
+      - id: switchyard-i18n
+        name: locale parity
+        entry: python scripts/check_i18n.py
+        language: system
+        pass_filenames: false
+        files: ^frontend/(locales|js)/
+      - id: switchyard-dependencies
+        name: pinned dependencies and vendored licenses
+        entry: python scripts/check_dependencies.py
+        language: system
+        pass_filenames: false
+        files: ^(requirements.*\.txt|frontend/(package\.json|js/vendor/))
+      - id: switchyard-frontend
+        name: JavaScript syntax and CSS structure
+        entry: python scripts/check_frontend.py
+        language: system
+        files: ^frontend/(js|css)/.*\.(js|css)$

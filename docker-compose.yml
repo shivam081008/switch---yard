@@ -1,0 +1,19 @@
+services:
+  switchyard:
+    build: .
+    image: switchyard:local
+    ports:
+      - "8000:8000"
+    environment:
+      SWITCHYARD_ENV: production
+      SWITCHYARD_ALLOWED_HOSTS: localhost,127.0.0.1
+      SWITCHYARD_SITE_URL: http://localhost:8000
+      SWITCHYARD_LOG_LEVEL: info
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

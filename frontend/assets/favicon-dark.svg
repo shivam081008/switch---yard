@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Switchyard">
+  <rect width="32" height="32" rx="6" fill="#0f1211"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="5.5" fill="none" stroke="#4fc3a1" stroke-width="1.2"/>
+  <path d="M9 8.5h6" stroke="#8ff0cf" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9 23.5h6" stroke="#8ff0cf" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14 23.5 23.5 12" stroke="#eceeed" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="14" cy="23.5" r="2.4" fill="#eceeed"/>
+  <circle cx="23.5" cy="12" r="2.4" fill="#eceeed"/>
+</svg>

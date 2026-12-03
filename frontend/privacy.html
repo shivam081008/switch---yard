@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.privacy">Privacy policy | Switchyard</title>
+    <meta
+      name="description"
+      content="What Switchyard stores in your browser, what the backend processes in memory, and how to delete everything."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/privacy" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy policy | Switchyard" />
+    <meta property="og:description" content="What Switchyard stores in your browser, what the backend processes in memory, and how to delete everything." />
+    <meta property="og:url" content="SITE_URL/privacy" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy policy | Switchyard" />
+    <meta name="twitter:description" content="What Switchyard stores in your browser, what the backend processes in memory, and how to delete everything." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page doc-page">
+      <h1 data-i18n="privacy.title">Privacy Policy</h1>
+      <p class="notice legal-note" data-i18n="legal.englishNote">
+        This is a translation of the interface only. The English version of this document is the
+        one that applies.
+      </p>
+      <p class="doc-meta">
+        Effective date: November 20th, 2026. This deployment is operated by Shivam Singla.
+      </p>
+
+      <p>
+        Switchyard is a browser application that talks to AI providers using API keys you supply.
+        This policy describes every piece of data the app touches, where it lives, and what leaves
+        your browser. It is written to match the code in this repository rather than to describe a
+        typical service, because Switchyard has no accounts and no server side storage at all.
+      </p>
+
+      <h2>1. What data exists</h2>
+      <p>There are three kinds of data in Switchyard:</p>
+      <ul>
+        <li>
+          <strong>API keys.</strong> One key per provider, only for providers you configure. A
+          provider without a key is never called.
+        </li>
+        <li>
+          <strong>Chats.</strong> The messages you write, the answers you receive, the provider and
+          model that produced each answer, and timestamps.
+        </li>
+        <li>
+          <strong>Settings.</strong> Your fallback order, cooldown minutes, model options, theme and
+          key storage mode.
+        </li>
+      </ul>
+
+      <h2>2. Where that data is stored</h2>
+      <table class="keys-table">
+        <caption class="sr-only">Data types and storage locations</caption>
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">Where it is stored</th>
+            <th scope="col">When it is removed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chats</td>
+            <td>IndexedDB in this browser, or local storage when IndexedDB is unavailable</td>
+            <td>When you delete the chat, clear site data, or use Delete all my data</td>
+          </tr>
+          <tr>
+            <td>API keys, default mode</td>
+            <td>Local storage in this browser, as plain text</td>
+            <td>When you remove the key, clear site data, or delete all data</td>
+          </tr>
+          <tr>
+            <td>API keys, passphrase mode</td>
+            <td>
+              Local storage, encrypted with AES-GCM. The AES key is derived from your passphrase
+              with PBKDF2-SHA256, a random salt and 310000 iterations. The passphrase itself is
+              never stored.
+            </td>
+            <td>When you remove the key or delete all data</td>
+          </tr>
+          <tr>
+            <td>API keys, session mode</td>
+            <td>Session storage in this tab</td>
+            <td>When the tab closes</td>
+          </tr>
+          <tr>
+            <td>Key hint and key times</td>
+            <td>
+              Local storage: the last four characters, last used time and last checked time for
+              each saved key. The hint can be hidden in Settings.
+            </td>
+            <td>When the key is removed or you delete all data</td>
+          </tr>
+          <tr>
+            <td>Settings, provider notes and cooldowns</td>
+            <td>Local storage, including short notes you type on a provider card</td>
+            <td>When you delete all data</td>
+          </tr>
+          <tr>
+            <td>Chat snapshots</td>
+            <td>
+              IndexedDB, up to three rolling copies of chat records. They never include keys or
+              provider notes.
+            </td>
+            <td>Automatically when rotated out, and by Delete all my data</td>
+          </tr>
+          <tr>
+            <td>Alert settings</td>
+            <td>
+              Local storage: whether sound or desktop notifications are on, and the sound volume.
+              Notification text is generated at the moment it is shown.
+            </td>
+            <td>When you delete all data</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Nothing in this list is sent to a database owned by Switchyard, because there is no
+        database.
+      </p>
+
+      <h2>No accounts</h2>
+      <p>
+        Switchyard has no accounts and no sign-in. There is no email address on file, no session
+        cookie and no user record. The backend stores nothing between requests, so API keys,
+        prompts, messages, chats and generated images never leave this browser except for the
+        one provider call you asked for.
+      </p>
+      <p>
+        Sub-processors: only the model providers you choose to call with your own keys. Each of
+        them processes data under its own terms.
+      </p>
+
+      <h2>3. What the backend processes</h2>
+      <p>
+        The backend exists because many providers block direct calls from a browser. It is a
+        stateless proxy. For each request it receives the provider name, the model name, the
+        message list, your options, and your key in the <code>X-Provider-Key</code> header.
+      </p>
+      <p>
+        The same applies when you click Convert to master prompt: the draft text in the message box
+        is sent to <code>/api/enhance</code> with the same header, held in memory for one upstream
+        call, and never stored or logged. That draft is not added to the chat and does not count
+        as a message.
+      </p>
+      <p>
+        Image generation uses the same stateless path. The prompt, negative prompt, size or
+        aspect ratio, count, seed and options go to <code>/api/image/generate</code> with your key
+        in the same header. When a provider returns an image URL, the backend fetches it itself,
+        checks its real type and size, and returns the bytes. It never stores an image, never
+        caches one, and never gives the browser a provider URL to load. Prompts and image bytes
+        are not logged.
+      </p>
+      <p>
+        That data is held in memory for the length of the upstream call and then discarded. The
+        server does not write it to a file, a database, a cache or a log. Request headers and
+        bodies are not logged, and error responses never echo a key or a raw provider payload.
+      </p>
+      <p>
+        Like any web service, the hosting infrastructure and network providers involved in
+        delivering the page may process connection level metadata such as IP addresses, request
+        times and user agent strings. Switchyard's own application logging is limited to the
+        server's own lifecycle messages, and access logging is disabled in the shipped start
+        command.
+      </p>
+
+      <h2>4. What the AI providers receive</h2>
+      <p>
+        Your messages and your key are forwarded to the provider you selected. That provider
+        receives the conversation needed to answer, the model name, your temperature and token
+        limit, and the key that identifies your account there.
+      </p>
+      <p>
+        When you click Convert to master prompt, the draft in the message box is sent to your
+        chosen provider, through this backend, so it can be rewritten. The rest of the chat is not
+        part of that call. Edit or send the result yourself if you want to keep it.
+      </p>
+      <p>
+        Image prompts are sent only to the image provider you choose for that generation. That
+        provider may keep prompts and generated images under its own policy. Switchyard does not
+        add tracking data to an image and does not send generated images anywhere else. A prompt
+        is embedded in a PNG file only when you enable that option in Settings, Images.
+      </p>
+      <p>
+        Each provider has its own privacy policy, retention rules and training practices. Those are
+        outside Switchyard's control. Read the policy of every provider you configure. Links to the
+        provider pages are on the <a href="/help#keys">Help</a> page.
+      </p>
+
+      <h2>5. No analytics, advertising or tracking</h2>
+      <p>
+        Switchyard contains no analytics service, no advertising network, no session recording, no
+        error tracker and no third party fonts or scripts. Every script and style sheet is served
+        from this origin, and the Content Security Policy tells the browser to block anything else.
+        There are no cookies set by the application.
+      </p>
+
+      <h2>6. Local storage and cookies</h2>
+      <p>
+        The app uses browser storage, not cookies, and only for the data listed in section 2. The
+        theme is stored on its own so it can be applied before the page draws. Clearing site data
+        for this origin removes everything. The Data and privacy panel shows an estimate of the
+        space used by chats, trash, drafts, cached app files and settings; it reads the browser
+        estimate locally and sends nothing.
+      </p>
+
+      <p>
+        Generated images are stored as Blobs in this browser's IndexedDB, next to the chat that
+        references them by id. They are not uploaded anywhere for safekeeping. The Images page and
+        Settings, Images can delete them, and Delete all my data removes the image store with the
+        rest of your data.
+      </p>
+
+      <h2>7. How to delete your data</h2>
+      <ul>
+        <li>
+          <strong>Everything at once:</strong> open Settings, choose Data and privacy, then Delete
+          all my data. This removes keys, chats, trash, drafts, settings, key hints, provider notes,
+          snapshots, cached app files and the theme choice from this browser.
+        </li>
+        <li>
+          <strong>One key:</strong> Settings, API keys, Remove key on that provider.
+        </li>
+        <li>
+          <strong>One chat:</strong> Chats page, Delete. Exporting first is recommended if you want
+          to keep it. The cleanup tool can also remove chats older than a chosen date, empty the
+          trash or clear cached app files, after showing a preview.
+        </li>
+        <li>
+          <strong>Everything through the browser:</strong> clear site data for this origin in the
+          browser settings. That also removes data this page cannot reach.
+        </li>
+      </ul>
+
+      <h2>8. Risks of browser storage</h2>
+      <p>
+        Data in browser storage belongs to this origin. Any script that runs on this origin can
+        read it, including a script injected through a browser extension, a compromised
+        dependency, or a malicious page on the same origin. The passphrase mode protects keys at
+        rest, but not while they are unlocked in a session.
+      </p>
+      <p>
+        Keys also pass through the backend in memory for each request. If you do not control the
+        server that runs this deployment, or you do not trust its operator, do not enter keys you
+        cannot afford to expose. Use a key with a spending limit and revoke it when you are done.
+      </p>
+
+      <h2>9. Data retention</h2>
+      <p>
+        Server retention is zero. Switchyard stores nothing on the server and has no backup of your
+        chats. Retention in the browser lasts until you delete the data or the browser removes it,
+        for example when storage is cleared to free space or when private browsing ends.
+      </p>
+
+      <h2>10. Children</h2>
+      <p>
+        Switchyard is a developer tool for people who can hold their own API accounts. It is not
+        directed at children, and it should not be used by anyone below the minimum age at which
+        they can consent to data processing in their country, or below 13, whichever is higher. No
+        age verification is performed because no personal data is collected by the operator.
+      </p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>
+        Material changes are published on this page with a new effective date. Because there are
+        no accounts, there is no mailing list to notify. If you want to track changes, watch the
+        repository that hosts this deployment.
+      </p>
+
+      <h2>12. Service worker, drafts and diagnostics</h2>
+      <p>
+        If you install Switchyard, a service worker stores a copy of the static files needed to
+        open the app: pages, style sheets, modules, fonts and locale files. It never caches or
+        intercepts requests under <code>/api</code>, and it never reads your keys, drafts, chats or
+        messages. The cache is named after the app version and old versions are deleted when a new
+        one activates. "Delete all my data" removes these caches along with everything else.
+      </p>
+      <p>
+        Unsent drafts and deleted items in the trash are stored only in this browser, under their
+        own local storage keys. Drafts are cleared when a message is sent or the box is emptied.
+        Trash entries are removed automatically after 30 days, and immediately by "Delete all my
+        data".
+      </p>
+      <p>
+        The diagnostics report in Help is built inside this browser from the app version, browser
+        and operating system family, theme, language, enabled feature names, configured provider
+        names and the last 20 error categories. It contains no keys, message text, chat titles or
+        URLs with query strings. Nothing is copied until you select Copy diagnostics, and nothing
+        is sent anywhere.
+      </p>
+      <p>
+        Audio and desktop alerts are optional and off by default. Enabling desktop alerts asks the
+        browser for notification permission; if you refuse, the option stays off and the rest of the
+        app is unchanged. Notifications contain only a generic translated status, never a chat
+        title, message text or model output. The short tone is a local file, and it plays only after
+        you turn sound on.
+      </p>
+      <p>
+        When several tabs are open, they exchange chat, settings, trash and key status changes over
+        BroadcastChannel with a storage event fallback. These messages stay inside this browser and
+        are not sent to the server. Conflict copies are stored locally in the same chat store as
+        your other chats.
+      </p>
+
+      <h2>13. Contact</h2>
+      <p>
+        Questions about this policy, or a request about data held by this deployment, can be sent
+        to shivamsingla081008@gmail.com. Because chats and keys are only in your own browser, the operator
+        cannot read, export or delete them for you.
+      </p>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/app.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

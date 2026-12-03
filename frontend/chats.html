@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.chats">Chats | Switchyard</title>
+    <meta
+      name="description"
+      content="Search, rename, export and delete the chats stored in this browser."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/chats" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chats | Switchyard" />
+    <meta property="og:description" content="Search, rename, export and delete the chats stored in this browser." />
+    <meta property="og:url" content="SITE_URL/chats" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chats | Switchyard" />
+    <meta name="twitter:description" content="Search, rename, export and delete the chats stored in this browser." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 data-i18n="chats.title">Chats</h1>
+        <p class="lede" data-i18n="chats.lede">
+          Every chat is stored in this browser. Nothing is uploaded to a server for safekeeping,
+          so clearing site data removes these conversations.
+        </p>
+      </div>
+
+      <div class="chats-toolbar">
+        <div class="search-field">
+          <span class="search-icon" id="chats-search-icon"></span>
+          <label class="sr-only" for="chats-search" data-i18n="chats.search.label">Search chats and messages</label>
+          <input
+            class="input input-search"
+            type="search"
+            id="chats-search"
+            data-i18n-placeholder="chats.search.placeholder"
+            placeholder="Search titles and messages"
+            autocomplete="off"
+          />
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="chats-new">
+          <span class="btn-icon-slot" id="chats-new-icon"></span>
+          <span data-i18n="chats.new">New chat</span>
+        </button>
+        <label class="check-inline">
+          <input type="checkbox" id="chats-archived" />
+          <span data-i18n="chats.archived">Show archived</span>
+        </label>
+        <p class="chats-count" id="chats-count"></p>
+      </div>
+
+      <ul id="chats-list"></ul>
+
+      <div class="empty-state" id="chats-empty" hidden>
+        <h2 class="empty-title" data-i18n="chats.empty.title">No chats yet</h2>
+        <p class="empty-text" data-i18n="chats.empty.text">
+          Your conversations appear here after the first message. Each chat keeps the model that
+          wrote every answer, so you can see where a switch happened.
+        </p>
+        <a class="btn btn-primary" href="/?new=1" data-i18n="chats.empty.action">Start a chat</a>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/chats.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

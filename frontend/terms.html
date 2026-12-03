@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.terms">Terms | Switchyard</title>
+    <meta
+      name="description"
+      content="The terms that apply to using this Switchyard deployment, including acceptable use, your own API keys, costs and liability."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/terms" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Terms | Switchyard" />
+    <meta property="og:description" content="The terms that apply to using this Switchyard deployment, including acceptable use, your own API keys, costs and liability." />
+    <meta property="og:url" content="SITE_URL/terms" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terms | Switchyard" />
+    <meta name="twitter:description" content="The terms that apply to using this Switchyard deployment, including acceptable use, your own API keys, costs and liability." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page doc-page">
+      <h1 data-i18n="terms.title">Terms and Conditions</h1>
+      <p class="notice legal-note" data-i18n="legal.englishNote">
+        This is a translation of the interface only. The English version of this document is the
+        one that applies.
+      </p>
+      <p class="doc-meta">
+        Effective date: [EFFECTIVE_DATE]. These terms apply to the Switchyard deployment operated
+        by [OPERATOR_NAME].
+      </p>
+
+      <h2>1. Agreement</h2>
+      <p>
+        By loading this application and using it, you agree to these terms. If you do not agree,
+        stop using the deployment and remove any stored data through Settings. There is no account
+        to close, so leaving is immediate.
+      </p>
+
+      <p>
+        Acceptable use includes the rules in section 3. Using the service to break a model
+        provider's terms, to attack the service or another person, or to store unlawful material
+        is not allowed, and access may be ended for it.
+      </p>
+
+      <h2>2. What Switchyard is</h2>
+      <p>
+        Switchyard is a browser interface plus a stateless proxy. It sends the conversation you
+        have written to AI providers you choose, using API keys you supply, and it can move a
+        conversation from one provider to another when the first one fails. It does not provide AI
+        models, does not resell provider capacity, and does not act as an intermediary for billing.
+      </p>
+
+      <h2>3. Acceptable use</h2>
+      <p>You agree not to use this deployment to:</p>
+      <ul>
+        <li>break the terms of any AI provider whose key you use;</li>
+        <li>create or distribute content that is illegal where you or the operator are located;</li>
+        <li>
+          attack, overload or probe the server, including attempts to bypass its rate limits, its
+          provider list, or its address rules for custom endpoints;
+        </li>
+        <li>
+          send credentials, personal data about other people, or regulated data that the selected
+          provider is not permitted to process;
+        </li>
+        <li>resell access to the deployment or present it as your own service.</li>
+      </ul>
+
+      <h2>4. Your API keys and provider terms</h2>
+      <p>
+        You are responsible for every key you enter. Keys must belong to accounts you are allowed
+        to use. Your use of a provider is governed by that provider's terms, acceptable use policy
+        and privacy policy, not by these terms. If a provider suspends your account, Switchyard
+        cannot appeal on your behalf.
+      </p>
+      <p>
+        Keys are stored in your browser and are sent to the backend for each request. Keep them
+        limited: use keys with spending caps, rotate them, and revoke any key you believe has been
+        exposed. Do not enter a key you are not willing to have processed by this server in memory.
+      </p>
+      <p>
+        Image generation sends your prompt to the image provider you choose and is governed by that
+        provider's terms, including its content policy. You are responsible for the prompts you
+        send, for following those terms, and for how you use, publish or distribute generated
+        images. Switchyard relays the request and the result; it does not grant rights to an image
+        and does not review every result.
+      </p>
+
+      <h2>5. Costs</h2>
+      <p>
+        Using a provider usually costs money, charged by that provider to your account. Switchyard
+        does not bill you, does not take a share of provider charges, and cannot issue refunds for
+        provider usage. Automatic switching can increase spending, because a single message may be
+        sent to more than one provider after a failure. Image generation can also cost money per
+        image, and testing an image key sends one small image. Set spending limits with each
+        provider and turn automatic switching off if you want to approve each move yourself.
+      </p>
+
+      <h2>6. No warranty</h2>
+      <p>
+        The application is provided as is and as available, without warranties of any kind,
+        whether express or implied, including fitness for a particular purpose, accuracy of model
+        output, uninterrupted operation or freedom from defects. Model answers can be wrong,
+        incomplete or offensive. Verify anything that matters before you rely on it.
+      </p>
+
+      <h2>7. Limitation of liability</h2>
+      <p>
+        To the fullest extent permitted by law, [OPERATOR_NAME] is not liable for indirect,
+        incidental, special or consequential damages, for lost profits, for lost data, for provider
+        charges, or for any decision you make based on model output. Where liability cannot be
+        excluded, it is limited to the amount you paid the operator for this deployment, which is
+        zero for a free deployment.
+      </p>
+
+      <h2>8. Availability and changes</h2>
+      <p>
+        The deployment may change, be suspended or be shut down at any time without notice.
+        Features can be added or removed, and the list of supported providers can change as
+        providers change their APIs. There is no service level agreement and no guarantee that an
+        interrupted answer can be recovered.
+      </p>
+
+      <h2>9. Intellectual property</h2>
+      <p>
+        The Switchyard source code, name, interface and logo belong to their respective authors and
+        are provided under the licence published with the repository. Your conversations and the
+        keys you enter remain yours. Model output belongs to whoever holds it under the terms of
+        the provider that produced it.
+      </p>
+
+      <h2>10. Termination</h2>
+      <p>
+        You may stop using the application at any time and delete your local data in Settings. The
+        operator may block an address or stop serving the application if it is abused or if
+        running it becomes impractical.
+      </p>
+
+      <h2>11. Governing details</h2>
+      <p>
+        These terms are governed by the laws that apply at the operator's principal place of
+        business, and disputes are handled by the courts there, unless local consumer law gives you
+        a stronger right. [OPERATOR_NAME] can confirm the exact jurisdiction and address on
+        request.
+      </p>
+
+      <h2>12. Contact</h2>
+      <p>
+        Questions about these terms can be sent to [CONTACT_EMAIL]. Questions about an AI provider,
+        a charge or a model's output must go to that provider.
+      </p>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/app.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

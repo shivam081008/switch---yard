@@ -1,0 +1,22 @@
+# Local and development files that are not uploaded to Vercel.
+# Nothing the backend reads at runtime may be listed here: the frontend
+# directory, the backend package and the requirements files all ship.
+.venv/
+venv/
+env/
+.git/
+.github/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+**/__pycache__/
+**/*.pyc
+frontend/node_modules/
+docs/
+scripts/
+*.log
+devserver.log
+Dockerfile
+.dockerignore
+docker-compose.yml
+.pre-commit-config.yaml

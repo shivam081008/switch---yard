@@ -1,0 +1,159 @@
+/*
+ * Dashboard: a card grid on the shared page shell. Cards use the .card
+ * component, so only the grid and the list rows inside a card live here.
+ */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* One equal row height for every card, so the grid reads as even blocks. */
+  grid-auto-rows: 1fr;
+  gap: var(--sp-4);
+  align-items: stretch;
+}
+
+.dash-card {
+  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-size: var(--fs-14);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.checklist .state {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--text-subtle);
+  min-width: 3.4em;
+}
+
+.checklist li[data-done="true"] .state {
+  color: var(--success);
+}
+
+.checklist a {
+  margin-inline-start: auto;
+  color: var(--link);
+  font-size: var(--fs-13);
+}
+
+.provider-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.provider-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-1) var(--sp-3);
+  align-items: center;
+  font-size: var(--fs-14);
+}
+
+.provider-name {
+  font-weight: 600;
+}
+
+.provider-meta {
+  grid-column: 1 / -1;
+  color: var(--text-subtle);
+  font-size: var(--fs-12);
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.recent-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-14);
+}
+
+.recent-list li:last-child a {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.recent-list a:hover {
+  color: var(--link);
+}
+
+.recent-time {
+  color: var(--text-subtle);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.image-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.image-strip img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.dash-card > .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 860px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-card * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

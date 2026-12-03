@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.settings">Settings | Switchyard</title>
+    <meta
+      name="description"
+      content="Add API keys, rank your fallback models, set model options and choose how keys are stored in this browser."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/settings" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Settings | Switchyard" />
+    <meta property="og:description" content="Add API keys, rank your fallback models, set model options and choose how keys are stored in this browser." />
+    <meta property="og:url" content="SITE_URL/settings" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Settings | Switchyard" />
+    <meta name="twitter:description" content="Add API keys, rank your fallback models, set model options and choose how keys are stored in this browser." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 data-i18n="settings.title">Settings</h1>
+        <p class="lede" data-i18n="settings.lede">
+          Keys, fallback order, model options and storage. Everything on this page is saved in
+          this browser only.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist" data-i18n-aria-label="settings.tabs.label" aria-label="Settings sections">
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-keys"
+          data-tab="keys"
+          aria-controls="panel-keys"
+          aria-selected="true"
+          data-i18n="settings.tab.keys"
+        >
+          API keys
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-fallback"
+          data-tab="fallback"
+          aria-controls="panel-fallback"
+          aria-selected="false"
+          tabindex="-1"
+          data-i18n="settings.tab.fallback"
+        >
+          Fallback order
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-model"
+          data-tab="model"
+          aria-controls="panel-model"
+          aria-selected="false"
+          tabindex="-1"
+          data-i18n="settings.tab.model"
+        >
+          Model options
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-appearance"
+          data-tab="appearance"
+          aria-controls="panel-appearance"
+          aria-selected="false"
+          tabindex="-1"
+          data-i18n="settings.tab.appearance"
+        >
+          Appearance
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-images"
+          data-tab="images"
+          aria-controls="panel-images"
+          aria-selected="false"
+          tabindex="-1"
+          data-i18n="settings.tab.images"
+        >
+          Images
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-data"
+          data-tab="data"
+          aria-controls="panel-data"
+          aria-selected="false"
+          tabindex="-1"
+          data-i18n="settings.tab.data"
+        >
+          Data and privacy
+        </button>
+      </div>
+
+      <section
+        class="tab-panel"
+        id="panel-keys"
+        role="tabpanel"
+        aria-labelledby="tab-keys"
+        tabindex="0"
+      >
+        <p class="panel-note" data-i18n="settings.keys.note">
+          Every key is optional. A provider without a key is never contacted and is shown as Not
+          configured. Keys are sent to this server only for the request that uses them.
+        </p>
+        <div class="key-toolbar" id="key-recheck"></div>
+        <div class="provider-grid" id="provider-cards"></div>
+
+        <section class="panel custom-api-panel" aria-labelledby="custom-api-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="custom-api-title" data-i18n="settings.custom.title">Custom APIs</h2>
+              <p class="panel-note" data-i18n="settings.custom.note">
+                Add any endpoint that speaks the OpenAI chat completions format. Each one gets its
+                own key, model and place in the fallback order.
+              </p>
+            </div>
+            <button
+              class="btn btn-sm"
+              type="button"
+              id="custom-api-open"
+              aria-expanded="false"
+              aria-controls="custom-api-form"
+              data-i18n="settings.custom.open"
+            >
+              Add a custom API
+            </button>
+          </div>
+
+          <form class="custom-api-form" id="custom-api-form" hidden>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="custom-api-name" data-i18n="settings.custom.name">Name</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="custom-api-name"
+                  maxlength="60"
+                  autocomplete="off"
+                  placeholder="My gateway"
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="custom-api-url" data-i18n="settings.custom.url">Base URL</label>
+                <input
+                  class="input"
+                  type="url"
+                  id="custom-api-url"
+                  maxlength="2048"
+                  autocomplete="off"
+                  placeholder="https://gateway.example.com/v1"
+                />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="custom-api-model" data-i18n="settings.custom.model">Model name</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="custom-api-model"
+                  maxlength="128"
+                  autocomplete="off"
+                  placeholder="gpt-4o-mini"
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="custom-api-context" data-i18n="settings.custom.context">Context window (tokens)</label>
+                <input
+                  class="input"
+                  type="number"
+                  id="custom-api-context"
+                  min="1000"
+                  max="2000000"
+                  step="1"
+                  value="32000"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="custom-api-key" data-i18n="settings.custom.key">API key (optional)</label>
+              <input
+                class="input"
+                type="password"
+                id="custom-api-key"
+                maxlength="500"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Stored in this browser with your other keys"
+              />
+              <p class="field-hint" data-i18n="settings.custom.keyHint">
+                You can leave this empty and add the key on the new card. The server refuses
+                private, loopback and link local addresses.
+              </p>
+            </div>
+            <p class="field-hint" id="custom-api-error" role="alert"></p>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" type="submit" data-i18n="settings.custom.add">Add API</button>
+              <button class="btn btn-sm" type="button" id="custom-api-cancel" data-i18n="common.cancel">Cancel</button>
+            </div>
+          </form>
+
+          <div class="provider-grid" id="custom-api-grid"></div>
+          <p class="muted small" id="custom-api-empty" data-i18n="settings.custom.empty">
+            No custom API yet. Open Add a custom API to create one.
+          </p>
+        </section>
+      </section>
+
+      <section
+        class="tab-panel"
+        id="panel-fallback"
+        role="tabpanel"
+        aria-labelledby="tab-fallback"
+        tabindex="0"
+        hidden
+      >
+        <div class="card">
+          <h2 data-i18n="settings.fallback.title">Fallback order</h2>
+          <p data-i18n="settings.fallback.text">
+            When the active model fails with a rate limit, an exhausted quota, an outage or a
+            timeout, Switchyard tries the next provider in this list that has a key. Drag a row,
+            or use its up and down buttons, to change the order.
+          </p>
+          <ul class="fallback-list" id="fallback-list"></ul>
+          <p class="muted small" id="fallback-empty" data-i18n="settings.fallback.empty" hidden>
+            No provider has a key yet. Add one on the API keys tab to build this list.
+          </p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="settings.fallback.switching">Switching behaviour</h2>
+          <div class="checkbox-row">
+            <input type="checkbox" id="auto-switch" />
+            <label for="auto-switch">
+              <span data-i18n="settings.fallback.auto">Switch models automatically</span>
+              <span class="field-hint" data-i18n="settings.fallback.autoHint">
+                When this is off, Switchyard asks before moving the conversation to another
+                model.
+              </span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="label" for="cooldown-minutes" data-i18n="settings.fallback.cooldown">
+              Cooldown after a rate limit (minutes)
+            </label>
+            <input
+              class="input"
+              type="number"
+              id="cooldown-minutes"
+              min="0"
+              max="120"
+              step="1"
+              inputmode="numeric"
+            />
+            <p class="field-hint" data-i18n="settings.fallback.cooldownHint">
+              A provider that answered with a rate limit is skipped for this long. Picking it
+              yourself in the model list still works.
+            </p>
+          </div>
+        </div>
+        <div id="threshold-settings"></div>
+      </section>
+
+      <section
+        class="tab-panel"
+        id="panel-images"
+        role="tabpanel"
+        aria-labelledby="tab-images"
+        tabindex="0"
+        hidden
+      >
+        <p class="panel-note" data-i18n="settings.images.note">
+          Add a key for each image provider you want to use. Only providers with a key appear in
+          Image mode. Prompts go to the provider you choose; images stay in this browser.
+        </p>
+        <div class="provider-grid" id="image-provider-cards"></div>
+
+        <div class="card">
+          <h2 data-i18n="settings.images.orderTitle">Image fallback order</h2>
+          <p class="muted" data-i18n="settings.images.orderText">
+            A separate order for image models. When an image request is rate limited, out of
+            quota, or the provider is down, the next model here that has a key and is below the
+            threshold is tried.
+          </p>
+          <ul class="fallback-list" id="image-order-list"></ul>
+          <p class="muted small" id="image-order-empty" data-i18n="settings.images.orderEmpty" hidden>
+            No image provider has a key yet.
+          </p>
+        </div>
+
+        <div class="card" id="image-storage">
+          <h2 data-i18n="settings.images.storageTitle">Image storage</h2>
+        </div>
+      </section>
+
+      <section
+        class="tab-panel"
+        id="panel-model"
+        role="tabpanel"
+        aria-labelledby="tab-model"
+        tabindex="0"
+        hidden
+      >
+        <div class="card">
+          <h2 data-i18n="settings.model.global">Global model options</h2>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="global-temperature" data-i18n="settings.model.temperature">Temperature</label>
+              <input
+                class="input"
+                type="number"
+                id="global-temperature"
+                min="0"
+                max="2"
+                step="0.1"
+                inputmode="decimal"
+              />
+              <p class="field-hint" data-i18n="settings.model.temperatureHint">0 is focused, 2 is varied.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="global-max-tokens" data-i18n="settings.model.maxTokens">Max output tokens</label>
+              <input
+                class="input"
+                type="number"
+                id="global-max-tokens"
+                min="1"
+                max="32000"
+                step="1"
+                inputmode="numeric"
+              />
+              <p class="field-hint" data-i18n="settings.model.maxTokensHint">The most tokens one answer may use.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="global-system-prompt" data-i18n="settings.model.system">System prompt</label>
+            <textarea
+              class="input textarea"
+              id="global-system-prompt"
+              rows="4"
+              maxlength="16000"
+              data-i18n-placeholder="settings.model.systemPlaceholder"
+              placeholder="Optional instructions sent before the conversation."
+            ></textarea>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="settings.model.overrides">Per provider overrides</h2>
+          <p class="muted" data-i18n="settings.model.overridesNote">
+            Leave a field empty to use the global value. Overrides apply only to the provider they
+            are set on.
+          </p>
+          <p class="muted small" id="per-model-empty" data-i18n="settings.model.overridesEmpty" hidden>
+            Add a key first, then its overrides appear here.
+          </p>
+          <div id="per-model-options"></div>
+        </div>
+      </section>
+
+      <section
+        class="tab-panel"
+        id="panel-appearance"
+        role="tabpanel"
+        aria-labelledby="tab-appearance"
+        tabindex="0"
+        hidden
+      >
+        <div class="card">
+          <h2 data-i18n="settings.appearance.theme">Theme</h2>
+          <p class="muted" data-i18n="settings.appearance.themeNote">
+            System follows the setting of your operating system. The choice is remembered in this
+            browser.
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="theme-choice" value="light" />
+              <span class="radio-text">
+                <strong data-i18n="settings.appearance.light">Light</strong>
+                <span data-i18n="settings.appearance.lightNote">Light surfaces, dark text.</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="theme-choice" value="dark" />
+              <span class="radio-text">
+                <strong data-i18n="settings.appearance.dark">Dark</strong>
+                <span data-i18n="settings.appearance.darkNote">Dark surfaces, light text.</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="theme-choice" value="system" />
+              <span class="radio-text">
+                <strong data-i18n="settings.appearance.system">System</strong>
+                <span data-i18n="settings.appearance.systemNote">Match the operating system setting.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settings.display.title">Display</h2>
+          <p class="muted" data-i18n="settings.display.note">
+            These apply right away and are saved in this browser.
+          </p>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="display-font-size" data-i18n="settings.display.fontSize">Font size</label>
+              <select class="input" id="display-font-size"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="display-chat-width" data-i18n="settings.display.width">Chat width</label>
+              <select class="input" id="display-chat-width"></select>
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="display-compact" />
+            <label for="display-compact">
+              <span data-i18n="settings.display.compact">Compact mode</span>
+              <span class="field-hint" data-i18n="settings.display.compactHint">
+                Less space between messages, tighter rows. Touch targets stay at 44px.
+              </span>
+            </label>
+          </div>
+
+          <h3 class="display-preview-title" data-i18n="settings.display.preview">Preview</h3>
+          <div class="display-preview">
+            <p class="display-preview-meta" id="display-preview-meta"></p>
+            <p class="display-preview-message" id="display-preview-message"></p>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-sm" type="button" id="display-reset" data-i18n="settings.display.reset">
+              Reset display settings
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settings.language.title">Language</h2>
+          <p class="muted" data-i18n="settings.language.note">
+            The interface language. The legal text stays in English unless a reviewed translation
+            exists.
+          </p>
+          <div class="field">
+            <label class="label" for="display-language" data-i18n="settings.language.title">Language</label>
+            <select class="input" id="display-language"></select>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="tab-panel"
+        id="panel-data"
+        role="tabpanel"
+        aria-labelledby="tab-data"
+        tabindex="0"
+        hidden
+      >
+        <div class="card">
+          <h2 data-i18n="settings.data.storage">How keys are stored</h2>
+          <p class="muted" data-i18n="settings.data.storageNote">
+            Any script that runs on this origin can read browser storage. Encryption protects the
+            keys at rest, not from a script that runs while your passphrase is unlocked.
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="storage-mode" value="local" />
+              <span class="radio-text">
+                <strong data-i18n="settings.data.local">Saved in this browser</strong>
+                <span data-i18n="settings.data.localNote">Default. Keys are kept in local storage so you do not re-enter them.</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="storage-mode" value="passphrase" />
+              <span class="radio-text">
+                <strong data-i18n="settings.data.passphrase">Encrypted with a passphrase</strong>
+                <span data-i18n="settings.data.passphraseNote">
+                  PBKDF2 with SHA-256 and 310000 iterations derives an AES-GCM key. The
+                  passphrase is never stored and is asked for once per session.
+                </span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="storage-mode" value="session" />
+              <span class="radio-text">
+                <strong data-i18n="settings.data.session">This tab only</strong>
+                <span data-i18n="settings.data.sessionNote">Keys live in session storage and disappear when the tab closes.</span>
+              </span>
+            </label>
+          </div>
+          <div class="notice" id="passphrase-panel" hidden>
+            <p class="label" id="passphrase-label" data-i18n="settings.data.passphraseLabel">Unlock your keys</p>
+            <div class="input-row">
+              <label class="sr-only" for="passphrase-input" data-i18n="settings.data.passphraseField">Passphrase</label>
+              <input
+                class="input"
+                type="password"
+                id="passphrase-input"
+                autocomplete="current-password"
+                maxlength="200"
+              />
+              <button class="btn" type="button" id="passphrase-unlock" data-i18n="settings.data.unlock">Unlock</button>
+            </div>
+            <p class="field-hint" id="passphrase-status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settings.data.exportTitle">Export and import</h2>
+          <p class="muted" id="export-note"></p>
+          <div class="actions-row">
+            <button class="btn" type="button" id="export-all" data-i18n="settings.data.exportButton">Export all chats as JSON</button>
+            <button class="btn" type="button" id="export-with-images" data-i18n="settings.data.exportWithImages">Export chats with images</button>
+            <button class="btn" type="button" id="export-image-files" data-i18n="settings.data.exportImages">Export images as files</button>
+            <div class="field">
+              <label class="label" for="import-file" data-i18n="settings.data.importLabel">Import a Switchyard JSON export</label>
+              <input class="input" type="file" id="import-file" accept="application/json,.json" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settings.data.deleteTitle">Delete everything</h2>
+          <p class="muted" data-i18n="settings.data.deleteText">
+            This removes keys, chats, settings and the theme choice from this browser. There is no
+            copy on the server, so the deletion is final.
+          </p>
+          <button class="btn btn-danger" type="button" id="delete-all" data-i18n="settings.data.deleteButton">
+            Delete all my data
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/settings.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

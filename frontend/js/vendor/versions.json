@@ -1,0 +1,20 @@
+{
+  "katex": {
+    "version": "0.16.11",
+    "license": "MIT",
+    "licenseFile": "katex/LICENSE",
+    "files": ["katex/katex.min.js", "katex/auto-render.min.js", "katex/katex.min.css"]
+  },
+  "dompurify": {
+    "version": "3.2.4",
+    "license": "Apache-2.0 OR MPL-2.0",
+    "licenseFile": "dompurify.LICENSE",
+    "files": ["purify.es.mjs"]
+  },
+  "marked": {
+    "version": "15.0.7",
+    "license": "MIT",
+    "licenseFile": "marked.LICENSE.md",
+    "files": ["marked.esm.js"]
+  }
+}

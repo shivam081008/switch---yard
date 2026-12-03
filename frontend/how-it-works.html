@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.how">How it works | Switchyard</title>
+    <meta
+      name="description"
+      content="How Switchyard moves a conversation between AI models, when it switches automatically, and what the backend does with your data."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/how-it-works" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How it works | Switchyard" />
+    <meta property="og:description" content="How Switchyard moves a conversation between AI models, when it switches automatically, and what the backend does with your data." />
+    <meta property="og:url" content="SITE_URL/how-it-works" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How it works | Switchyard" />
+    <meta name="twitter:description" content="How Switchyard moves a conversation between AI models, when it switches automatically, and what the backend does with your data." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page doc-page">
+      <div class="page-head">
+        <h1 data-i18n="how.title">How Switchyard works</h1>
+        <p class="lede" data-i18n="how.lede">
+          One conversation, several models, your own API keys. This page describes exactly what
+          happens between typing a message and reading an answer.
+        </p>
+      </div>
+
+      <p class="notice legal-note" data-i18n="how.englishNote">
+        The detailed explanations below are available in English only for now.
+      </p>
+
+      <h2>What the app is for</h2>
+      <p>
+        Each AI provider has limits: a number of tokens per minute, a daily request cap, a
+        monthly credit balance. When one of those limits is reached, a chat normally stops and
+        you wait, or you start again on another model and lose the thread.
+      </p>
+      <p>
+        Switchyard keeps one conversation in a normalized form and can send it to any provider
+        you have a key for. If the active model fails with a problem that another model might not
+        have, the conversation continues on the next model in your ranking, with the whole
+        history attached.
+      </p>
+
+      <h2>No accounts</h2>
+      <p>
+        This deployment has no sign-in. Opening the app is enough. The backend accepts a model
+        request without a token, keeps no session and stores nothing, and your keys, prompts,
+        chats and images stay in this browser.
+      </p>
+
+      <h2>What happens when you press Send</h2>
+      <ol class="steps">
+        <li>
+          Your message is added to the chat in this browser and saved to local storage or
+          IndexedDB, depending on what the browser supports.
+        </li>
+        <li>
+          The page checks whether the chat fits the context window of the active model. If it does
+          not, the oldest messages are replaced with a short summary and a line is added to the
+          chat saying so.
+        </li>
+        <li>
+          The page sends the provider name, the model name, the message list and your options to
+          <code>/api/chat/stream</code> on this server, with the key in the
+          <code>X-Provider-Key</code> header.
+        </li>
+        <li>
+          The server validates the request, checks the provider against its fixed list, and calls
+          the provider. The key is used for that single call and then dropped. Nothing is written
+          to a database, a file or a log.
+        </li>
+        <li>
+          The answer streams back to the browser as server sent events. Text appears as it
+          arrives, and a Stop button cancels the request without discarding what was already
+          shown.
+        </li>
+      </ol>
+
+      <h2>Converting a draft before you send it</h2>
+      <p>
+        Convert to master prompt, next to Send, rewrites the text in the message box and puts the
+        result back in the same box. Nothing is sent and no message is added to the chat. You edit
+        or accept the result, then press Send yourself.
+      </p>
+      <ol class="steps">
+        <li>
+          The page sends the draft to <code>/api/enhance</code> with the key of the active model in
+          the <code>X-Provider-Key</code> header.
+        </li>
+        <li>
+          The server adds a fixed instruction: keep the same intent and every fact, never invent
+          details, state the goal first, add useful structure, mark assumptions as assumptions,
+          keep the writer's language and return only the prompt.
+        </li>
+        <li>
+          The model answers once, without streaming, and the server returns one rewritten prompt.
+          Neither the draft nor the answer is written to a file, a database or a log.
+        </li>
+        <li>
+          The page swaps the text in the message box with a 200ms cross-fade, or instantly when
+          the system asks for reduced motion.
+        </li>
+        <li>
+          If the model fails with a switchable error, the next model in your fallback order tries.
+          If every model fails, the draft stays untouched and a plain message appears under the
+          message box.
+        </li>
+      </ol>
+      <p>
+        The conversion is not part of the conversation: it is not saved in chat history, it does
+        not count as a message, and the original draft stays in memory only until you send it,
+        undo it or clear the box.
+      </p>
+
+      <h2>When one model fails</h2>
+      <p>
+        Not every failure should move the conversation. Switchyard sorts provider errors into
+        three groups, and the answer decides what happens next.
+      </p>
+      <table class="keys-table">
+        <caption class="sr-only">Provider failures and the resulting action</caption>
+        <thead>
+          <tr>
+            <th scope="col">Provider answer</th>
+            <th scope="col">What Switchyard does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>429 rate limit, quota or credit exhausted, 5xx outage, timeout, network error, overloaded</td>
+            <td>
+              Tries the next model in your fallback order and writes a line in the chat, for
+              example "Switched from Groq to Mistral: rate limit reached".
+            </td>
+          </tr>
+          <tr>
+            <td>401 or 403, a rejected key</td>
+            <td>
+              Marks that key as Rejected, does not try the same provider again, and moves on.
+            </td>
+          </tr>
+          <tr>
+            <td>400 caused by the request itself, for example blocked content</td>
+            <td>
+              Stops and shows the error with a "Retry with a different model" button. Switching
+              would not help, so it does not happen behind your back.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        When every configured model fails, the chat shows one message that lists each provider and
+        the reason it failed. Your message stays in the chat so you can send it again.
+      </p>
+
+      <h2>The fallback order and the cooldown</h2>
+      <p>
+        The order is the one you arrange in Settings, under Fallback order. Drag a row or use its
+        up and down buttons. Providers without a key are never part of the path.
+      </p>
+      <p>
+        After a rate limit, that provider is skipped for the cooldown you set, five minutes by
+        default. The cooldown only affects automatic switching. Choosing the provider yourself in
+        the model picker still works, because you may know that the limit has reset.
+      </p>
+      <p>
+        The automatic switch can be turned off in Settings, or from the chat toolbar. With it off,
+        a failed answer shows a question asking whether to move to the next model.
+      </p>
+
+      <h2 data-i18n="how.usage.title">Usage and the automatic switch threshold</h2>
+      <p data-i18n="how.usage.text">
+        Before each send and after each completed reply, Switchyard evaluates how much of the
+        active model's usage is left. The header slider sets the percentage at which it moves to
+        the next model in your fallback order that has a key, is not cooling down, is not
+        rejected and is below the threshold on every known source.
+      </p>
+      <p data-i18n="how.usage.sources">
+        The three sources are rate limit headers returned with a reply, a local quota you define
+        per provider, and the share of the active model's context window in use. Only a fixed
+        whitelist of numeric header fields leaves the backend. Local counters never leave the
+        browser. A source that reports nothing stays unknown.
+      </p>
+      <p data-i18n="how.usage.behavior">
+        A threshold of 100 disables threshold switching entirely, which is how the app behaved
+        before this feature. If every model is at or above the threshold, the current model stays
+        and one notice explains why. A switch inserts a visible line in the chat and records the
+        reason in the message details.
+      </p>
+      <p data-i18n="how.usage.policy">
+        A content policy refusal from a provider is a request error. It is shown plainly and
+        never triggers an automatic switch, for text or for images.
+      </p>
+
+      <h2 data-i18n="how.images.title">Image generation</h2>
+      <p data-i18n="how.images.text">
+        Image mode sends the prompt, negative prompt, size or aspect ratio, count, seed and
+        supported style options to the image provider through the backend. The backend fetches
+        any returned URL itself under the same address rules as custom endpoints, checks the real
+        file type, accepts only PNG, JPEG and WebP, and returns bytes. It never stores an image and
+        never gives the browser a provider URL to load.
+      </p>
+      <p data-i18n="how.images.storage">
+        The browser stores each image as a Blob in IndexedDB, referenced from the message by id.
+        Text models never receive image bytes; their history keeps the prompt and a short note
+        that an image was generated. Image fallback uses its own ranked list and the same
+        threshold, with image counts instead of tokens for a local quota.
+      </p>
+
+      <h2>When a model stops in the middle of an answer</h2>
+      <p>
+        Text that already arrived stays on screen. If the failure is one of the switchable kinds,
+        the next model receives the conversation plus the partial answer plus an instruction to
+        continue from the exact point where it stopped. A system line marks the join, and the new
+        answer is labelled with the model that finished it.
+      </p>
+
+      <h2>Context windows and summaries</h2>
+      <p>
+        Every provider entry has a context window value, editable in Settings. Switchyard keeps a
+        rough token estimate for the chat, four characters per token, and compares it with that
+        window.
+      </p>
+      <p>
+        When the conversation is too large, the system prompt and the most recent messages are
+        kept, and the oldest messages are summarized by the active model into a few sentences.
+        The summary is stored with the chat and a visible note explains what happened.
+      </p>
+
+      <h2>Where your keys and chats are</h2>
+      <p>
+        Chats, settings and keys are stored in your browser. By default keys sit in local storage.
+        You can switch to encrypted storage with a passphrase, or to session storage that empties
+        when the tab closes. Chats live in IndexedDB where available.
+      </p>
+      <p>
+        The backend is a proxy and nothing else. It has no accounts, no database and no file
+        writes. A key and the messages of a request exist in server memory for the length of that
+        request. The server does not log request headers or bodies, and it never echoes a key in a
+        response.
+      </p>
+
+      <h2>The interface, languages and the walkthrough</h2>
+      <p>
+        Every action the interface offers is described once, in a command registry. The command
+        palette (Ctrl and K, or the Commands button in the header) lists those commands, searches
+        their names and keywords, and runs the same code the buttons on each page run. The Help
+        page builds its shortcut table from the same list, so a new command appears everywhere at
+        once. Commands that need a page that is not open, or a key that is not stored, are shown
+        disabled with the reason.
+      </p>
+      <p>
+        Display settings change the root font scale, the width of the reading column and the
+        spacing in compact mode. They are stored with the other settings and applied by a small
+        script in the page head, before the first paint, so a saved choice never flashes at the
+        default size.
+      </p>
+      <p>
+        The interface is available in English, Hindi, Spanish, French, German and Portuguese. The
+        language is detected from the browser until you choose one in Settings or in the palette,
+        and the choice is remembered in this browser. Each language is one JSON file served from
+        this origin: no translation request leaves the page, and no text is sent to a provider.
+        English is the source of truth, and a missing entry falls back to it. The long explanatory
+        sections of the legal pages stay in English, with a note in the chosen language saying so.
+      </p>
+      <p>
+        On the first visit, a short walkthrough offers to pick a provider, open its key page, test
+        a key and put a first prompt in the message box. It can be skipped at any step, and
+        restarted later from the palette or from the Help page. A key is held in memory until you
+        finish or skip the test, and the panel never comes back on its own once it has been
+        finished or skipped.
+      </p>
+
+      <h2>What the backend refuses</h2>
+      <ul>
+        <li>Providers that are not on its fixed list, unless they are the custom https endpoint.</li>
+        <li>
+          Custom endpoints that are not https, that contain login details, or that resolve to a
+          private, loopback, link local or otherwise reserved address.
+        </li>
+        <li>
+          Custom endpoints whose host name resolves to a private address after the check, because
+          the connection is pinned to the address that was checked.
+        </li>
+        <li>Redirects to another address. A redirect is reported as an error instead.</li>
+        <li>Requests above the configured size, message count or message length.</li>
+      </ul>
+
+      <div class="notice">
+        <p>
+          Browser storage can be read by any script that runs on this origin. Keys also pass
+          through this server in memory on every request. Both facts are part of how the app
+          works, and they are written into the
+          <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <h2>Drafts, the trash and auto-lock</h2>
+      <p>
+        The composer saves unsent text in this browser about half a second after typing stops. The
+        draft is keyed by chat id, restored when that chat opens, and cleared when the message is
+        sent or the box is emptied. Converting a draft keeps the undo control intact, so the
+        original text can be brought back.
+      </p>
+      <p>
+        Deleting a chat or one message does not erase it straight away. The record moves to a trash
+        list in local storage, an Undo action is offered for ten seconds, and the Trash view on the
+        Chats page can restore it or remove it permanently. Entries older than thirty days are
+        purged the next time the list is read. Deleting all data clears the trash as well.
+      </p>
+      <p>
+        In passphrase mode, keys are decrypted into memory only after the passphrase is entered.
+        The auto-lock timer clears that memory after the chosen idle period. Keyboard, pointer and
+        touch input reset the timer. If a reply is still streaming, the lock waits until the stream
+        ends. Chats stay readable because they are stored separately from the keys. Quick clear
+        does the same immediately and hides the conversation until it is revealed again.
+      </p>
+
+      <h2>Scrolling, long chats and printing</h2>
+      <p>
+        New streamed text is followed only while the reader is within about one line of the bottom.
+        Scrolling up stops the follow, counts new text and offers Jump to latest. Above about 150
+        messages the list draws only the messages near the viewport, using estimated heights that
+        are corrected as messages are measured. The window includes extra messages above and below
+        the viewport so scroll position stays stable.
+      </p>
+      <p>
+        Printing switches the list back to a full render, hides the header, footer, sidebar,
+        composer and buttons, and writes black text on white paper with message authors and code
+        blocks kept intact. Browser find only sees messages that are currently drawn; the Help page
+        explains that limitation.
+      </p>
+
+      <h2>Math, tables and the reading view</h2>
+      <p>
+        Replies are Markdown, sanitized by DOMPurify before they reach the page. Inline and block
+        math is rendered by a local KaTeX build that is downloaded only when a reply contains math;
+        the output is MathML, which the same sanitizer accepts and which needs no inline style or a
+        weaker policy. A formula that KaTeX cannot parse stays as plain text. Rendered math is
+        measured like any other block, so the virtualized list keeps correct heights and print
+        shows the formulas.
+      </p>
+      <p>
+        Tables wider than the column scroll inside a labelled container, and two buttons copy the
+        table as CSV or as Markdown with quotes and line breaks escaped. Dates are grouped with
+        Today and Yesterday separators and localized dates after that. Message times use the same
+        locale, and the full timestamp is available on hover and focus. Assistant messages record
+        model, provider, timing, token estimates and switch status at the moment the reply finishes;
+        the Details row reads that record, and exports include it without any key.
+      </p>
+
+      <h2>Tabs, versions and snapshots</h2>
+      <p>
+        Every chat record has a version number. A write takes a Web Lock, writes the record, then
+        announces the change on BroadcastChannel; a storage event covers browsers without that
+        channel. Another tab applies the change and refreshes the list. If two tabs save different
+        content at the same version, the later writer keeps its own record and stores the other as a
+        copy with a clear label, so neither conversation is lost. Delete all my data, quick clear and
+        the lock state are broadcast the same way.
+      </p>
+      <p>
+        Chat data is snapshotted into IndexedDB at most once a day or after a large change, keeping
+        the last three. On load, a store that fails shape validation is left untouched; the recovery
+        screen offers the newest valid snapshot, an export of the damaged records, or a fresh start
+        after confirmation. Snapshots exclude keys and provider notes, and Delete all my data clears
+        them. The storage view in Settings uses <code>navigator.storage.estimate</code> when it is
+        available and a local byte count otherwise, and cleanup always previews its effect first.
+      </p>
+
+      <h2>Alerts, favicon and hints</h2>
+      <p>
+        Sound and desktop notifications are off until you turn them on. Enabling desktop alerts asks
+        the browser for permission at that moment and explains the result if permission is denied.
+        They fire only when a reply finishes or fails while the tab is in the background, and the
+        text is a generic status such as Reply ready. No chat title or message content is included.
+        The sound is a short local tone with its own volume setting.
+      </p>
+      <p>
+        While a reply streams, the favicon changes to a flat streaming mark, then to a ready mark
+        when it finishes, but only while the tab is hidden; returning to the tab restores the idle
+        icon. A dark variant is selected by the operating system colour scheme through a media
+        attribute. One-time hints appear above the chat for a feature the first time it is relevant.
+        They never block input, are announced politely, can be turned off, and can be reset from
+        Settings.
+      </p>
+
+      <h2>Installation and the service worker</h2>
+      <p>
+        The app ships a web app manifest and a service worker. The worker caches only the static
+        shell and locale files with a cache name that includes the version. It never caches or
+        intercepts <code>/api</code>, and it never reads keys, drafts, chats or message text.
+        Navigating while offline shows the small offline page if that page was cached. When a new
+        version is waiting, a notice offers Reload; the app never force-reloads during a streaming
+        reply. Remove everything with "Delete all my data", which also deletes these caches.
+      </p>
+
+      <h2>Appearance and accessibility</h2>
+      <p>
+        Light, dark, high contrast and System themes are available. System uses the operating
+        system preference and honours <code>prefers-contrast: more</code> by choosing the high
+        contrast palette. Six curated accent colours set links, focus rings and selected controls
+        through CSS variables before the first paint. The readable font option uses Atkinson
+        Hyperlegible by the Braille Institute of America, stored with the app under the SIL Open
+        Font License and loaded only when the option is on. Motion is limited
+        to short state changes and is removed under <code>prefers-reduced-motion</code>.
+      </p>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/app.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

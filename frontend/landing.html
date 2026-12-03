@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="landing.title">Switchyard: keep talking when a model stops</title>
+    <meta
+      name="description"
+      content="Switchyard moves your conversation to another model when one runs out of tokens or hits a rate limit. Bring your own API keys. Your keys and chats stay in your browser."
+    />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Your chat does not stop when one AI model does." />
+    <meta property="og:description" content="Switchyard moves your conversation to another model when one runs out of tokens or hits a limit. Bring your own API keys." />
+    <meta property="og:url" content="SITE_URL/" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ASSET_VERSION" sizes="180x180" />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/landing.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+    <script type="module" src="/js/landing.js?v=ASSET_VERSION"></script>
+  </head>
+  <body class="sy-public">
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+
+    <header class="pub-header">
+      <div class="wrap pub-header-inner">
+        <a class="pub-brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="22" height="22" decoding="async" />
+          <span>Switchyard</span>
+        </a>
+        <nav class="pub-nav" aria-label="Main">
+          <a href="/how-it-works" data-i18n="nav.how">Architecture</a>
+          <a href="/help" data-i18n="nav.help">Help</a>
+        </nav>
+        <div class="pub-actions">
+          <label class="sr-only" for="public-language" data-i18n="landing.language">Language</label>
+          <select class="input lang-select" id="public-language" data-language-select>
+            <option value="auto" data-i18n="settings.language.auto">Match my browser</option>
+          </select>
+          <button class="btn btn-sm theme-button" type="button" id="public-theme" data-i18n="header.theme.toDark">
+            Dark theme
+          </button>
+          <a class="btn btn-primary btn-sm" href="/app" data-i18n="landing.openDashboard">Open dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="landing.eyebrow">Bring your own keys</p>
+            <h1 data-i18n="landing.headline">Your chat does not stop when one AI model does.</h1>
+            <p class="hero-sub" data-i18n="landing.subline">
+              Switchyard moves your conversation to another model when one runs out of tokens or
+              hits a limit. Bring your own API keys. Your keys and chats stay in your browser.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/app" data-i18n="landing.getStarted">Get started</a>
+              <a class="btn" href="#how" data-i18n="landing.seeHow">See how it works</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dot"></span>
+                <span class="mock-model">Groq / llama-3.3-70b-versatile</span>
+                <span class="mock-threshold">
+                  <span>Switch at</span>
+                  <span class="mock-track"><span class="mock-fill"></span></span>
+                  <span>80%</span>
+                </span>
+              </div>
+              <div class="mock-log">
+                <div class="mock-bubble mock-user">Draft a release note for the new export option.</div>
+                <div class="mock-bubble mock-assistant">
+                  <span class="mock-meta">Groq / llama-3.3-70b-versatile</span>
+                  Here is a short note for the changelog, in the same voice as the last three releases.
+                </div>
+                <p class="mock-switch">
+                  <span class="mock-switch-mark"></span>
+                  Switched from Groq to Mistral: rate limit reached
+                </p>
+                <div class="mock-bubble mock-assistant">
+                  <span class="mock-meta">Mistral / mistral-large-latest</span>
+                  Continuing the draft where the previous model stopped.
+                </div>
+              </div>
+              <div class="mock-composer">
+                <span>Message Mistral. Type / for commands</span>
+                <span class="mock-send"></span>
+              </div>
+            </div>
+            <figcaption class="hero-caption" data-i18n="landing.heroCaption">
+              The chat window, rebuilt in the page itself. The system line marks where a rate limit
+              handed the conversation to the next model.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" id="how">
+        <div class="wrap">
+          <h2 data-i18n="landing.how.title">How it works</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3 data-i18n="landing.how.one.title">Add your keys</h3>
+              <p data-i18n="landing.how.one.body">
+                Paste a key for each provider you already pay for. Keys stay in this browser, and
+                you choose whether they are kept in local storage, in session storage or behind a
+                passphrase.
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3 data-i18n="landing.how.two.title">Chat</h3>
+              <p data-i18n="landing.how.two.body">
+                Pick a model, write a message and keep working. The reply streams in as usual, with
+                token counts and an estimated cost for the session.
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3 data-i18n="landing.how.three.title">Switchyard switches</h3>
+              <p data-i18n="landing.how.three.body">
+                When a model hits a rate limit, runs out of quota or reaches the usage threshold you
+                set, the next model in your order takes over and the same conversation continues.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band band-alt">
+        <div class="wrap">
+          <h2 data-i18n="landing.features.title">What you get</h2>
+          <ul class="feature-grid">
+            <li class="feature">
+              <h3 data-i18n="landing.features.failover.title">Automatic failover</h3>
+              <p data-i18n="landing.features.failover.body">
+                Rate limits, quota errors and outages move the conversation to your next model. You
+                can also switch by hand at any point.
+              </p>
+            </li>
+            <li class="feature">
+              <h3 data-i18n="landing.features.threshold.title">Usage threshold slider</h3>
+              <p data-i18n="landing.features.threshold.body">
+                Set the percentage of a model's context window where Switchyard should hand over,
+                from the header, before a request fails.
+              </p>
+            </li>
+            <li class="feature">
+              <h3 data-i18n="landing.features.master.title">Master prompt</h3>
+              <p data-i18n="landing.features.master.body">
+                Turn a rough request into a structured prompt with the model you already configured,
+                then edit it before sending.
+              </p>
+            </li>
+            <li class="feature">
+              <h3 data-i18n="landing.features.compare.title">Compare models</h3>
+              <p data-i18n="landing.features.compare.body">
+                Ask two or three models the same question at once, read the answers side by side and
+                keep the one you want in the conversation.
+              </p>
+            </li>
+            <li class="feature">
+              <h3 data-i18n="landing.features.studio.title">Image studio</h3>
+              <p data-i18n="landing.features.studio.body">
+                Generate images with the providers that support them, keep a gallery in this browser
+                and delete what you do not need.
+              </p>
+            </li>
+            <li class="feature">
+              <h3 data-i18n="landing.features.private.title">Private by design</h3>
+              <p data-i18n="landing.features.private.body">
+                Keys, prompts, messages and images are never stored on the server. The server
+                forwards your request to the provider you chose and keeps nothing.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap privacy-band">
+          <h2 data-i18n="landing.privacy.title">What the server sees</h2>
+          <div class="privacy-columns">
+            <div>
+              <h3 data-i18n="landing.privacy.sees">It receives</h3>
+              <ul>
+                <li data-i18n="landing.privacy.sees.one">The message you send, so it can be forwarded to the provider you picked.</li>
+                <li data-i18n="landing.privacy.sees.two">The key for that provider, in a request header, for that one call.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="landing.privacy.stores">It does not store or log</h3>
+              <ul>
+                <li data-i18n="landing.privacy.stores.one">API keys.</li>
+                <li data-i18n="landing.privacy.stores.two">Prompts, messages or chats.</li>
+                <li data-i18n="landing.privacy.stores.three">Generated images.</li>
+                <li data-i18n="landing.privacy.stores.four">Keys in logs.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="privacy-more">
+            <a href="/privacy" data-i18n="landing.privacy.link">Read the privacy policy</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="band band-alt">
+        <div class="wrap">
+          <h2 data-i18n="landing.providers.title">Supported providers</h2>
+          <p class="providers" data-i18n="landing.providers.list">
+            OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter, DeepSeek, xAI, Cerebras,
+            and any OpenAI compatible endpoint you run yourself.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <div class="wrap faq-wrap">
+          <h2 data-i18n="landing.faq.title">Questions</h2>
+          <details class="faq-item">
+            <summary data-i18n="landing.faq.keys.q">Do I need my own API keys?</summary>
+            <p data-i18n="landing.faq.keys.a">
+              Yes. Switchyard does not resell model access. You add a key for each provider you want
+              to use, and the provider bills you directly.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="landing.faq.pay.q">What do I pay for?</summary>
+            <p data-i18n="landing.faq.pay.a">
+              Your provider usage, at the provider's own prices. There is no Switchyard subscription
+              and no markup on tokens.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="landing.faq.storage.q">Where are my chats stored?</summary>
+            <p data-i18n="landing.faq.storage.a">
+              In this browser. Nothing is uploaded to a Switchyard database.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="landing.faq.out.q">What happens when every model is out?</summary>
+            <p data-i18n="landing.faq.out.a">
+              The turn stops and the interface tells you which models failed and why. Your message
+              stays in the box so you can retry after a wait or add another key.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="wrap cta-inner">
+          <h2 data-i18n="landing.cta.title">Keep the conversation going</h2>
+          <p data-i18n="landing.cta.body">
+            Add one key, send one message, and let the next model pick up when the first one stops.
+          </p>
+          <a class="btn btn-primary" href="/app" data-i18n="landing.getStarted">Get started</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pub-footer">
+      <div class="wrap pub-footer-inner">
+        <p data-i18n="footer.note">Your keys, prompts and chats stay in your browser.</p>
+        <nav class="pub-footer-links" aria-label="Footer">
+          <a href="/how-it-works" data-i18n="nav.how">Architecture</a>
+          <a href="/help" data-i18n="nav.help">Help</a>
+          <a href="/whats-new" data-i18n="footer.whatsNew">What's new</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="/terms" data-i18n="footer.terms">Terms</a>
+        </nav>
+        <p class="pub-footer-version"><span id="footer-year"></span></p>
+      </div>
+    </footer>
+  </body>
+</html>

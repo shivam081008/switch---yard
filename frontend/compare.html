@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="compare.title">Compare models | Switchyard</title>
+    <meta
+      name="description"
+      content="Ask two or three configured models the same question and read the answers side by side."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/compare.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="page-head">
+        <h1 id="compare-heading" tabindex="-1" data-i18n="compare.heading">Compare models</h1>
+        <p class="lede" data-i18n="compare.lede">
+          Ask two or three configured models the same question. Nothing switches automatically here.
+        </p>
+      </div>
+
+      <p class="compare-alert" id="compare-alert" role="alert" hidden></p>
+
+      <form class="card compare-form" id="compare-form">
+        <fieldset class="compare-models">
+          <legend data-i18n="compare.models.legend">Models to compare</legend>
+          <div class="model-choices" id="model-choices"></div>
+        </fieldset>
+        <div class="field">
+          <label class="label" for="compare-prompt" data-i18n="compare.prompt.label">Your question</label>
+          <textarea class="input compare-prompt" id="compare-prompt" rows="3" maxlength="32000"></textarea>
+        </div>
+        <div class="card-actions compare-actions">
+          <button class="btn btn-primary" type="submit" id="compare-run" data-i18n="compare.run">Compare answers</button>
+          <button class="btn" type="button" id="compare-stop" hidden data-i18n="chat.stop">Stop</button>
+        </div>
+      </form>
+
+      <section class="compare-columns" id="compare-columns" aria-live="polite" aria-label="Answers"></section>
+      <p class="muted" id="compare-empty" data-i18n="compare.empty">
+        Answers appear here, one column per model, with latency and token counts.
+      </p>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/compare.js?v=ASSET_VERSION"></script>
+  </body>
+</html>

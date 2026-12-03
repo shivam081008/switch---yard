@@ -1,0 +1,137 @@
+/* Compare: one question, two or three answers side by side. */
+
+.compare-alert {
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 2px solid var(--danger);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: var(--fs-13);
+}
+
+.compare-alert[hidden] {
+  display: none;
+}
+
+.compare-form {
+  padding: var(--sp-5);
+}
+
+.compare-models {
+  border: 0;
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+}
+
+.compare-models legend {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  margin-bottom: var(--sp-2);
+  padding: 0;
+}
+
+.model-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.model-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-13);
+  cursor: pointer;
+  background: var(--surface);
+  min-height: 36px;
+}
+
+.model-choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.compare-prompt {
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+  font-family: var(--font-sans);
+}
+
+.compare-form .field {
+  margin-bottom: 0;
+}
+
+.compare-actions {
+  margin-top: var(--sp-3);
+}
+
+.compare-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-4);
+}
+
+.compare-column {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-height: 220px;
+}
+
+.compare-column-head h2 {
+  margin: 0;
+  font-size: var(--fs-15);
+}
+
+.compare-model {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--text-subtle);
+  word-break: break-all;
+}
+
+.compare-status {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--text-subtle);
+}
+
+.compare-answer {
+  flex: 1;
+  white-space: pre-wrap;
+  font-size: var(--fs-14);
+  line-height: var(--lh-prose);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.compare-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  border-top: 1px solid var(--border);
+  padding-top: var(--sp-2);
+}
+
+.compare-meta {
+  font-size: var(--fs-12);
+  color: var(--text-subtle);
+  margin-inline-end: auto;
+}
+
+@media (max-width: 720px) {
+  .compare-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

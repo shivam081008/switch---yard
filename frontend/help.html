@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="app.title.help">Help | Switchyard</title>
+    <meta
+      name="description"
+      content="Where to create an API key for each supported provider, what each error message means, and the keyboard shortcuts."
+    />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="SITE_URL/help" />
+    <meta property="og:site_name" content="Switchyard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Help | Switchyard" />
+    <meta property="og:description" content="Where to create an API key for each supported provider, what each error message means, and the keyboard shortcuts." />
+    <meta property="og:url" content="SITE_URL/help" />
+    <meta property="og:image" content="SITE_URL/assets/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Help | Switchyard" />
+    <meta name="twitter:description" content="Where to create an API key for each supported provider, what each error message means, and the keyboard shortcuts." />
+    <meta name="twitter:image" content="SITE_URL/assets/social-preview.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=ASSET_VERSION" />
+
+    
+    <link rel="icon" href="/assets/favicon.svg?v=ASSET_VERSION" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-dark.svg?v=ASSET_VERSION" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png?v=ASSET_VERSION"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/apple-touch-icon.png?v=ASSET_VERSION"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/components.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/pages.css?v=ASSET_VERSION" />
+    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+    <script src="/js/display-init.js?v=ASSET_VERSION"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page doc-page faq">
+      <div class="page-head">
+        <h1 data-i18n="help.title">Help</h1>
+        <p class="lede" data-i18n="help.lede">
+          Where to get keys, what the error messages mean, and the keys you can press instead of
+          the mouse.
+        </p>
+      </div>
+
+      <p class="notice legal-note" data-i18n="help.englishNote">
+        The detailed explanations below are available in English only for now.
+      </p>
+      <p class="walkthrough-restart-row">
+        <button class="btn btn-sm" type="button" id="restart-walkthrough" data-i18n="help.restart">
+          Restart the walkthrough
+        </button>
+      </p>
+
+      <h2 id="keys" data-i18n="help.keys.title">Getting an API key</h2>
+      <p>
+        Each provider issues keys on its own site. Switchyard does not create accounts and never
+        asks for a password. Free tier availability changes without notice, so check the provider
+        page before relying on it.
+      </p>
+      <table class="keys-table">
+        <caption class="sr-only" data-i18n="help.table.caption">Supported providers and their key pages</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="help.table.provider">Provider</th>
+            <th scope="col" data-i18n="help.table.where">Where the key is created</th>
+            <th scope="col" data-i18n="help.table.tier">Free tier label</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OpenAI</td>
+            <td>
+              <a href="https://platform.openai.com/api-keys" rel="noopener noreferrer" target="_blank">
+                platform.openai.com/api-keys
+              </a>
+            </td>
+            <td>Paid only</td>
+          </tr>
+          <tr>
+            <td>Anthropic</td>
+            <td>
+              <a href="https://console.anthropic.com/settings/keys" rel="noopener noreferrer" target="_blank">
+                console.anthropic.com
+              </a>
+            </td>
+            <td>Paid only</td>
+          </tr>
+          <tr>
+            <td>Google Gemini</td>
+            <td>
+              <a href="https://aistudio.google.com/app/apikey" rel="noopener noreferrer" target="_blank">
+                aistudio.google.com/app/apikey
+              </a>
+            </td>
+            <td>Free tier available</td>
+          </tr>
+          <tr>
+            <td>Mistral</td>
+            <td>
+              <a href="https://console.mistral.ai/api-keys" rel="noopener noreferrer" target="_blank">
+                console.mistral.ai/api-keys
+              </a>
+            </td>
+            <td>Free tier available</td>
+          </tr>
+          <tr>
+            <td>Groq</td>
+            <td>
+              <a href="https://console.groq.com/keys" rel="noopener noreferrer" target="_blank">
+                console.groq.com/keys
+              </a>
+            </td>
+            <td>Free tier available</td>
+          </tr>
+          <tr>
+            <td>OpenRouter</td>
+            <td>
+              <a href="https://openrouter.ai/keys" rel="noopener noreferrer" target="_blank">
+                openrouter.ai/keys
+              </a>
+            </td>
+            <td>Free tier available</td>
+          </tr>
+          <tr>
+            <td>DeepSeek</td>
+            <td>
+              <a href="https://platform.deepseek.com/api_keys" rel="noopener noreferrer" target="_blank">
+                platform.deepseek.com/api_keys
+              </a>
+            </td>
+            <td>Paid only</td>
+          </tr>
+          <tr>
+            <td>xAI</td>
+            <td>
+              <a href="https://console.x.ai" rel="noopener noreferrer" target="_blank">console.x.ai</a>
+            </td>
+            <td>Paid only</td>
+          </tr>
+          <tr>
+            <td>Cerebras</td>
+            <td>
+              <a href="https://cloud.cerebras.ai" rel="noopener noreferrer" target="_blank">
+                cloud.cerebras.ai
+              </a>
+            </td>
+            <td>Free tier available</td>
+          </tr>
+          <tr>
+            <td>Custom endpoint</td>
+            <td>
+              Any https endpoint that follows the OpenAI chat completions format. A self hosted
+              gateway needs a public address, because private addresses are refused.
+            </td>
+            <td>Depends on the endpoint</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="custom-api" data-i18n="help.custom.title">Adding your own API</h2>
+      <p>
+        If a provider you use is not in the list above, you can add it yourself as long as it
+        speaks the OpenAI chat completions format. This covers self hosted gateways, company
+        proxies, Azure style deployments that expose the same shape, and local servers published on
+        a public address.
+      </p>
+      <ol class="steps">
+        <li>Open <a href="/settings#api-keys">Settings</a> and stay on the API keys tab.</li>
+        <li>Choose Add a custom API.</li>
+        <li>
+          Enter a name you will recognise, for example Home gateway. This name appears in the model
+          picker, the chat toolbar and the fallback order.
+        </li>
+        <li>
+          Enter the base URL, including https and the version path, for example
+          <code>https://gateway.example.com/v1</code>. The server appends
+          <code>/chat/completions</code> unless the URL already ends with it.
+        </li>
+        <li>
+          Enter the model name exactly as the endpoint expects it, and set the context window in
+          tokens if you know it. The default is 32000.
+        </li>
+        <li>
+          Paste the API key and choose Add API. The key is stored in this browser with your other
+          keys, and the endpoint appears as a card above.
+        </li>
+        <li>
+          Use Test connection on that card. A valid answer means the URL, the key and the model
+          name all work together.
+        </li>
+      </ol>
+      <p>The server refuses a custom endpoint when:</p>
+      <ul>
+        <li>the URL is not https;</li>
+        <li>the URL contains a user name or password;</li>
+        <li>
+          the host resolves to a private, loopback, link local or otherwise reserved address, which
+          includes most addresses on your own network;
+        </li>
+        <li>the endpoint answers with a redirect to another address.</li>
+      </ul>
+      <p>
+        The endpoint is saved in this browser, not on the server. Remove it with Remove API on its
+        card; that also deletes its key and takes it out of the fallback order. You can keep up to
+        20 custom APIs.
+      </p>
+
+      <h2 id="errors" data-i18n="help.errors.title">What the messages mean</h2>
+
+      <h3>Your key was rejected</h3>
+      <p>
+        The provider answered 401 or 403. The key is wrong, expired, revoked, or it belongs to an
+        account without access to that model. Open Settings, paste a fresh key, and use Test
+        connection. That provider is skipped until you do, and is marked Rejected.
+      </p>
+
+      <h3>Rate limit reached</h3>
+      <p>
+        The provider accepted the key but is enforcing a request or token limit. Switchyard moves
+        to the next model and puts that provider on cooldown for the number of minutes in
+        Settings. Waiting, or raising the limit in the provider dashboard, fixes it.
+      </p>
+
+      <h3>Quota used up</h3>
+      <p>
+        The account has no credit or has reached a daily or monthly cap. Switching models helps
+        only if another provider still has room. Add credit on the provider side to use it again.
+      </p>
+
+      <h3>Provider unavailable</h3>
+      <p>
+        The provider returned a 5xx status, timed out, or the connection could not be established.
+        This is usually temporary. Switchyard tries the next model and keeps the partial answer.
+      </p>
+
+      <h3>The request was refused</h3>
+      <p>
+        The provider returned 400 for a reason in the request itself, such as content that its
+        policy blocks or a parameter it will not accept. Switchyard does not switch automatically
+        in this case, because the next model would probably refuse the same request. Edit the
+        message, or use "Retry with a different model" if you want to try anyway.
+      </p>
+
+      <h3>No model answered</h3>
+      <p>
+        Every configured model failed. The panel lists each provider with its reason. Your message
+        is still in the chat: press Try again after a while, or pick another model.
+      </p>
+
+      <h3>The key field says Not configured</h3>
+      <p>
+        No key is stored for that provider. Switchyard will not call it, and it is not part of the
+        fallback path. Add a key in Settings.
+      </p>
+
+      <h2 id="master-prompt" data-i18n="help.master.title">Converting a draft to a master prompt</h2>
+      <p>
+        The button next to Send rewrites the text in the message box into a clearer, better
+        structured prompt. It does not send anything and it does not add a message to the chat:
+        the result replaces your draft in the same box, and you review or edit it before pressing
+        Send yourself.
+      </p>
+      <p>
+        Your active model does the rewrite with a fixed instruction. That instruction asks it to
+        keep your intent, your language and every fact you gave, never invent names or numbers,
+        add structure that is missing such as role, context, task, constraints, output format
+        and tone, and mark any detail it had to assume as an assumption you can edit. Only the
+        rewritten prompt comes back, with no commentary or preamble.
+      </p>
+      <p>The button stays disabled until all of these are true:</p>
+      <ul>
+        <li>the message box contains text,</li>
+        <li>the active model has a key in Settings,</li>
+        <li>no answer is streaming.</li>
+      </ul>
+      <p>
+        While it runs, the button shows Converting and a Cancel button appears beside it. If the
+        model fails with a rate limit, an exhausted quota, an outage, a timeout or a network
+        error, the next model in your fallback order tries instead. When every model fails, a
+        plain message appears under the message box and your draft stays exactly as it was.
+      </p>
+      <p>
+        After a conversion, Undo puts the original text back exactly, and Ctrl and Z does the same
+        while the original is still in memory. Convert again rewrites the current text once more.
+        The original is forgotten when you send or clear the box.
+      </p>
+      <p>
+        The draft goes to the AI provider you picked, through this server, only when you click
+        Convert. It is not saved in the chat and it does not count as a message. The server holds
+        it in memory for that one call and does not log it, as described on the
+        <a href="/privacy">Privacy Policy</a> page.
+      </p>
+
+      <h2 id="auto-switch" data-i18n="help.switch.title">Automatic switching by usage</h2>
+      <p data-i18n="help.switch.text">
+        The slider in the header sets the usage percentage at which Switchyard moves to the next
+        model between messages. Set it to 100 to keep the old behaviour, where a model changes
+        only on a real failure. The switch never happens in the middle of a reply.
+      </p>
+      <p data-i18n="help.switch.sources">
+        Usage comes from the best available source: rate limit headers when the provider sends
+        them, an optional token or image limit you set on a provider card, or how full the active
+        model's context window is. The highest available value decides. The readout beside the
+        model picker lists every source and its update time.
+      </p>
+      <p data-i18n="help.switch.unknown">
+        When no source is available, the readout says Usage unknown and the model is only skipped
+        when it fails. A manual model choice pauses threshold switching for that chat until you
+        resume automatic switching.
+      </p>
+
+      <h2 id="images" data-i18n="help.images.title">Images</h2>
+      <p data-i18n="help.images.text">
+        Switch the message bar to Image to generate pictures. The prompt still passes the key
+        scanner, and the options panel shows only what the selected model supports: aspect ratio
+        or size, number of images, negative prompt, seed, style and quality.
+      </p>
+      <p data-i18n="help.images.providers">
+        Image prompts are sent to the image provider you choose, through this backend, which
+        relays the result and does not store it. Add a key for each image provider in Settings,
+        Images, and rank them in their own fallback order.
+      </p>
+      <p data-i18n="help.images.policy">
+        If a provider declines a prompt, the message says the prompt was declined and Switchyard
+        does not switch models automatically. You can try another model yourself. You are
+        responsible for following each provider's terms and for how you use generated images.
+      </p>
+      <p data-i18n="help.images.storage">
+        Generated images are stored as Blobs in this browser only. Settings, Images controls the
+        soft storage limits, cleanup by date or chat, the image trash and the optional PNG prompt
+        metadata.
+      </p>
+
+      <h2 id="shortcuts" data-i18n="help.shortcuts.title">Keyboard shortcuts</h2>
+      <table class="shortcut-table">
+        <caption class="sr-only" data-i18n="help.shortcuts.caption">
+          Keyboard shortcuts generated from the command registry
+        </caption>
+        <tbody id="shortcut-rows"></tbody>
+      </table>
+
+      <h2 id="input" data-i18n="help.input.title">The message box</h2>
+      <p>
+        In an empty box, Up recalls earlier messages you sent in this chat, newest first, and Down
+        moves forward again. The same works when the cursor is at the very start. An unsent draft is
+        kept and comes back when you move past the newest recalled message.
+      </p>
+      <p>
+        The thin bar above the box estimates how full the chat is for the active model. The label
+        changes at 70 and 90 percent, and the tooltip explains that a summary or a model switch may
+        happen near the limit. Drafts longer than 200 characters also show an approximate token
+        count, marked as an estimate.
+      </p>
+      <p>
+        Before sending or converting a draft, Switchyard scans it in this browser for text that looks
+        like an API key, a private key header or a long random token. If it finds one, the match type
+        is named, never the value. Choose Remove it, Send anyway or Cancel. Turn the warning off in
+        Settings under API keys if you often discuss key formats; the scan is local either way.
+      </p>
+      <p>
+        A paste longer than 3000 characters collapses into a block with its first line, character
+        count and an Expand control. The whole text is still what gets sent, and editing, undo,
+        drafts and the master prompt conversion keep working.
+      </p>
+      <p>
+        Typing / at the start of the box opens matching commands from the same registry as the
+        palette, including model, new chat, clear, lock, theme, export and convert. Use arrows,
+        Enter and Escape, or keep typing to filter. A slash message is never sent as chat text.
+      </p>
+
+      <h2 id="reading" data-i18n="help.reading.title">Reading replies</h2>
+      <p>
+        Inline and block math written with dollar delimiters is rendered by KaTeX, stored with this
+        app and loaded only when a reply needs it. The result is sanitized like every other part of
+        a reply. If the formula is malformed, the original text is shown instead of an error box.
+      </p>
+      <p>
+        Wide tables scroll inside their own frame and can be focused with the keyboard. Each one
+        offers Copy as CSV and Copy as Markdown; the copy uses the same quoting rules as the export.
+      </p>
+      <p>
+        A date separator appears when the day changes, using Today, Yesterday and then a localized
+        date. Each message shows a time, and hovering or focusing it reveals the full date and time.
+        Hide timestamps in Settings if you prefer a cleaner page.
+      </p>
+      <p>
+        Assistant replies have a collapsed Details row with the model, provider, time to the first
+        word, total time, approximate token count and whether an automatic switch produced it. The
+        values are saved with the message, appear in exports and never include a key.
+      </p>
+      <p>
+        Select text inside a reply and a Quote in message button appears near it. It inserts the
+        selection as a quote into the message box without sending. The same action is in the command
+        palette. Export a chat or all chats as HTML, plain text, or PDF through the browser print
+        dialog; the export dialog lists what each format contains.
+      </p>
+
+      <h2 id="data" data-i18n="help.data.title">Tabs, storage and snapshots</h2>
+      <p>
+        When Switchyard is open in more than one tab, chats, settings, trash and key status stay in
+        sync through BroadcastChannel, with a storage event fallback. Writes use the Web Locks API.
+        Each chat carries a version: the newer version wins, and two different edits with the same
+        version keep both, with the second saved as a copy. A streaming reply belongs to the tab
+        that started it. Lock, quick clear and Delete all my data apply to every tab.
+      </p>
+      <p>
+        Data and privacy shows how much space the app uses, split into chats, trash, drafts, caches
+        and settings. Cleanup previews how many chats and trash entries would go, and how many cached
+        files would be cleared, before anything is removed.
+      </p>
+      <p>
+        Up to three snapshots of your chats are kept in IndexedDB, at most one a day or after a large
+        change. If stored chats fail validation, the app does not wipe them: a recovery screen
+        offers the newest valid snapshot, an export of the damaged data, or a confirmed fresh start.
+        Snapshots never contain keys and Delete all my data removes them.
+      </p>
+      <p>
+        Settings and presets can be exported and imported on their own, without chats or keys. The
+        import validates the file, migrates older schema versions, previews the changed fields and
+        asks before applying anything. Provider notes travel with that export because they are part
+        of the settings you wrote.
+      </p>
+
+      <h2 id="questions" data-i18n="help.questions.title">Other questions</h2>
+
+      <h2 id="diagnostics" data-i18n="help.diagnostics.title">Diagnostics</h2>
+      <p data-i18n="help.diagnostics.text">
+        A diagnostics report helps describe a problem without sharing private content. It is built
+        in this browser and only copied when you select the button.
+      </p>
+      <p class="muted" id="diagnostics-note" data-i18n="diagnostics.previewNote">
+        The report contains the app version, browser and OS family, theme, language, enabled
+        features, provider names, and the last 20 error categories. It contains no keys, message
+        text, chat titles or URLs with query strings.
+      </p>
+      <pre id="diagnostics-preview" class="code-block" tabindex="0" aria-labelledby="diagnostics"></pre>
+      <p>
+        <button class="btn" type="button" id="copy-diagnostics" data-i18n="diagnostics.copy">
+          Copy diagnostics
+        </button>
+      </p>
+
+      <h2 id="long-chats" data-i18n="help.longChats.title">Long chats</h2>
+      <p data-i18n="help.longChats.text">
+        Above about 150 messages, Switchyard draws only the messages near the screen so scrolling
+        stays fast. Every message is still saved and every message can be reached with the keyboard
+        or with the search and jump controls.
+      </p>
+      <p data-i18n="help.longChats.find">
+        Browser find (Ctrl+F) only sees messages that are currently drawn. For a long chat, use the
+        chat search or Jump to latest instead. Printing draws every message first.
+      </p>
+
+      <h3>Where are my keys stored?</h3>
+      <p>
+        In this browser, unless you choose the passphrase mode, which encrypts them with AES-GCM,
+        or the session mode, which forgets them when the tab closes. The full description is in
+        <a href="/how-it-works">How it works</a>.
+      </p>
+
+      <h3>Why is the model name editable?</h3>
+      <p>
+        Providers rename and retire models. The suggested names are only starting points. If a
+        provider answers "the provider did not accept this model", copy the current name from the
+        provider documentation into the model field.
+      </p>
+
+      <h3>Does Switchyard keep a copy of my chats?</h3>
+      <p>
+        No. The server has no database. Chats exist in your browser and in the requests you send.
+        Export a chat from the Chats page if you want a file of your own.
+      </p>
+
+      <h3>The page says it is offline. Does that matter?</h3>
+      <p>
+        Yes for sending: the request goes through this server. You can still read stored chats and
+        change settings while offline.
+      </p>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/js/app.js?v=ASSET_VERSION"></script>
+  </body>
+</html>
