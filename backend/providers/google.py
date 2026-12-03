@@ -6,7 +6,7 @@ import json
 from typing import Any, Mapping, Sequence
 from urllib.parse import quote
 
-from .base import Adapter, ProviderSpec, UpstreamFailure, error_from_payload
+from .base import Adapter, ProviderSpec, UpstreamFailure, error_from_payload, is_image_model_id
 
 
 class GoogleAdapter(Adapter):
@@ -48,6 +48,33 @@ class GoogleAdapter(Adapter):
                 continue
             methods = item.get("supportedGenerationMethods")
             if isinstance(methods, list) and methods and "generateContent" not in methods:
+                continue
+            model_id = name.removeprefix("models/").strip()
+            if model_id:
+                ids.append(model_id)
+        return ids
+
+    def parse_image_models(self, body: Mapping[str, Any]) -> list[str]:
+        """Read image model ids from the Gemini list response."""
+        ids: list[str] = []
+        if not isinstance(body, Mapping):
+            return ids
+        models = body.get("models")
+        if not isinstance(models, list):
+            return ids
+        for item in models:
+            if not isinstance(item, Mapping):
+                continue
+            name = item.get("name")
+            if not isinstance(name, str):
+                continue
+            methods = item.get("supportedGenerationMethods")
+            if (
+                isinstance(methods, list)
+                and methods
+                and "generateImages" not in methods
+                and not is_image_model_id(name)
+            ):
                 continue
             model_id = name.removeprefix("models/").strip()
             if model_id:

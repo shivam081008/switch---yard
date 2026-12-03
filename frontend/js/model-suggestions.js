@@ -20,3 +20,26 @@ export function resolveModelChoice(current, models, suggested) {
   }
   return { model: next, changed: next !== typed };
 }
+
+const IMAGE_MODEL_HINTS = ["image", "dall-e", "imagen", "flux"];
+
+export function isImageModelId(modelId) {
+  const lowered = String(modelId || "").toLowerCase();
+  return IMAGE_MODEL_HINTS.some((hint) => lowered.includes(hint));
+}
+
+/**
+ * Pick an image model from a live (text) model list: a preferred image
+ * model the provider lists wins, else the first image-named model, else
+ * nothing. Used when a text key test also sets up the image side.
+ */
+export function pickImageModel(models, preferredImageModels) {
+  const listed = (Array.isArray(models) ? models : [])
+    .map((name) => (typeof name === "string" ? name.trim() : ""))
+    .filter((name) => name && isImageModelId(name));
+  if (!listed.length) return "";
+  for (const candidate of Array.isArray(preferredImageModels) ? preferredImageModels : []) {
+    if (listed.includes(candidate)) return candidate;
+  }
+  return listed[0];
+}

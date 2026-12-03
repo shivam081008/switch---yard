@@ -29,5 +29,6 @@ async def provider_models(
         adapter,
         key=x_provider_key,
         base_url=body.base_url,
+        kind=body.kind,
     )
     return ProviderModelsResponse(**result)

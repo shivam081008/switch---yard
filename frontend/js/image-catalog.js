@@ -6,6 +6,7 @@
 export const IMAGE_PROVIDERS = Object.freeze([
   {
     id: "openai",
+    listsModels: true,
     name: "OpenAI",
     freeTier: false,
     keyPage: "https://platform.openai.com/api-keys",
@@ -14,6 +15,7 @@ export const IMAGE_PROVIDERS = Object.freeze([
   },
   {
     id: "google",
+    listsModels: true,
     name: "Google Gemini and Imagen",
     freeTier: true,
     keyPage: "https://aistudio.google.com/app/apikey",
@@ -38,6 +40,7 @@ export const IMAGE_PROVIDERS = Object.freeze([
   },
   {
     id: "xai",
+    listsModels: true,
     name: "xAI",
     freeTier: false,
     keyPage: "https://console.x.ai",
@@ -62,6 +65,7 @@ export const IMAGE_PROVIDERS = Object.freeze([
   },
   {
     id: "openrouter",
+    listsModels: true,
     name: "OpenRouter",
     freeTier: false,
     keyPage: "https://openrouter.ai/keys",
@@ -70,6 +74,7 @@ export const IMAGE_PROVIDERS = Object.freeze([
   },
   {
     id: "custom",
+    listsModels: true,
     name: "Custom OpenAI compatible endpoint",
     freeTier: false,
     keyPage: "https://platform.openai.com/docs/api-reference/images",

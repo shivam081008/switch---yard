@@ -65,7 +65,8 @@ import { last4Of, markKeyChecked, maskKey, planRecheck, recheckProgress } from "
 import { loadKeyMetaList, saveKeyMetaList } from "./storage.js";
 import { TAB_EVENT, createTabSync } from "./multitab.js";
 import { helpForError } from "./provider-help.js";
-import { resolveModelChoice } from "./model-suggestions.js";
+import { resolveModelChoice, pickImageModel } from "./model-suggestions.js";
+import { IMAGE_PROVIDERS } from "./image-catalog.js";
 import { MAX_NOTE_LENGTH, setNote } from "./provider-notes.js";
 import { formatRelative } from "./i18n.js";
 import { mountSettingsSafety } from "./settings-safety.js";
@@ -99,6 +100,31 @@ function providerStatus(providerId) {
 function persistSettings() {
   state.settings = saveSettings(state.area, state.settings);
   if (state.tabs) state.tabs.post(TAB_EVENT.settings, {});
+}
+
+/* A provider whose key just tested valid also gets an image model, so it
+   appears in Image mode without a second round of setup. Only providers
+   that can make images are touched, only when no image model is saved
+   yet, and a model the user already chose for images is never replaced. */
+function assignImageModel(provider, listedModels) {
+  const custom = Boolean(provider.isCustom) || String(provider.id).startsWith("custom:");
+  const imageProvider = custom
+    ? null
+    : IMAGE_PROVIDERS.find((entry) => entry.id === provider.id) || null;
+  if (!custom && !imageProvider) return;
+  const defaults = imageProvider ? imageProvider.defaultModels : ["gpt-image-1"];
+  const current = state.settings.imageModels
+    ? state.settings.imageModels[provider.id]
+    : "";
+  if (typeof current === "string" && current.trim()) return;
+  const model = pickImageModel(listedModels, defaults) || defaults[0];
+  if (!model) return;
+  state.settings = {
+    ...state.settings,
+    imageModels: { ...state.settings.imageModels, [provider.id]: model },
+  };
+  persistSettings();
+  if (state.imageSettings) state.imageSettings.refresh();
 }
 
 function forgetKeyMeta(providerId) {
@@ -406,6 +432,7 @@ function buildProviderCard(provider) {
     }
     testButton.disabled = true;
     let assignedModel = "";
+    let listedModels = [];
     try {
       /* Testing assigns the model: the provider's live list replaces an
          empty, retired or mistyped name, and a typed name the provider
@@ -421,6 +448,7 @@ function buildProviderCard(provider) {
         })
         .catch(() => null);
       if (listed && Array.isArray(listed.models) && listed.models.length) {
+        listedModels = listed.models;
         const choice = resolveModelChoice(
           modelInput.value,
           listed.models,
@@ -457,6 +485,7 @@ function buildProviderCard(provider) {
       if (ok) {
         state.rejected = state.rejected.filter((id) => id !== provider.id);
         refreshBadge();
+        assignImageModel(provider, listedModels);
       }
       if (!ok) {
         const kind = /quota|limit|balance|credit/i.test(outcome.message || "") ? "quota" : "key";
@@ -678,7 +707,8 @@ function bindCustomApiForm() {
     if (errorNode) setText(errorNode, "");
     const name = (qs("#custom-api-name")?.value || "").trim();
     const baseUrl = (qs("#custom-api-url")?.value || "").trim();
-    const model = (qs("#custom-api-model")?.value || "").trim();
+    let model = (qs("#custom-api-model")?.value || "").trim();
+    let listedModels = [];
     const contextWindow = Number(qs("#custom-api-context")?.value) || 32000;
     const key = (qs("#custom-api-key")?.value || "").trim();
     if (!name) {
@@ -698,6 +728,19 @@ function bindCustomApiForm() {
       return;
     }
     const id = createCustomApiId();
+    /* When a key is given at creation, ask the endpoint for its live
+       models first, exactly like the card's Test connection does: a typed
+       name the endpoint lists is kept, anything else is replaced by a
+       working one, so the new card never starts with a dead model. */
+    if (key) {
+      const listed = await api
+        .fetchProviderModels({ provider: "custom", baseUrl, key })
+        .catch(() => null);
+      if (listed && Array.isArray(listed.models) && listed.models.length) {
+        listedModels = listed.models;
+        model = resolveModelChoice(model, listed.models, listed.suggested).model;
+      }
+    }
     state.customApis = saveCustomApis(state.area, [
       ...state.customApis,
       { id, name, baseUrl, model, contextWindow },
@@ -715,6 +758,9 @@ function bindCustomApiForm() {
       }
     }
     await refreshKeys();
+    /* The same live list also sets the custom API up for images, so it
+       does not need a second visit to the Images tab. */
+    if (key) assignImageModel({ id, isCustom: true }, listedModels);
     form.reset();
     toggle(false);
     renderProviderCards();

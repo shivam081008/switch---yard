@@ -223,6 +223,9 @@
                   autocomplete="off"
                   placeholder="gpt-4o-mini"
                 />
+                <p class="field-hint" data-i18n="settings.custom.modelHint">
+                  Leave this empty to let Test connection set a working model automatically.
+                </p>
               </div>
               <div class="field">
                 <label class="label" for="custom-api-context" data-i18n="settings.custom.context">Context window (tokens)</label>
@@ -330,6 +333,16 @@
         tabindex="0"
         hidden
       >
+        <div class="keys-required-banner" role="note">
+          <p class="keys-required-title" data-i18n="settings.images.requiredTitle">
+            Test connection is mandatory before you use an image key.
+          </p>
+          <p data-i18n="settings.images.requiredText">
+            Paste your key, click Save key, then click Test connection. Testing checks the key and
+            sets a working image model automatically, so you do not need to type a model name.
+            Testing an image key may create one small image.
+          </p>
+        </div>
         <p class="panel-note" data-i18n="settings.images.note">
           Add a key for each image provider you want to use. Only providers with a key appear in
           Image mode. Prompts go to the provider you choose; images stay in this browser.

@@ -326,6 +326,18 @@ def filter_chat_models(model_ids: Sequence[str]) -> list[str]:
     return kept
 
 
+def _image_default_models(adapter: Adapter) -> tuple[str, ...]:
+    """Curated image models for a provider, from the image registry when known."""
+    try:
+        from .image_providers.registry import IMAGE_ADAPTERS
+    except Exception:
+        return adapter.spec.default_models
+    image_adapter = IMAGE_ADAPTERS.get(adapter.spec.id)
+    if image_adapter is None:
+        return adapter.spec.default_models
+    return image_adapter.spec.default_models
+
+
 def suggest_model(preferred: Sequence[str], models: Sequence[str]) -> str | None:
     """First preferred model the provider still lists, else its first chat model."""
     for candidate in preferred:
@@ -357,19 +369,39 @@ def _models_target(
     return adapter.models_url(None), {}, {}
 
 
+def _dedupe_models(model_ids: Sequence[str]) -> list[str]:
+    """Drop blanks and duplicates, keeping the provider's order."""
+    seen: set[str] = set()
+    kept: list[str] = []
+    for model_id in model_ids:
+        cleaned = model_id.strip()
+        if not cleaned or cleaned in seen:
+            continue
+        seen.add(cleaned)
+        kept.append(cleaned)
+    return kept
+
+
 async def list_provider_models(
     settings: Settings,
     adapter: Adapter,
     *,
     key: str,
     base_url: str | None = None,
+    kind: str = "text",
 ) -> dict[str, Any]:
-    """Ask the provider which chat models this key can use.
+    """Ask the provider which models this key can use.
+
+    With kind "image" only image models are listed, and the suggestion
+    prefers the provider's image defaults. Image-only providers have no
+    entry in the text registry, so their callers keep the curated image
+    defaults instead of asking here.
 
     The key lives in a local variable for the length of one request, exactly
     as in test_key. A provider that does not offer a model list reports an
     error, and the caller keeps the model name it already had.
     """
+    kind = kind if kind in {"text", "image"} else "text"
     if not key or not key.strip():
         return {
             "status": "invalid",
@@ -421,15 +453,22 @@ async def list_provider_models(
                 "suggested": None,
                 "message": "The provider sent a model list that could not be read.",
             }
-        models = filter_chat_models(adapter.parse_models(body))
+        if kind == "image":
+            models = _dedupe_models(adapter.parse_image_models(body))
+            preferred = _image_default_models(adapter)
+            noun = "image models"
+        else:
+            models = filter_chat_models(adapter.parse_models(body))
+            preferred = adapter.spec.default_models
+            noun = "chat models"
         return {
             "status": "ok",
             "models": models,
-            "suggested": suggest_model(adapter.spec.default_models, models),
+            "suggested": suggest_model(preferred, models),
             "message": (
-                f"The provider listed {len(models)} chat models."
+                f"The provider listed {len(models)} {noun}."
                 if models
-                else "The provider listed no chat models."
+                else f"The provider listed no {noun}."
             ),
         }
     if status in (401, 403):

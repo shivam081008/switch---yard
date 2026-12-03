@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { resolveModelChoice } from "../js/model-suggestions.js";
+import { resolveModelChoice, pickImageModel } from "../js/model-suggestions.js";
 
 test("resolveModelChoice keeps a typed model the provider still lists", () => {
   assert.deepEqual(
@@ -45,4 +45,17 @@ test("resolveModelChoice keeps the typed model when the list is empty", () => {
     changed: false,
   });
   assert.deepEqual(resolveModelChoice("", [], null), { model: "", changed: false });
+});
+
+test("pickImageModel prefers a listed image default, else the first image model", () => {
+  assert.equal(
+    pickImageModel(["gpt-4o-mini", "gpt-image-1", "dall-e-3"], ["gpt-image-1", "dall-e-3"]),
+    "gpt-image-1"
+  );
+  assert.equal(
+    pickImageModel(["gpt-4o-mini", "custom-image-1"], ["gpt-image-1"]),
+    "custom-image-1"
+  );
+  assert.equal(pickImageModel(["gpt-4o-mini"], ["gpt-image-1"]), "");
+  assert.equal(pickImageModel([], ["gpt-image-1"]), "");
 });

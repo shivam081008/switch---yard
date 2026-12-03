@@ -170,6 +170,7 @@ class ProviderModelsRequest(BaseModel):
 
     provider: str = Field(min_length=1, max_length=64)
     base_url: str | None = Field(default=None, max_length=2048)
+    kind: Literal["text", "image"] = "text"
 
 
 class ProviderModelsResponse(BaseModel):

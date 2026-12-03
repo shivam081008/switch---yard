@@ -18,11 +18,51 @@ import {
   imageStorageReport,
 } from "./images-store.js";
 import { testImageKey } from "./images-api.js";
+import { fetchProviderModels } from "./api.js";
+import { resolveModelChoice } from "./model-suggestions.js";
+import { getProvider } from "./providers.js";
+import { loadProviderConfigs, saveProviderConfigs } from "./storage.js";
 import { buildQuotaFields } from "./settings-quotas.js";
 import { exportAll } from "./storage.js";
 
 function mb(bytes) {
   return Math.round((Number(bytes) / (1024 * 1024)) * 10) / 10;
+}
+
+/* A key that just tested valid for images also gets a chat model, so the
+   provider appears in Chat without a second round of setup. Only when no
+   chat model is saved yet, and only for providers that also do chat; the
+   single Custom image endpoint has no matching chat card and is skipped. */
+async function assignTextModel({ area, provider, key }) {
+  if (provider.id === "custom") return;
+  const textProvider = getProvider(provider.id);
+  if (!textProvider) return;
+  const configs = loadProviderConfigs(area);
+  const existing = configs[provider.id];
+  if (existing && typeof existing.model === "string" && existing.model.trim()) return;
+  let model = "";
+  const listed = await fetchProviderModels({
+    provider: provider.id,
+    key,
+    kind: "text",
+  }).catch(() => null);
+  if (listed && Array.isArray(listed.models) && listed.models.length) {
+    model = resolveModelChoice(
+      existing ? existing.model : "",
+      listed.models,
+      listed.suggested
+    ).model;
+  }
+  if (!model) model = textProvider.defaultModels[0] || "";
+  if (!model) return;
+  saveProviderConfigs(area, {
+    ...configs,
+    [provider.id]: {
+      model,
+      contextWindow: existing ? existing.contextWindow : textProvider.contextWindow,
+      baseUrl: existing ? existing.baseUrl : "",
+    },
+  });
 }
 
 function formatBytes(bytes) {
@@ -156,6 +196,38 @@ export function mountImageSettings({
         status.textContent = t("settings.images.keyEmpty");
         return;
       }
+      /* Testing assigns the image model first: the provider's live list
+         replaces an empty, retired or mistyped name, and a typed name the
+         provider still lists is kept. Listing models is a free read and
+         generates no image; the generation below still asks first when
+         it would cost credits. */
+      let assignedModel = "";
+      if (provider.listsModels) {
+        const listed = await fetchProviderModels({
+          provider: provider.id,
+          baseUrl: provider.requiresBaseUrl ? qs("#image-base-custom")?.value.trim() : null,
+          key,
+          kind: "image",
+        }).catch(() => null);
+        if (listed && Array.isArray(listed.models) && listed.models.length) {
+          const choice = resolveModelChoice(
+            modelInput.value.trim() || imageModelName(settings(), provider.id),
+            listed.models,
+            listed.suggested
+          );
+          if (choice.changed) {
+            assignedModel = choice.model;
+            modelInput.value = choice.model;
+            const models = { ...settings().imageModels };
+            models[provider.id] = choice.model;
+            persist({ imageModels: models });
+          }
+          clear(modelList);
+          for (const name of listed.models) {
+            modelList.append(el("option", { value: name }));
+          }
+        }
+      }
       try {
         let result = await testImageKey({
           provider: provider.id,
@@ -178,7 +250,13 @@ export function mountImageSettings({
             confirm: true,
           });
         }
-        status.textContent = result.message || t("settings.images.testDone");
+        status.textContent =
+          result.status === "valid" && assignedModel
+            ? `${result.message || t("settings.images.testDone")} ${t("settings.images.modelAutoAssigned", { model: assignedModel })}`
+            : result.message || t("settings.images.testDone");
+        if (result.status === "valid") {
+          await assignTextModel({ area, provider, key });
+        }
       } catch (error) {
         status.textContent = error.message || t("settings.images.testFailed");
       }

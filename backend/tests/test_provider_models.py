@@ -240,3 +240,107 @@ def test_custom_models_target_uses_the_validated_endpoint(settings, monkeypatch)
     assert result["models"] == ["some-chat-model"]
     assert recording.calls[0]["url"] == "https://93.184.216.34/v1/models"
     assert recording.calls[0]["headers"]["Host"] == "gateway.example.com"
+
+
+def test_provider_models_image_kind_lists_only_image_models(client, upstream):
+    upstream(
+        FakeResponse(
+            status_code=200,
+            json_body={
+                "data": [
+                    {"id": "gpt-4o-mini"},
+                    {"id": "gpt-image-1"},
+                    {"id": "dall-e-3"},
+                    {"id": "text-embedding-3-small"},
+                ]
+            },
+        )
+    )
+    response = client.post(
+        "/api/provider-models",
+        json={"provider": "openai", "kind": "image"},
+        headers={"X-Provider-Key": "sk-test"},
+    )
+    assert response.json() == {
+        "status": "ok",
+        "models": ["gpt-image-1", "dall-e-3"],
+        "suggested": "gpt-image-1",
+        "message": "The provider listed 2 image models.",
+    }
+
+
+def test_provider_models_image_kind_google_keeps_generate_images_models(
+    client, upstream
+):
+    upstream(
+        FakeResponse(
+            status_code=200,
+            json_body={
+                "models": [
+                    {
+                        "name": "models/imagen-3.0-generate-002",
+                        "supportedGenerationMethods": ["generateImages"],
+                    },
+                    {
+                        "name": "models/gemini-2.0-flash",
+                        "supportedGenerationMethods": ["generateContent"],
+                    },
+                    {
+                        "name": "models/text-embedding-004",
+                        "supportedGenerationMethods": ["embedContent"],
+                    },
+                ]
+            },
+        )
+    )
+    response = client.post(
+        "/api/provider-models",
+        json={"provider": "google", "kind": "image"},
+        headers={"X-Provider-Key": "AIza-test"},
+    )
+    assert response.json()["models"] == ["imagen-3.0-generate-002"]
+    assert response.json()["suggested"] == "imagen-3.0-generate-002"
+
+
+def test_provider_models_image_kind_custom_prefers_first_image_model(
+    settings, monkeypatch
+):
+    import asyncio
+
+    pinned = PinnedTarget(
+        url="https://93.184.216.34/v1",
+        hostname="gateway.example.com",
+        address="93.184.216.34",
+        host_header="gateway.example.com",
+        port=443,
+        extensions={"sni_hostname": "gateway.example.com"},
+    )
+    monkeypatch.setattr(
+        services_module, "validate_outbound_url", lambda _url: pinned
+    )
+    fake = FakeResponse(
+        status_code=200,
+        json_body={"data": [{"id": "custom-chat-1"}, {"id": "custom-image-1"}]},
+    )
+
+    class RecordingClient:
+        async def get(self, url, **kwargs):
+            return fake
+
+        async def aclose(self):
+            pass
+
+    monkeypatch.setattr(
+        services_module.http_client, "build_client", lambda _settings: RecordingClient()
+    )
+    result = asyncio.run(
+        list_provider_models(
+            settings,
+            get_adapter("custom"),
+            key="secret",
+            base_url="https://gateway.example.com/v1",
+            kind="image",
+        )
+    )
+    assert result["models"] == ["custom-image-1"]
+    assert result["suggested"] == "custom-image-1"

@@ -45,7 +45,7 @@ export function fetchHealth() {
   return getJson("/api/health");
 }
 
-export async function fetchProviderModels({ provider, baseUrl, key, signal }) {
+export async function fetchProviderModels({ provider, baseUrl, key, kind = "text", signal }) {
   const response = await fetch("/api/provider-models", {
     method: "POST",
     credentials: "same-origin",
@@ -58,6 +58,7 @@ export async function fetchProviderModels({ provider, baseUrl, key, signal }) {
     body: JSON.stringify({
       provider: wireProviderId(provider),
       base_url: baseUrl || null,
+      kind: kind === "image" ? "image" : "text",
     }),
   });
   if (!response.ok) {

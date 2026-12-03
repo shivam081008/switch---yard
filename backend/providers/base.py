@@ -49,6 +49,14 @@ QUOTA_HINTS = (
 TEXT_CAPABILITY = "text"
 IMAGE_CAPABILITY = "image"
 
+IMAGE_MODEL_HINTS = ("image", "dall-e", "imagen", "flux")
+
+
+def is_image_model_id(model_id: str) -> bool:
+    """True for ids that name an image model, such as gpt-image-1 or imagen."""
+    lowered = model_id.lower()
+    return any(hint in lowered for hint in IMAGE_MODEL_HINTS)
+
 
 @dataclass(frozen=True)
 class ProviderSpec:
@@ -451,6 +459,12 @@ class Adapter(ABC):
                 if isinstance(model_id, str) and model_id.strip():
                     ids.append(model_id.strip())
         return ids
+
+    def parse_image_models(self, body: Mapping[str, Any]) -> list[str]:
+        """Read image model ids from a list response, in list order."""
+        return [
+            model_id for model_id in self.parse_models(body) if is_image_model_id(model_id)
+        ]
 
 
 class OpenAICompatibleAdapter(Adapter):

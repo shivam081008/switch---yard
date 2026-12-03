@@ -6,7 +6,7 @@ export const RELEASES = Object.freeze([
   {
     version: "2.5.0",
     date: "2026-12-03",
-    changes: ["release.autoModel", "release.testRequired"],
+    changes: ["release.autoModel", "release.testRequired", "release.customImages", "release.imageAutoModel"],
   },
   {
     version: "2.4.0",
