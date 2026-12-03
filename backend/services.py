@@ -26,6 +26,8 @@ from .security import BlockedURLError, validate_outbound_url
 SUMMARY_INSTRUCTION = (
     "Summarize the conversation below in at most 150 words. Keep the names, "
     "decisions, numbers and constraints that later replies may depend on. "
+    "Write the summary in the same language as the conversation itself, "
+    "never in another language. "
     "Write the summary as plain prose and reply with nothing else."
 )
 

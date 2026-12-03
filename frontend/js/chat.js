@@ -59,7 +59,7 @@ import {
   planHandoff,
 } from "./handoff.js";
 import { readStoredTheme, setTheme } from "./theme.js";
-import { onLanguageChange, t } from "./i18n.js";
+import { applyReplyLanguage, onLanguageChange, t } from "./i18n.js";
 import {
   DraftConverter,
   EnhanceFailure,
@@ -765,7 +765,7 @@ function messageNode(message) {
     message.continued ? el("span", { class: "badge badge-muted", text: t("badge.continued") }) : null,
   ]);
   article.append(meta);
-  const body = el("div", { class: "message-body" });
+  const body = el("div", { class: "message-body", "data-preserve-content": "true" });
   article.append(body);
   const details = !isUser ? detailsPanel(message, message.provider ? providerName(message.provider) : "") : null;
   if (details) article.append(details);
@@ -774,6 +774,8 @@ function messageNode(message) {
 }
 
 async function paintMessageBody(body, message, { final }) {
+  /* System notes render their own text node and have no body element. */
+  if (!body) return;
   if (message.images && message.images.length && state.image) {
     body.replaceChildren();
     await state.image.renderMessageImages(body, message);
@@ -886,6 +888,52 @@ function actionButton(iconName, label, handler) {
   return button;
 }
 
+/**
+ * Re-translate only the chrome around each message: date separators,
+ * meta line, response details and action buttons. The .message-body
+ * element itself is left untouched, preserving streamed text, code
+ * blocks, math and the original language of every message.
+ */
+function refreshMessageChrome() {
+  const log = qs("#chat-log");
+  if (!log || !state.chat) { renderMessages(); return; }
+  const messages = state.chat.messages || [];
+  const nodes = [...log.querySelectorAll(".message")];
+  if (nodes.length !== messages.length) { renderMessages(); return; }
+  const scrollTop = log.scrollTop;
+  messages.forEach((message, index) => {
+    const node = nodes[index];
+    if (!node || node.dataset.messageId !== message.id) return;
+    if (message.role === "system-note") return;
+    const fresh = messageNode(message);
+    const meta = node.querySelector(".message-meta");
+    const freshMeta = fresh.querySelector(".message-meta");
+    if (meta && freshMeta) meta.replaceWith(freshMeta);
+    const details = node.querySelector(".message-details");
+    const freshDetails = fresh.querySelector(".message-details");
+    if (details && freshDetails) {
+      freshDetails.open = details.open;
+      details.replaceWith(freshDetails);
+    } else if (!details && freshDetails) {
+      const body = node.querySelector(".message-body");
+      if (body) body.after(freshDetails);
+    } else if (details && !freshDetails) {
+      details.remove();
+    }
+    const actions = node.querySelector(".message-actions");
+    const freshActions = fresh.querySelector(".message-actions");
+    if (actions && freshActions) actions.replaceWith(freshActions);
+    /* Date separator directly above this message, if one was rendered. */
+    const previous = node.previousElementSibling;
+    if (previous && previous.classList.contains("date-separator")) {
+      const bucket = bucketForMessage(message.createdAt);
+      const span = previous.querySelector("span");
+      if (span) span.textContent = bucket.label;
+    }
+  });
+  log.scrollTop = scrollTop;
+}
+
 function renderMessages() {
   const log = qs("#chat-log");
   const empty = qs("#empty-state");
@@ -931,9 +979,12 @@ function renderMessages() {
     node.setAttribute("aria-setsize", String(messages.length));
     node.setAttribute("aria-posinset", String(index + 1));
     log.append(node);
-    paintMessageBody(node.querySelector(".message-body"), message, {
-      final: message.role !== "assistant" || !message.partial,
-    });
+    const bodyEl = node.querySelector(".message-body");
+    if (bodyEl) {
+      paintMessageBody(bodyEl, message, {
+        final: message.role !== "assistant" || !message.partial,
+      });
+    }
     node.dataset.index = String(index);
   });
   if (virtual) {
@@ -1294,7 +1345,13 @@ async function runTurn(startEntry, { continueFrom = null } = {}) {
       const baseOptions = modelOptionsFor(entry.providerId);
       const options = {
         ...baseOptions,
-        systemPrompt: chat.systemPrompt || baseOptions.systemPrompt,
+        /* UI language (getLanguage) is deliberately NOT consulted here.
+           Only an explicit settings.replyLanguage adds an instruction;
+           "auto" sends the system prompt exactly as the user wrote it. */
+        systemPrompt: applyReplyLanguage(
+          chat.systemPrompt || baseOptions.systemPrompt,
+          state.settings
+        ),
       };
       const history = state.image
         ? state.image.historyForModel(chat.messages.slice())
@@ -2351,7 +2408,11 @@ async function init() {
     renderSidebar();
     renderModelButton();
     renderAutoSwitch();
-    renderMessages();
+    /* Website language only: refresh chrome (meta, actions, date labels)
+       in place. Message BODIES are never re-rendered, translated or
+       rebuilt here — not even while streaming — so a chat keeps the
+       language it was written in. */
+    refreshMessageChrome();
     refreshUsageReadout();
     updateSendState();
     if (state.chat) document.title = t("app.title.chatNamed", { title: state.chat.title });

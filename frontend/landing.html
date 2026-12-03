@@ -24,7 +24,9 @@
     <link rel="stylesheet" href="/css/tokens.css?v=ASSET_VERSION" />
     <link rel="stylesheet" href="/css/base.css?v=ASSET_VERSION" />
     <link rel="stylesheet" href="/css/landing.css?v=ASSET_VERSION" />
-    <script src="/js/theme-init.js?v=ASSET_VERSION"></script>
+        <link rel="stylesheet" href="/css/motion.css?v=ASSET_VERSION" />
+    <link rel="stylesheet" href="/css/redesign.css?v=ASSET_VERSION" />
+<script src="/js/theme-init.js?v=ASSET_VERSION"></script>
     <script src="/js/display-init.js?v=ASSET_VERSION"></script>
     <script type="module" src="/js/landing.js?v=ASSET_VERSION"></script>
   </head>
@@ -59,7 +61,7 @@
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow" data-i18n="landing.eyebrow">Bring your own keys</p>
-            <h1 data-i18n="landing.headline">Your chat does not stop when one AI model does.</h1>
+            <h1 class="sy-gradient-text" data-i18n="landing.headline">Your chat does not stop when one AI model does.</h1>
             <p class="hero-sub" data-i18n="landing.subline">
               Switchyard moves your conversation to another model when one runs out of tokens or
               hits a limit. Bring your own API keys. Your keys and chats stay in your browser.
@@ -229,6 +231,24 @@
         </div>
       </section>
 
+
+      <section class="band">
+        <div class="wrap">
+          <div class="sy-stats">
+            <div class="sy-stat card"><b>9+</b><br /><span data-i18n="landing.stats.providers">Providers supported</span></div>
+            <div class="sy-stat card"><b>6</b><br /><span data-i18n="landing.stats.languages">Interface languages</span></div>
+            <div class="sy-stat card"><b>0</b><br /><span data-i18n="landing.stats.stored">Chats stored on the server</span></div>
+            <div class="sy-stat card"><b>100%</b><br /><span data-i18n="landing.stats.browser">Keys &amp; chats stay in your browser</span></div>
+          </div>
+          <div class="sy-marquee sy-marquee-landing" aria-label="Supported providers">
+            <div class="sy-marquee-track">
+              <span class="sy-provider-pill">OpenAI</span><span class="sy-provider-pill">Anthropic</span><span class="sy-provider-pill">Google Gemini</span><span class="sy-provider-pill">Mistral</span><span class="sy-provider-pill">Groq</span><span class="sy-provider-pill">OpenRouter</span><span class="sy-provider-pill">DeepSeek</span><span class="sy-provider-pill">xAI</span><span class="sy-provider-pill">Cerebras</span><span class="sy-provider-pill">Custom endpoints</span>
+              <span class="sy-provider-pill" aria-hidden="true">OpenAI</span><span class="sy-provider-pill" aria-hidden="true">Anthropic</span><span class="sy-provider-pill" aria-hidden="true">Google Gemini</span><span class="sy-provider-pill" aria-hidden="true">Mistral</span><span class="sy-provider-pill" aria-hidden="true">Groq</span><span class="sy-provider-pill" aria-hidden="true">OpenRouter</span><span class="sy-provider-pill" aria-hidden="true">DeepSeek</span><span class="sy-provider-pill" aria-hidden="true">xAI</span><span class="sy-provider-pill" aria-hidden="true">Cerebras</span><span class="sy-provider-pill" aria-hidden="true">Custom endpoints</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="band" id="faq">
         <div class="wrap faq-wrap">
           <h2 data-i18n="landing.faq.title">Questions</h2>
@@ -286,5 +306,6 @@
         <p class="pub-footer-version"><span id="footer-year"></span></p>
       </div>
     </footer>
+      <script src="/js/motion.js?v=ASSET_VERSION"></script>
   </body>
 </html>

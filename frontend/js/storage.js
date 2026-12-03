@@ -149,6 +149,7 @@ export function defaultSettings() {
     globalOptions: { temperature: 0.7, maxTokens: 1024, systemPrompt: "" },
     perModelOptions: {},
     language: "auto",
+    replyLanguage: "auto",
     fontSize: "default",
     chatWidth: "default",
     compact: false,
@@ -367,6 +368,10 @@ export function normalizeSettings(raw) {
       source.language === "auto" || LANGUAGE_CODES.includes(source.language)
         ? source.language
         : defaults.language,
+    replyLanguage:
+      source.replyLanguage === "auto" || LANGUAGE_CODES.includes(source.replyLanguage)
+        ? source.replyLanguage
+        : defaults.replyLanguage,
     fontSize: FONT_SIZES.includes(display.fontSize) ? display.fontSize : defaults.fontSize,
     chatWidth: CHAT_WIDTHS.includes(display.chatWidth) ? display.chatWidth : defaults.chatWidth,
     compact: typeof source.compact === "boolean" ? source.compact : defaults.compact,
@@ -1157,6 +1162,7 @@ function safeSettingsForExport(settings) {
     globalOptions: { ...normalized.globalOptions },
     perModelOptions: { ...normalized.perModelOptions },
     language: normalized.language,
+    replyLanguage: normalized.replyLanguage,
     fontSize: normalized.fontSize,
     chatWidth: normalized.chatWidth,
     compact: normalized.compact,

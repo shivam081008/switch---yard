@@ -1277,5 +1277,14 @@
   "compare.pickOne": "Waehlen Sie mindestens ein Modell.",
   "release.dashboard": "Eine Uebersicht aus echtem Einrichtungsstand",
   "release.compare": "Zwei oder drei Modelle vergleichen",
-  "release.privacy": "Eine Seite, die genau sagt, was der Server sieht"
+  "release.privacy": "Eine Seite, die genau sagt, was der Server sieht",
+  "landing.stats.providers": "Unterstützte Anbieter",
+  "landing.stats.languages": "Sprachen der Oberfläche",
+  "landing.stats.stored": "Auf dem Server gespeicherte Chats",
+  "landing.stats.browser": "Schlüssel & Chats bleiben in deinem Browser",
+  "settings.replyLanguage.title": "Chat-Antworten",
+  "settings.replyLanguage.note": "Die Sprache, in der die Modelle antworten. Das Ändern der Oberflächensprache ändert dies nie. „Meiner Nachricht folgen“ antwortet in der Sprache, in der du schreibst.",
+  "settings.replyLanguage.auto": "Meiner Nachricht folgen",
+  "settings.replyLanguage.changed": "Antwortsprache geändert. Die Oberflächensprache ändert sich dadurch nicht.",
+  "settings.field.replyLanguage": "Antwortsprache des Chats"
 }

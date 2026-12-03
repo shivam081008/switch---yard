@@ -1277,5 +1277,14 @@
   "compare.pickOne": "Choose at least one model.",
   "release.dashboard": "A signed-in dashboard built from real setup state",
   "release.compare": "Compare two or three models side by side",
-  "release.privacy": "A landing page that states exactly what the server sees"
+  "release.privacy": "A landing page that states exactly what the server sees",
+  "landing.stats.providers": "Providers supported",
+  "landing.stats.languages": "Interface languages",
+  "landing.stats.stored": "Chats stored on the server",
+  "landing.stats.browser": "Keys & chats stay in your browser",
+  "settings.replyLanguage.title": "Chat replies",
+  "settings.replyLanguage.note": "The language models reply in. Changing the interface language never changes this. “Follow my message” replies in the language you write in.",
+  "settings.replyLanguage.auto": "Follow my message",
+  "settings.replyLanguage.changed": "Reply language changed. It does not change the interface language.",
+  "settings.field.replyLanguage": "Chat reply language"
 }

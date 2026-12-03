@@ -130,7 +130,7 @@ function quotaBlock(provider) {
         state.settings.providerQuotas = quotas;
         persistSettings();
       },
-    })
+    }).element
   );
   return host;
 }
@@ -943,6 +943,7 @@ function renderAppearance() {
   renderDisplaySettings();
   renderReadingControls();
   renderLanguageSetting();
+  renderReplyLanguageSetting();
 }
 
 function updateDisplay(patch) {
@@ -1041,6 +1042,25 @@ function renderReadingControls() {
   );
 }
 
+function renderReplyLanguageSetting() {
+  const select = qs("#reply-language");
+  if (!select) return;
+  clear(select);
+  select.append(
+    el("option", { value: LANGUAGE_CHOICE_AUTO, text: t("settings.replyLanguage.auto") })
+  );
+  for (const language of LANGUAGES) {
+    select.append(el("option", { value: language.code, text: language.nativeName }));
+  }
+  select.value = state.settings.replyLanguage || LANGUAGE_CHOICE_AUTO;
+  select.onchange = () => {
+    state.settings.replyLanguage = select.value;
+    persistSettings();
+    renderReplyLanguageSetting();
+    showToast(t("settings.replyLanguage.changed"));
+  };
+}
+
 function renderLanguageSetting() {
   const select = qs("#display-language");
   if (!select) return;
@@ -1057,6 +1077,8 @@ function renderLanguageSetting() {
     persistSettings();
     setLanguage(select.value, { area: state.area });
     renderLanguageSetting();
+    /* replyLanguage is untouched here on purpose: interface language
+       changes must never change the language of a chat. */
     showToast(t("settings.language.changed"));
   };
 }
@@ -1436,6 +1458,7 @@ async function init() {
     translateDocument();
     renderDisplaySettings();
     renderLanguageSetting();
+    renderReplyLanguageSetting();
     renderProviderCards();
     renderFallbackList();
     renderPerModelOptions();

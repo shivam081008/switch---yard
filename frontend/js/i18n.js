@@ -111,6 +111,45 @@ export function getLanguage() {
   return currentCode;
 }
 
+/**
+ * Reply language is a SEPARATE setting from the interface language.
+ *
+ * - "auto" (default): the model replies in the language of the user's own
+ *   message. The interface language is never sent to a provider and never
+ *   added to a system prompt, so switching the website language cannot
+ *   change the language of a chat.
+ * - a language code: only an explicit user choice adds one short reply
+ *   instruction, and only to the outgoing system prompt for that turn.
+ *   Stored chat messages are never rewritten or translated.
+ */
+export function normalizeReplyLanguage(value) {
+  return value === LANGUAGE_CHOICE_AUTO || LANGUAGE_CODES.includes(String(value || ""))
+    ? String(value || LANGUAGE_CHOICE_AUTO)
+    : LANGUAGE_CHOICE_AUTO;
+}
+
+export function getReplyLanguage(settings) {
+  if (!settings || typeof settings !== "object") return LANGUAGE_CHOICE_AUTO;
+  return normalizeReplyLanguage(settings.replyLanguage);
+}
+
+/** One instruction, or null. Null means: send the system prompt untouched. */
+export function replyLanguageInstruction(settings) {
+  const code = getReplyLanguage(settings);
+  if (code === LANGUAGE_CHOICE_AUTO) return null;
+  const language = LANGUAGES.find((entry) => entry.code === code);
+  const name = language ? language.nativeName : code;
+  return `Please reply in ${name}.`;
+}
+
+/** Combine a system prompt with the reply-language instruction, if any. */
+export function applyReplyLanguage(systemPrompt, settings) {
+  const instruction = replyLanguageInstruction(settings);
+  if (!instruction) return systemPrompt || null;
+  if (systemPrompt && String(systemPrompt).trim()) return `${systemPrompt}\n\n${instruction}`;
+  return instruction;
+}
+
 export function getLanguageChoice() {
   return currentChoice;
 }
@@ -253,7 +292,11 @@ export function plural(name, count, params = {}) {
  */
 export function translateDocument(root = typeof document === "undefined" ? null : document) {
   if (!root || typeof root.querySelectorAll !== "function") return;
+  /* Never translate inside preserved chat content: message bodies are the
+     user's and the model's own words, in their own language. Only chrome
+     (labels, buttons, dates) is translated, and only via fresh nodes. */
   for (const node of root.querySelectorAll("[data-i18n]")) {
+    if (node.closest && node.closest("[data-preserve-content]")) continue;
     const name = node.getAttribute("data-i18n");
     if (name) node.textContent = t(name);
   }
@@ -272,7 +315,10 @@ function applyDocumentLanguage(code) {
   document.documentElement.setAttribute("dir", getDirection(code));
 }
 
-/** Switch the interface language now. Pass persist:false to stop at memory. */
+/** Switch the INTERFACE language now. This changes website chrome only:
+ * it never writes settings.replyLanguage, never touches stored chats and
+ * never changes what language a model replies in. Pass persist:false to
+ * stop at memory. */
 export function setLanguage(code, { area = null, navigatorRef = undefined, persist = true } = {}) {
   const choice = code === LANGUAGE_CHOICE_AUTO || code === "" || code === null ? LANGUAGE_CHOICE_AUTO : String(code);
   const resolved = resolveLanguage(choice, navigatorRef);

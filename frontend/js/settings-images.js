@@ -198,7 +198,7 @@ export function mountImageSettings({
             else quotas[provider.id] = { ...next, unit: "images" };
             persist({ imageQuotas: quotas });
           },
-        })
+        }).element
       );
     };
     paintQuota();

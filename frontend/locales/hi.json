@@ -1277,5 +1277,14 @@
   "compare.pickOne": "कम से कम एक मॉडल चुनें।",
   "release.dashboard": "वास्तविक सेटअप स्थिति से बना डैशबोर्ड",
   "release.compare": "दो या तीन मॉडल की साथ तुलना",
-  "release.privacy": "लैंडिंग पृष्ठ जो बताता है सर्वर क्या देखता है"
+  "release.privacy": "लैंडिंग पृष्ठ जो बताता है सर्वर क्या देखता है",
+  "landing.stats.providers": "समर्थित प्रदाता",
+  "landing.stats.languages": "इंटरफ़ेस भाषाएँ",
+  "landing.stats.stored": "सर्वर पर संग्रहीत चैट",
+  "landing.stats.browser": "कुंजियाँ और चैट आपके ब्राउज़र में रहती हैं",
+  "settings.replyLanguage.title": "चैट के उत्तर",
+  "settings.replyLanguage.note": "मॉडल किस भाषा में उत्तर देंगे। इंटरफ़ेस की भाषा बदलने से यह कभी नहीं बदलता। “मेरे संदेश का पालन करें” आपकी लिखी भाषा में उत्तर देता है।",
+  "settings.replyLanguage.auto": "मेरे संदेश का पालन करें",
+  "settings.replyLanguage.changed": "उत्तर की भाषा बदल गई। इससे इंटरफ़ेस की भाषा नहीं बदलती।",
+  "settings.field.replyLanguage": "चैट उत्तर भाषा"
 }

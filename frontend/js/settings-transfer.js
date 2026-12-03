@@ -12,6 +12,7 @@ export const SETTINGS_EXPORT_KIND = "switchyard-settings";
 const DISPLAY_FIELDS = [
   "theme",
   "language",
+  "replyLanguage",
   "fontSize",
   "chatWidth",
   "compact",

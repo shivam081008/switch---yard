@@ -207,3 +207,36 @@ test("placeholders are filled and numbers and dates follow the language", () => 
   assert.match(formatRelative(Date.now() - 3 * 86400000), /3 days ago/);
   assert.equal(formatRelative(0), "");
 });
+
+test("interface language never changes the chat reply language", () => {
+  const area = createJsonArea(memoryStorage());
+  area.set(SETTINGS_KEY, { language: "en", replyLanguage: "hi", theme: "dark" });
+  setLanguage("fr", { area, navigatorRef: { languages: ["en"] } });
+  const stored = area.get(SETTINGS_KEY);
+  assert.equal(stored.language, "fr", "interface language changes");
+  assert.equal(stored.replyLanguage, "hi", "reply language is untouched");
+  assert.equal(stored.theme, "dark", "other settings are kept");
+  setLanguage("en", { persist: false });
+});
+
+test("reply language defaults to following the user's message", async () => {
+  const i18n = await import("../js/i18n.js");
+  const { normalizeSettings } = await import("../js/storage.js");
+  assert.equal(i18n.getReplyLanguage({}), "auto");
+  assert.equal(i18n.getReplyLanguage({ replyLanguage: "xx" }), "auto");
+  assert.equal(i18n.replyLanguageInstruction({ replyLanguage: "auto" }), null);
+  assert.equal(i18n.replyLanguageInstruction({}), null);
+  assert.equal(i18n.applyReplyLanguage("Be concise.", {}), "Be concise.");
+  assert.equal(i18n.applyReplyLanguage("", { replyLanguage: "de" }), "Please reply in Deutsch.");
+  assert.match(
+    i18n.applyReplyLanguage("Be concise.", { replyLanguage: "hi" }),
+    /Be concise\./
+  );
+  assert.match(
+    i18n.applyReplyLanguage("Be concise.", { replyLanguage: "hi" }),
+    /हिन्दी/
+  );
+  assert.equal(normalizeSettings({}).replyLanguage, "auto");
+  assert.equal(normalizeSettings({ replyLanguage: "es" }).replyLanguage, "es");
+  assert.equal(normalizeSettings({ replyLanguage: "bogus" }).replyLanguage, "auto");
+});

@@ -1277,5 +1277,14 @@
   "compare.pickOne": "Elige al menos un modelo.",
   "release.dashboard": "Un panel con el estado real de configuracion",
   "release.compare": "Compara dos o tres modelos en paralelo",
-  "release.privacy": "Una pagina que dice exactamente que ve el servidor"
+  "release.privacy": "Una pagina que dice exactamente que ve el servidor",
+  "landing.stats.providers": "Proveedores compatibles",
+  "landing.stats.languages": "Idiomas de la interfaz",
+  "landing.stats.stored": "Chats guardados en el servidor",
+  "landing.stats.browser": "Las claves y los chats quedan en tu navegador",
+  "settings.replyLanguage.title": "Respuestas del chat",
+  "settings.replyLanguage.note": "El idioma en el que responden los modelos. Cambiar el idioma de la interfaz nunca cambia esto. «Seguir mi mensaje» responde en el idioma en que escribes.",
+  "settings.replyLanguage.auto": "Seguir mi mensaje",
+  "settings.replyLanguage.changed": "Idioma de respuesta cambiado. No cambia el idioma de la interfaz.",
+  "settings.field.replyLanguage": "Idioma de respuesta del chat"
 }

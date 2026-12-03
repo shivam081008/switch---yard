@@ -1,0 +1,349 @@
+/* Switchyard redesign layer — loaded last on every page.
+   Restyles every shared component without renaming any class or id,
+   so all existing JS hooks keep working. Hover = colour + lift + glow. */
+body {
+  background:
+    radial-gradient(1100px 520px at 12% -8%, var(--aurora-1), transparent 60%),
+    radial-gradient(900px 480px at 92% 4%, var(--aurora-2), transparent 58%),
+    var(--bg);
+  background-attachment: fixed;
+}
+:root[data-theme="contrast"] body { background: var(--bg); }
+
+/* ---------- Header / navigation ---------- */
+.site-header, .pub-header {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35), var(--shadow-sm);
+}
+.brand, .pub-brand { font-weight: 800; letter-spacing: -0.03em; }
+.brand:hover, .pub-brand:hover { color: var(--accent); }
+.brand-logo, .pub-brand img { transition: transform var(--transition-spring); }
+.brand:hover .brand-logo, .pub-brand:hover img { transform: rotate(-8deg) scale(1.14); }
+.nav-link, .pub-nav a { border-radius: var(--radius-pill); transition: color var(--transition), background-color var(--transition), transform var(--transition); }
+.nav-link:hover, .pub-nav a:hover { color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.nav-link[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.nav-link[aria-current="page"]::after { height: 3px; background: var(--gradient); border-radius: 3px; }
+.icon-btn { border-radius: var(--radius-sm); transition: background-color var(--transition), color var(--transition), transform var(--transition-spring), box-shadow var(--transition); }
+.icon-btn:hover { background: var(--accent-soft); color: var(--accent); transform: translateY(-1px) scale(1.06); box-shadow: var(--shadow-sm); }
+.icon-btn:active { transform: scale(.94); }
+.command-button { transition: border-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.command-button:hover { color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-glow); transform: translateY(-1px); }
+
+/* ---------- Buttons: every hover recolours, lifts, glows ---------- */
+.btn {
+  /* Full button geometry here: the landing page never loads
+     components.css, so its buttons had no padding/min-height at all
+     and text touched the pill edges. Values match components.css so
+     pages that load both do not change. */
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 32px; padding: 0 var(--sp-3);
+  border: 1px solid var(--border-strong); background: var(--surface);
+  font-size: var(--fs-13); white-space: nowrap; cursor: pointer; text-decoration: none;
+  border-radius: var(--radius-sm); font-weight: 600;
+  transition: background var(--transition), border-color var(--transition), color var(--transition),
+    transform var(--transition-spring), box-shadow var(--transition), filter var(--transition);
+  will-change: transform;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-pop); border-color: var(--accent); color: var(--accent); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.97); box-shadow: var(--shadow-sm); }
+.btn span, .btn svg { transition: transform var(--transition-spring); }
+.btn:hover:not(:disabled) span, .btn:hover:not(:disabled) svg { transform: translateX(1px); }
+.btn-primary {
+  background: var(--gradient); background-size: 160% 100%; border-color: transparent; color: #fff;
+  box-shadow: 0 10px 26px -10px rgba(109,40,217,.65);
+}
+:root[data-theme="dark"] .btn-primary { color: #fff; }
+.btn-primary:hover:not(:disabled) {
+  background-position: 90% 0; border-color: transparent; color: #fff; filter: brightness(1.08);
+  box-shadow: 0 16px 34px -10px rgba(109,40,217,.75);
+}
+.btn-quiet:hover:not(:disabled), .btn-ghost:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.btn-sm { min-height: 28px; padding: 0 10px; font-size: var(--fs-12); gap: 6px; }
+.btn-lg { min-height: 36px; padding: 0 var(--sp-3); }
+.btn-danger:hover:not(:disabled) { filter: brightness(1.12) saturate(1.2); color: #fff; border-color: var(--danger); }
+.btn-danger-quiet:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); transform: translateY(-1px); }
+a { transition: color var(--transition), text-decoration-color var(--transition), background-color var(--transition); }
+a:hover { color: var(--accent-2); }
+
+/* ---------- Fields ---------- */
+.input, select.input, textarea.input {
+  border-radius: var(--radius-md); background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition), transform var(--transition);
+}
+.input:hover, select.input:hover, textarea.input:hover { border-color: var(--accent); }
+.input:focus, select.input:focus, textarea.input:focus {
+  border-color: var(--accent); box-shadow: var(--shadow-glow); outline: none;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--accent); color: #fff; }
+
+/* ---------- Cards / panels / tabs / chips ---------- */
+.card, .panel {
+  border-radius: var(--radius-lg); background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-spring), box-shadow var(--transition), border-color var(--transition);
+}
+.card:hover, .panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); border-color: var(--border-strong); }
+.card h2:hover, .card h3:hover, .feature h3:hover { color: var(--accent); }
+.card h2, .card h3, .feature h3 { transition: color var(--transition); cursor: default; }
+.tab { border-radius: var(--radius-pill); transition: all var(--transition); }
+.tab:hover { color: var(--accent); background: var(--accent-soft); }
+.tab[aria-selected="true"], .tab.is-active { background: var(--gradient); color: #fff; border-color: transparent; box-shadow: 0 8px 20px -8px rgba(109,40,217,.6); }
+.badge, .chip, .status-dot { transition: all var(--transition); }
+.chip:hover, .badge:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.switch-track { transition: background var(--transition), box-shadow var(--transition); }
+.switch:hover .switch-track { box-shadow: var(--shadow-glow); }
+.switch[aria-checked="true"] .switch-track { background: var(--gradient); }
+.switch-thumb { transition: transform var(--transition-spring), box-shadow var(--transition); }
+.switch:hover .switch-label { color: var(--accent); }
+
+/* ---------- Page frame ---------- */
+.page { animation: sy-rise 520ms var(--ease-out) both; }
+.page-head h1, .hero h1 {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02;
+}
+.page-head h1 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.7rem); }
+.lede { font-size: var(--fs-16); }
+.site-footer, .pub-footer { background: var(--surface-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.footer-link:hover, .pub-footer-links a:hover { color: var(--accent); }
+.drawer-link:hover { background: var(--accent-soft); color: var(--accent); transform: translateX(3px); }
+.drawer-link { transition: all var(--transition); }
+
+/* ---------- Dialogs, menus, toasts ---------- */
+dialog, .dialog, .menu, .palette, .toast {
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  animation: sy-pop 260ms var(--ease-spring) both;
+}
+.menu button:hover, .palette button:hover { background: var(--accent-soft); color: var(--accent); }
+.toast { background: var(--surface); border: 1px solid var(--border-strong); }
+/* ---------- Chat shell ---------- */
+.chat-sidebar {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  padding: var(--sp-4) var(--sp-3);
+}
+.sidebar-title:hover { color: var(--accent); }
+.chat-list-link { border: 1px solid transparent; transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition); }
+.chat-list-link:hover { background: var(--accent-soft); border-color: var(--border); transform: translateX(3px); }
+.chat-list-link:hover .chat-list-title { color: var(--accent); }
+.chat-list-link.is-active { background: var(--gradient-soft); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.chat-list-link.is-active .chat-list-title { color: var(--accent); }
+.search-field .input-search { border-radius: var(--radius-pill); }
+.search-field .input-search:hover { border-color: var(--accent); }
+
+.chat-toolbar {
+  background: var(--surface-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border); padding: 10px 16px; gap: 10px;
+}
+.model-chip {
+  border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface);
+  transition: all var(--transition-spring); box-shadow: var(--shadow-sm);
+}
+.model-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+.model-chip:hover .model-chip-name { color: var(--accent); }
+.model-chip-name, .model-chip-provider { transition: color var(--transition); }
+
+.chat-log { padding: 28px 20px 16px; scroll-behavior: smooth; }
+.message:hover .message-meta { color: var(--accent); }
+.message-meta { transition: color var(--transition); }
+.message-author:hover, .message-model:hover { color: var(--accent-2); }
+/* User bubble: restyle the existing bubble box itself (it already carries
+   the padding/radius in components.css) — no nested double bubble. */
+.message-user {
+  background: var(--gradient); background-size: 160% 100%; color: #fff;
+  border-radius: 20px 20px 6px 20px; padding: 13px 17px;
+  box-shadow: 0 12px 28px -12px rgba(109,40,217,.6);
+  transition: background-position var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.message-user:hover { background-position: 90% 0; box-shadow: var(--shadow-glow); }
+.message-user .message-meta, .message-user .message-author { color: rgba(255,255,255,.88); }
+.message-user .message-model { background: rgba(255,255,255,.16); border-color: transparent; color: #fff; }
+.message-user .message-body { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.message-user .message-body p { color: #fff; }
+.message-user .message-body a { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+.message-user .message-body a:hover { color: #fef08a; }
+.message-assistant .message-body {
+  background: var(--surface-glass); border: 1px solid var(--border);
+  border-radius: 6px 20px 20px 20px; padding: 15px 18px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm); transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.message-assistant:hover .message-body { border-color: var(--border-strong); box-shadow: var(--shadow-pop); }
+.message-body a:hover { color: var(--accent-3); }
+.message-body code:hover { background: var(--accent-soft); color: var(--accent); }
+.message-actions { opacity: 0; transform: translateY(3px); transition: opacity var(--transition), transform var(--transition); }
+.message:hover .message-actions, .message:focus-within .message-actions { opacity: 1; transform: none; }
+@media (hover: none) { .message-actions { opacity: 1; transform: none; } }
+.message-actions .btn:hover { background: var(--accent-soft); color: var(--accent); }
+.date-separator span {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 4px 14px; box-shadow: var(--shadow-sm); font-weight: 600; transition: all var(--transition);
+}
+.date-separator span:hover { color: var(--accent); border-color: var(--accent); }
+.system-note-text {
+  background: var(--gradient-soft); border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md); padding: 10px 14px;
+}
+.code-block { border-radius: var(--radius-md); overflow: hidden; }
+.code-block pre { border-radius: 0; }
+.markdown table { border-radius: var(--radius-md); overflow: hidden; }
+.markdown th { background: var(--accent-soft); color: var(--accent); }
+.markdown tr:hover td { background: var(--accent-soft); }
+
+/* Composer: floating glass pill, gradient send. */
+.composer { padding: 10px 18px 14px; background: transparent; }
+.composer-box {
+  border-radius: 24px; border: 1.5px solid var(--border-strong); background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-pop); padding: 10px 10px 8px 18px;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.composer-box:hover { border-color: var(--accent); transform: translateY(-1px); }
+.composer-box:focus-within { border-color: var(--accent); box-shadow: var(--shadow-glow); }
+.composer-input { background: transparent; }
+.composer-input::placeholder { color: var(--text-subtle); transition: color var(--transition); }
+.composer-input:focus::placeholder { color: var(--accent); }
+.composer-send {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--gradient); background-size: 180% 100%; color: #fff; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px -8px rgba(109,40,217,.7);
+  transition: transform var(--transition-spring), box-shadow var(--transition), background-position var(--transition), filter var(--transition);
+}
+.composer-send:hover:not(:disabled) { transform: translateY(-2px) scale(1.07) rotate(-6deg); background-position: 90% 0; filter: brightness(1.1); box-shadow: var(--shadow-glow); }
+.composer-send:active:not(:disabled) { transform: scale(.92); }
+.composer-send:disabled { opacity: .45; filter: grayscale(.4); }
+.composer-hint { transition: color var(--transition); }
+.composer-hint:hover { color: var(--accent); }
+.enhance-button:hover:not(:disabled) { color: var(--accent-3); border-color: var(--accent-3); }
+#stop-button:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.empty-state { animation: sy-rise 500ms var(--ease-out) both; }
+.empty-title { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.usage-slot:hover { color: var(--accent); }
+
+/* ---------- Dashboard (bento) ---------- */
+.dash-grid { gap: 18px; }
+.dash-card { position: relative; overflow: hidden; padding: 22px; }
+.dash-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: var(--gradient); opacity: 0; transition: opacity var(--transition);
+}
+.dash-card:hover::before { opacity: 1; }
+.dash-card h2 { font-size: var(--fs-16); }
+.provider-list li:hover .provider-name, .recent-list a:hover { color: var(--accent); }
+.recent-list a { border-radius: var(--radius-sm); transition: all var(--transition); }
+.recent-list a:hover { background: var(--accent-soft); padding-left: 8px; }
+.image-strip img { border-radius: var(--radius-md); transition: transform var(--transition-spring), box-shadow var(--transition); }
+.image-strip img:hover { transform: scale(1.05) rotate(-1deg); box-shadow: var(--shadow-pop); }
+.quick-actions .btn:hover { transform: translateY(-2px) rotate(-.5deg); }
+
+/* ---------- Landing ---------- */
+.hero { position: relative; overflow: hidden; padding: 88px 0 72px; }
+.hero h1 { font-size: clamp(2.6rem, 1.6rem + 4.6vw, 4.4rem); font-weight: 800; }
+.hero h1:hover { letter-spacing: -0.045em; }
+.hero h1 { transition: letter-spacing 400ms var(--ease-out); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: var(--surface-glass); box-shadow: var(--shadow-sm); color: var(--accent);
+  transition: all var(--transition);
+}
+.eyebrow:hover { background: var(--accent-soft); transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+.hero-sub { font-size: 1.13rem; }
+.hero-actions .btn { min-height: 48px; padding: 0 26px; border-radius: var(--radius-pill); font-size: var(--fs-15); }
+.hero-actions .btn:not(.btn-primary):hover { background: var(--accent-soft); color: var(--accent); }
+.mock {
+  border-radius: 24px; border: 1px solid var(--border-strong); background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-pop); overflow: hidden;
+  animation: sy-float 6s ease-in-out infinite alternate;
+  transition: transform var(--transition-spring), box-shadow var(--transition);
+}
+.mock:hover { animation-play-state: paused; box-shadow: var(--shadow-glow); }
+.mock-bubble { border-radius: 16px; transition: transform var(--transition), background-color var(--transition); }
+.mock-bubble:hover { transform: scale(1.02); }
+.mock-bubble.mock-user { background: var(--gradient); color: #fff; }
+.mock-bubble.mock-assistant { background: var(--surface-2); }
+.mock-switch { color: var(--accent); }
+.mock-composer { border-radius: var(--radius-pill); transition: border-color var(--transition), box-shadow var(--transition); }
+.mock-composer:hover { border-color: var(--accent); box-shadow: var(--shadow-glow); }
+.steps li, .feature {
+  border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-glass);
+  padding: 24px; transition: transform var(--transition-spring), box-shadow var(--transition), border-color var(--transition);
+}
+.steps li:hover, .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow-pop); border-color: var(--accent); }
+.steps li:hover .step-number, .feature:hover h3 { color: var(--accent); }
+.step-number {
+  background: var(--gradient); color: #fff; border-radius: 50%;
+  transition: transform var(--transition-spring);
+}
+.steps li:hover .step-number { transform: scale(1.14) rotate(-8deg); }
+.feature-grid { gap: 16px; }
+.faq-item { border-radius: var(--radius-md); transition: border-color var(--transition), background-color var(--transition); }
+.faq-item:hover { border-color: var(--accent); background: var(--surface); }
+.faq-item summary:hover { color: var(--accent); }
+.cta-band { background: var(--gradient); border-radius: 0; }
+.cta-band h2, .cta-band p { color: #fff; }
+.cta-band .btn { background: #fff; color: #4c1d95; border-color: transparent; }
+.cta-band .btn:hover { background: #fef08a; color: #4c1d95; transform: translateY(-2px) scale(1.02); }
+.sy-provider-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; white-space: nowrap;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface);
+  font-weight: 600; font-size: var(--fs-13); color: var(--text-muted);
+  transition: all var(--transition-spring); cursor: default;
+}
+.sy-provider-pill:hover { color: #fff; background: var(--gradient); border-color: transparent; transform: translateY(-3px) scale(1.04); box-shadow: var(--shadow-pop); }
+.sy-stat b { font-size: var(--fs-28); background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sy-stat span { color: var(--text-muted); font-size: var(--fs-13); }
+
+/* ---------- Settings / compare / gallery ---------- */
+.radio-option, .key-card, .provider-card {
+  border-radius: var(--radius-md); transition: all var(--transition);
+}
+.radio-option:hover, .key-card:hover, .provider-card:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+input[type="range"]:hover { filter: brightness(1.15); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+details summary { transition: color var(--transition); cursor: pointer; }
+details summary:hover { color: var(--accent); }
+.image-card { border-radius: var(--radius-lg); overflow: hidden; transition: transform var(--transition-spring), box-shadow var(--transition); }
+.image-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: var(--shadow-pop); }
+.compare-column { border-radius: var(--radius-lg); }
+.compare-column:hover { border-color: var(--accent); }
+
+@media (max-width: 860px) {
+  .hero { padding: 56px 0 48px; }
+  .hero-grid { gap: 32px; }
+  .chat-log { padding: 18px 12px 10px; }
+  .composer { padding: 8px 10px 12px; }
+  .message-actions { opacity: 1; transform: none; }
+}
+
+/* High-contrast safety: gradient fills become solid yellow/black. */
+:root[data-theme="contrast"] .btn-primary,
+:root[data-theme="contrast"] .btn-primary:hover:not(:disabled),
+:root[data-theme="contrast"] .tab[aria-selected="true"],
+:root[data-theme="contrast"] .tab.is-active { background: #ffd400; color: #000; border-color: #000; }
+:root[data-theme="contrast"] .message-user { background: #ffd400; color: #000; box-shadow: none; }
+:root[data-theme="contrast"] .message-user .message-meta,
+:root[data-theme="contrast"] .message-user .message-author,
+:root[data-theme="contrast"] .message-user .message-body p { color: #000; }
+:root[data-theme="contrast"] .composer-send { background: #ffd400; color: #000; box-shadow: none; }
+:root[data-theme="contrast"] .step-number { background: #ffd400; color: #000; }
+:root[data-theme="contrast"] .mock-bubble.mock-user { background: #ffd400; color: #000; }
+:root[data-theme="contrast"] .cta-band { background: #000; }
+:root[data-theme="contrast"] .sy-provider-pill:hover { background: #ffd400; color: #000; }
+
+/* Landing stats + marquee spacing (no inline styles: CSP blocks them). */
+.sy-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.sy-stat { padding: 20px; text-align: center; }
+.sy-marquee-landing { margin-top: 28px; }
+.message-user .message-actions .btn { color: rgba(255,255,255,.92); }
+.message-user .message-actions .btn:hover { background: rgba(255,255,255,.18); color: #fff; }
+
+/* Programmatically focused headings (dashboard/settings) must not show a
+   full-width focus ring on load; keyboard focus on links/controls is kept. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
