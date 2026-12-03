@@ -432,6 +432,26 @@ class Adapter(ABC):
     def test_url(self, model: str, base_url: str | None = None) -> str:
         return self.endpoint(model, base_url, stream=False)
 
+    def models_url(self, base_url: str | None = None) -> str:
+        """Address of the provider's model list. Every built in provider has one."""
+        base = (base_url or self.spec.base_url).rstrip("/")
+        return f"{base}/models"
+
+    def parse_models(self, body: Mapping[str, Any]) -> list[str]:
+        """Read model ids from a list response in the OpenAI shape."""
+        ids: list[str] = []
+        if not isinstance(body, Mapping):
+            return ids
+        data = body.get("data")
+        if not isinstance(data, list):
+            return ids
+        for item in data:
+            if isinstance(item, Mapping):
+                model_id = item.get("id")
+                if isinstance(model_id, str) and model_id.strip():
+                    ids.append(model_id.strip())
+        return ids
+
 
 class OpenAICompatibleAdapter(Adapter):
     """Adapter for providers that speak the OpenAI chat completions shape."""

@@ -45,6 +45,27 @@ export function fetchHealth() {
   return getJson("/api/health");
 }
 
+export async function fetchProviderModels({ provider, baseUrl, key, signal }) {
+  const response = await fetch("/api/provider-models", {
+    method: "POST",
+    credentials: "same-origin",
+    signal,
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-Provider-Key": key || "",
+    },
+    body: JSON.stringify({
+      provider: wireProviderId(provider),
+      base_url: baseUrl || null,
+    }),
+  });
+  if (!response.ok) {
+    throw new ApiError(await readErrorMessage(response), { status: response.status });
+  }
+  return response.json();
+}
+
 export async function testProviderKey({ provider, model, baseUrl, key, signal }) {
   const response = await fetch("/api/test-key", {
     method: "POST",

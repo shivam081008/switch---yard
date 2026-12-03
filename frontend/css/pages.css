@@ -506,6 +506,32 @@ body.sidebar-collapsed .sidebar-toggle {
   margin-bottom: var(--sp-4);
 }
 
+/* The test-first instruction on the API keys tab. A solid accent block so
+   it reads before any provider card, in every theme and accent colour. */
+.keys-required-banner {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-4);
+}
+
+.keys-required-banner p {
+  margin: 0;
+}
+
+.keys-required-title {
+  font-size: var(--fs-16);
+  font-weight: 700;
+  line-height: var(--lh-base);
+  margin-bottom: var(--sp-1);
+}
+
+.keys-required-banner p + p {
+  font-size: var(--fs-14);
+  line-height: var(--lh-base);
+}
+
 .radio-group {
   display: flex;
   flex-direction: column;

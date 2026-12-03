@@ -65,6 +65,7 @@ import { last4Of, markKeyChecked, maskKey, planRecheck, recheckProgress } from "
 import { loadKeyMetaList, saveKeyMetaList } from "./storage.js";
 import { TAB_EVENT, createTabSync } from "./multitab.js";
 import { helpForError } from "./provider-help.js";
+import { resolveModelChoice } from "./model-suggestions.js";
 import { MAX_NOTE_LENGTH, setNote } from "./provider-notes.js";
 import { formatRelative } from "./i18n.js";
 import { mountSettingsSafety } from "./settings-safety.js";
@@ -404,9 +405,38 @@ function buildProviderCard(provider) {
       return;
     }
     testButton.disabled = true;
-    setText(result, t("settings.keys.testing"));
-    result.className = "test-result";
+    let assignedModel = "";
     try {
+      /* Testing assigns the model: the provider's live list replaces an
+         empty, retired or mistyped name, and a typed name the provider
+         still lists is kept. A provider without a model list keeps the
+         typed name and the test below runs exactly as before. */
+      setText(result, t("settings.keys.findingModel"));
+      result.className = "test-result";
+      const listed = await api
+        .fetchProviderModels({
+          provider: provider.id,
+          baseUrl: readConfig().baseUrl,
+          key: value,
+        })
+        .catch(() => null);
+      if (listed && Array.isArray(listed.models) && listed.models.length) {
+        const choice = resolveModelChoice(
+          modelInput.value,
+          listed.models,
+          listed.suggested
+        );
+        if (choice.changed) {
+          modelInput.value = choice.model;
+          assignedModel = choice.model;
+        }
+        clear(modelList);
+        for (const name of listed.models) {
+          modelList.append(el("option", { value: name }));
+        }
+      }
+      setText(result, t("settings.keys.testing"));
+      result.className = "test-result";
       const config = readConfig();
       const outcome = await api.testProviderKey({
         provider: provider.id,
@@ -415,7 +445,10 @@ function buildProviderCard(provider) {
         key: value,
       });
       const ok = outcome.status === "valid";
-      result.textContent = outcome.message;
+      result.textContent =
+        ok && assignedModel
+          ? `${outcome.message} ${t("settings.keys.modelAutoAssigned", { model: assignedModel })}`
+          : outcome.message;
       result.className = `test-result ${ok ? "is-ok" : "is-error"}`;
       state.keyMeta = saveKeyMetaList(
         state.area,

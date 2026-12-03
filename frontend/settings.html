@@ -150,6 +150,15 @@
         aria-labelledby="tab-keys"
         tabindex="0"
       >
+        <div class="keys-required-banner" role="note">
+          <p class="keys-required-title" data-i18n="settings.keys.requiredTitle">
+            Test connection is mandatory before you save a key.
+          </p>
+          <p data-i18n="settings.keys.requiredText">
+            Paste your key, click Test connection, then click Save key. Testing checks the key and
+            sets a working model name automatically, so you do not need to type a model name.
+          </p>
+        </div>
         <p class="panel-note" data-i18n="settings.keys.note">
           Every key is optional. A provider without a key is never contacted and is shown as Not
           configured. Keys are sent to this server only for the request that uses them.

@@ -165,6 +165,20 @@ class Usage(BaseModel):
     output_tokens: int | None = None
 
 
+class ProviderModelsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    provider: str = Field(min_length=1, max_length=64)
+    base_url: str | None = Field(default=None, max_length=2048)
+
+
+class ProviderModelsResponse(BaseModel):
+    status: Literal["ok", "invalid", "error"]
+    models: list[str]
+    suggested: str | None
+    message: str
+
+
 class TestKeyResponse(BaseModel):
     status: Literal["valid", "invalid", "rate_limited", "error"]
     message: str

@@ -55,7 +55,7 @@ export const PROVIDERS = Object.freeze([
     freeTier: true,
     requiresBaseUrl: false,
     keyPage: "https://console.groq.com/keys",
-    defaultModels: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    defaultModels: ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
     contextWindow: 128000,
     keyHint: "Starts with gsk_",
     keySteps: "Open console.groq.com, go to API keys, and create a key. Groq has a free tier with per minute token limits.",

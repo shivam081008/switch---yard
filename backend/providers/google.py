@@ -32,6 +32,28 @@ class GoogleAdapter(Adapter):
             "Accept": "text/event-stream",
         }
 
+    def parse_models(self, body: Mapping[str, Any]) -> list[str]:
+        """Read model ids from the Gemini list response, chat models only."""
+        ids: list[str] = []
+        if not isinstance(body, Mapping):
+            return ids
+        models = body.get("models")
+        if not isinstance(models, list):
+            return ids
+        for item in models:
+            if not isinstance(item, Mapping):
+                continue
+            name = item.get("name")
+            if not isinstance(name, str):
+                continue
+            methods = item.get("supportedGenerationMethods")
+            if isinstance(methods, list) and methods and "generateContent" not in methods:
+                continue
+            model_id = name.removeprefix("models/").strip()
+            if model_id:
+                ids.append(model_id)
+        return ids
+
     @staticmethod
     def _contents(
         messages: Sequence[Mapping[str, str]],

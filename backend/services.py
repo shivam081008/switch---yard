@@ -289,6 +289,185 @@ async def test_key(
     }
 
 
+NON_CHAT_MODEL_HINTS = (
+    "embedding",
+    "embed",
+    "tts",
+    "text-to-speech",
+    "whisper",
+    "transcribe",
+    "speech",
+    "audio",
+    "moderation",
+    "guard",
+    "rerank",
+    "image",
+    "video",
+    "realtime",
+)
+
+
+def is_chat_model(model_id: str) -> bool:
+    """Keep only ids that can answer a chat request, in list order."""
+    lowered = model_id.lower()
+    return not any(hint in lowered for hint in NON_CHAT_MODEL_HINTS)
+
+
+def filter_chat_models(model_ids: Sequence[str]) -> list[str]:
+    """Drop non chat models and duplicates, keeping the provider's order."""
+    seen: set[str] = set()
+    kept: list[str] = []
+    for model_id in model_ids:
+        cleaned = model_id.strip()
+        if not cleaned or cleaned in seen or not is_chat_model(cleaned):
+            continue
+        seen.add(cleaned)
+        kept.append(cleaned)
+    return kept
+
+
+def suggest_model(preferred: Sequence[str], models: Sequence[str]) -> str | None:
+    """First preferred model the provider still lists, else its first chat model."""
+    for candidate in preferred:
+        if candidate in models:
+            return candidate
+    return models[0] if models else None
+
+
+def _models_target(
+    adapter: Adapter, base_url: str | None
+) -> tuple[str, dict[str, str], dict[str, str]]:
+    """Return the model list URL, extra headers and transport extensions.
+
+    Mirrors prepare_target: a custom endpoint is validated and pinned once,
+    built in providers use their fixed address.
+    """
+    if adapter.spec.requires_base_url:
+        if not base_url:
+            raise UpstreamFailure(
+                "request_error",
+                "The custom endpoint needs a base URL.",
+            )
+        try:
+            target = validate_outbound_url(base_url)
+        except BlockedURLError as exc:
+            raise UpstreamFailure("request_error", str(exc)) from exc
+        url = adapter.models_url(target.url)
+        return url, {"Host": target.host_header}, target.request_extensions()
+    return adapter.models_url(None), {}, {}
+
+
+async def list_provider_models(
+    settings: Settings,
+    adapter: Adapter,
+    *,
+    key: str,
+    base_url: str | None = None,
+) -> dict[str, Any]:
+    """Ask the provider which chat models this key can use.
+
+    The key lives in a local variable for the length of one request, exactly
+    as in test_key. A provider that does not offer a model list reports an
+    error, and the caller keeps the model name it already had.
+    """
+    if not key or not key.strip():
+        return {
+            "status": "invalid",
+            "models": [],
+            "suggested": None,
+            "message": "No API key was entered.",
+        }
+    try:
+        url, extra_headers, extensions = _models_target(adapter, base_url)
+    except UpstreamFailure as exc:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": exc.message,
+        }
+    headers = adapter.headers(key.strip())
+    headers.update(extra_headers)
+    client = http_client.build_client(settings)
+    try:
+        response = await client.get(url, headers=headers, extensions=extensions)
+    except httpx.TimeoutException:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": "The provider did not answer in time. Try again.",
+        }
+    except httpx.HTTPError:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": "The provider could not be reached from this server.",
+        }
+    finally:
+        closer = getattr(client, "aclose", None)
+        if closer is not None:
+            await closer()
+
+    status = response.status_code
+    if status == 200:
+        try:
+            body = response.json()
+        except ValueError:
+            return {
+                "status": "error",
+                "models": [],
+                "suggested": None,
+                "message": "The provider sent a model list that could not be read.",
+            }
+        models = filter_chat_models(adapter.parse_models(body))
+        return {
+            "status": "ok",
+            "models": models,
+            "suggested": suggest_model(adapter.spec.default_models, models),
+            "message": (
+                f"The provider listed {len(models)} chat models."
+                if models
+                else "The provider listed no chat models."
+            ),
+        }
+    if status in (401, 403):
+        return {
+            "status": "invalid",
+            "models": [],
+            "suggested": None,
+            "message": "The provider rejected this key.",
+        }
+    if status == 404:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": "The provider does not list models at this endpoint.",
+        }
+    if status == 429:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": "The key works, but the provider is rate limiting requests right now.",
+        }
+    if status >= 500:
+        return {
+            "status": "error",
+            "models": [],
+            "suggested": None,
+            "message": "The provider is having trouble right now. Try again later.",
+        }
+    return {
+        "status": "error",
+        "models": [],
+        "suggested": None,
+        "message": f"The provider answered with HTTP {status}.",
+    }
+
+
 async def summarize(
     settings: Settings,
     adapter: Adapter,

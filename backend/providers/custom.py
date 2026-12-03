@@ -26,3 +26,11 @@ class CustomAdapter(OpenAICompatibleAdapter):
         if base.endswith("/chat/completions"):
             return base
         return f"{base}{self.path}"
+
+    def models_url(self, base_url: str | None = None) -> str:
+        if not base_url:
+            raise ValueError("The custom endpoint needs a base URL.")
+        base = base_url.rstrip("/")
+        if base.endswith("/chat/completions"):
+            base = base[: -len("/chat/completions")]
+        return f"{base}/models"

@@ -12,5 +12,5 @@ class GroqAdapter(OpenAICompatibleAdapter):
         base_url="https://api.groq.com/openai/v1",
         key_page="https://console.groq.com/keys",
         free_tier=True,
-        default_models=("llama-3.3-70b-versatile", "llama-3.1-8b-instant"),
+        default_models=("openai/gpt-oss-20b", "openai/gpt-oss-120b"),
     )

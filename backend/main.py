@@ -22,7 +22,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import Settings, get_settings
-from .routes import chat, enhance, health, images, providers, summarize, test_key
+from .routes import chat, enhance, health, images, provider_models, providers, summarize, test_key
 from .security import BodySizeLimitMiddleware, SecurityHeadersMiddleware, build_limiter
 
 PAGE_FILES: dict[str, str] = {
@@ -207,6 +207,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # no session, no account and nothing stored on the server.
     app.include_router(health.router, prefix="/api")
     app.include_router(providers.router, prefix="/api")
+    app.include_router(provider_models.router, prefix="/api")
     app.include_router(test_key.router, prefix="/api")
     app.include_router(chat.router, prefix="/api")
     app.include_router(images.router, prefix="/api")
