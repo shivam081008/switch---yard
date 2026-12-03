@@ -41,11 +41,31 @@ def test_entrypoint_exposes_the_same_app_as_backend_main():
     assert module.app is backend_app
 
 
-def test_config_points_at_the_entrypoint_with_a_long_enough_duration():
+def test_config_points_at_the_entrypoint_with_a_hobby_safe_duration():
+    # 60 seconds is the ceiling that works on the Hobby plan with or without
+    # Fluid compute, and it matches the 60 second upstream timeout in
+    # backend/config.py, so a request cannot outlive the function anyway.
+    # 300 was rejected on Hobby projects without Fluid compute with
+    # "maxDuration between 1 and 60 for plan hobby".
     data = _config()
     assert data["framework"] == "fastapi"
     entry = data["functions"]["index.py"]
-    assert entry["maxDuration"] >= 60
+    assert entry["maxDuration"] == 60
+
+
+def test_bundle_exclusions_keep_tests_and_browser_specs_out():
+    excluded = _config()["functions"]["index.py"]["excludeFiles"]
+    for pattern in ("backend/tests/**", "frontend/tests/**", "frontend/e2e/**"):
+        assert pattern in excluded, f"{pattern} is bundled for no reason"
+
+
+def test_requirements_have_no_uvicorn_standard_extras():
+    # Vercel loads the ASGI app directly and never runs uvicorn, so the
+    # [standard] extras (uvloop, httptools) only add bundle size and build
+    # risk. Plain uvicorn still serves local development and Docker.
+    text = (BASE_DIR / "requirements.txt").read_text(encoding="utf-8")
+    assert "uvicorn[standard]" not in text
+    assert "uvicorn==" in text
 
 
 def test_bundle_exclusions_keep_every_file_the_app_serves():

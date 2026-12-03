@@ -453,7 +453,11 @@ command or output directory is needed.
 
 1. Push the repository and import it at vercel.com/new, or run `vercel` from this directory. If the
    repository contains this project in a subdirectory, set the Vercel root directory to
-   `switchyard`.
+   `switchyard`. Check the settings Vercel saved on import in Project Settings, Build and
+   Development: Framework Preset must be FastAPI, Root Directory must be the project root, and
+   Build Command and Output Directory must be empty. A value saved in the dashboard wins over
+   `vercel.json` when the two disagree, so a wrong preset saved on import is not fixed by pushing
+   a corrected `vercel.json` alone.
 2. Set `SWITCHYARD_CONTACT_EMAIL`, and for a custom domain `SWITCHYARD_SITE_URL` and
    `SWITCHYARD_ALLOWED_HOSTS`, in Project Settings, then redeploy. Nothing else is required: when
    `VERCEL` is present the app already runs as production and links to the deployment origin that
@@ -465,7 +469,8 @@ command or output directory is needed.
 Four files carry the deployment and must stay in step with the app:
 
 - `index.py` re-exports `backend.main:app` from the entrypoint name Vercel looks for.
-- `vercel.json` sets the framework, the function duration and the bundle exclusions.
+- `vercel.json` sets the framework, the function duration (60 seconds, the ceiling that works
+  on the Hobby plan with or without Fluid compute) and the bundle exclusions.
 - `.vercelignore` and `.python-version` keep the upload small and the Python version at 3.12.
 
 Any directory the backend reads at runtime has to stay out of `excludeFiles` in `vercel.json`.

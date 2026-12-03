@@ -3,8 +3,8 @@
   "framework": "fastapi",
   "functions": {
     "index.py": {
-      "maxDuration": 300,
-      "excludeFiles": "{.venv/**,venv/**,env/**,.git/**,.github/**,.pytest_cache/**,.ruff_cache/**,.mypy_cache/**,**/__pycache__/**,**/*.pyc,frontend/node_modules/**,backend/tests/**,frontend/tests/**,docs/**,scripts/**,*.log}"
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,venv/**,env/**,.git/**,.github/**,.pytest_cache/**,.ruff_cache/**,.mypy_cache/**,**/__pycache__/**,**/*.pyc,frontend/node_modules/**,backend/tests/**,frontend/tests/**,frontend/e2e/**,docs/**,scripts/**,*.log}"
     }
   }
 }
