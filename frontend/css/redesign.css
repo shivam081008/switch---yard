@@ -631,3 +631,194 @@ body.chat-app .error-panel { border-radius: 16px; }
   body.chat-app .switch-label { display: none; }
   body.chat-app #chat-settings-button { font-size: 12px; padding: 0 10px; }
 }
+
+/* ==========================================================================
+   v4 — Non-chat pages, Linear-inspired (Awwwards colour block, Stripe
+   stats/accordions flattened). The chat page is untouched: it keeps its
+   Gemini scope above, and .page / .sy-public selectors below never match
+   it. Solid colours only, no gradients. No class or id is renamed.
+   ========================================================================== */
+
+/* Header on app pages: hairline only, no shadow (Linear). */
+body:not(.chat-app) .site-header { box-shadow: none; border-bottom: 1px solid var(--border); }
+
+/* Shared page header: big tight headline, muted lede, hairline rule. */
+.page .page-head { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.page .page-head h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.05;
+}
+.page .page-head .lede { font-size: 17px; color: var(--text-muted); max-width: 62ch; }
+
+/* Cards on app pages: hairline panels, flat, no lift. */
+.page .card, .dash-card {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: none; padding: 24px; background: var(--surface);
+}
+.page .card h2, .dash-card h2 {
+  font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px;
+}
+.dash-grid { gap: 16px; }
+.checklist li, .provider-list li, .recent-list li { padding-block: 10px; }
+.checklist li + li, .provider-list li + li, .recent-list li + li { border-top: 1px solid var(--border); }
+.quick-actions .btn, .dash-card .btn { border-radius: var(--radius-pill); }
+
+/* Settings tabs as flat pills; the active one is a solid ink pill. */
+.tabs { gap: 6px; }
+.tab {
+  border: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-pill); padding: 8px 16px;
+  background: var(--surface); font-weight: 500; box-shadow: none;
+}
+.tab:hover { border-color: var(--border-strong); color: var(--text); transform: none; box-shadow: none; }
+.tab[aria-selected="true"] {
+  background: var(--text); color: var(--bg);
+  border-color: transparent; border-bottom-color: transparent; box-shadow: none;
+}
+.tab[aria-selected="true"]:hover { color: var(--bg); }
+
+/* Compare: hairline chooser panel, mono model pills, flat columns. */
+.compare-models {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 20px 24px; background: var(--surface);
+}
+.compare-models legend {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--text-muted); padding: 0 8px;
+}
+.model-choice {
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 8px 14px; font-family: var(--font-mono); font-size: 13px; background: var(--surface);
+}
+.model-choice:has(input:checked) {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--text); box-shadow: none;
+}
+.compare-column {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--surface); box-shadow: none;
+}
+.compare-model { font-family: var(--font-mono); font-size: 13px; }
+.compare-status {
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 2px 10px; font-size: 12px; font-weight: 500; background: var(--surface);
+}
+
+/* Images: keep the uniform tiles, sharpen the hover to a hairline change. */
+.image-tile:hover { border-color: var(--border-strong); }
+
+/* Docs / help: hairline section rules, roomy prose, mono chips. */
+.doc-page h2 {
+  font-size: 24px; font-weight: 600; letter-spacing: -0.02em;
+  padding-top: 32px; border-top: 1px solid var(--border); margin-top: 40px;
+}
+.doc-page p, .doc-page li { font-size: 16px; line-height: 1.7; color: var(--text-muted); }
+.doc-page strong { color: var(--text); }
+.doc-page code {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1px 6px; font-size: 0.875em; color: var(--text);
+}
+
+/* ---------- Landing: inverted Linear hero ---------- */
+.sy-public .hero {
+  background: var(--text); color: var(--bg);
+  padding: 80px 0 72px; border-bottom: 0;
+}
+.sy-public .hero h1 {
+  font-size: clamp(2.75rem, 1.5rem + 4.5vw, 4.5rem); font-weight: 600;
+  letter-spacing: -0.035em; line-height: 1.02; max-width: 16ch; color: inherit;
+}
+.sy-public .hero .eyebrow {
+  color: inherit; opacity: 1; display: inline-flex; align-items: center;
+  background: transparent; border: 1px solid rgba(128,128,128,.55);
+  border-radius: var(--radius-pill); padding: 6px 12px;
+}
+.sy-public .hero .eyebrow::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); margin-right: 8px; vertical-align: 1px;
+}
+.sy-public .hero-sub { color: inherit; opacity: 0.75; font-size: 18px; max-width: 52ch; }
+.sy-public .hero .btn-primary {
+  background: var(--bg); color: var(--text); border-color: transparent;
+  border-radius: var(--radius-pill); padding-inline: 22px;
+}
+.sy-public .hero .btn-primary:hover { opacity: 0.92; transform: none; box-shadow: none; }
+.sy-public .hero .btn:not(.btn-primary) {
+  background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.55);
+  border-radius: var(--radius-pill); padding-inline: 22px; box-shadow: none;
+}
+.sy-public .hero .btn:not(.btn-primary):hover { border-color: currentColor; color: inherit; transform: none; box-shadow: none; }
+.sy-public .mock { box-shadow: 0 24px 48px -16px rgba(0,0,0,.35); }
+.sy-public .hero-caption { color: inherit; opacity: 0.6; }
+
+/* Landing bands: bigger section titles, hairline feature panels. */
+.sy-public .band { padding: 80px 0; }
+.sy-public .band h2 {
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); font-weight: 600;
+  letter-spacing: -0.025em; margin-bottom: 40px;
+}
+.sy-public .step-number {
+  width: 28px; height: 28px; border-radius: 8px; font-size: 13px;
+  background: var(--accent); color: var(--accent-text); border-color: transparent;
+}
+.sy-public .steps h3 { font-size: 18px; }
+.sy-public .feature { padding: 24px; background: var(--surface); transition: border-color var(--transition); }
+.sy-public .feature:hover { border-color: var(--border-strong); }
+.sy-public .feature h3 { font-size: 17px; }
+.sy-public .privacy-columns > div {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 24px; background: var(--surface);
+}
+.sy-public .privacy-columns h3 { color: var(--text-muted); }
+.sy-public .privacy-columns li::marker { color: var(--accent); }
+.sy-public .providers { font-size: 20px; line-height: 1.6; font-weight: 500; color: var(--text); }
+
+/* Landing stats: Stripe-style big-number row, hairline dividers. */
+.sy-public .sy-stats { gap: 16px; }
+.sy-public .sy-stat { padding: 24px; text-align: left; }
+.sy-public .sy-stat b {
+  font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1;
+}
+.sy-public .sy-stat span { display: inline-block; margin-top: 10px; }
+.sy-public .sy-provider-pill {
+  border: 1px solid var(--border); background: var(--surface);
+  border-radius: var(--radius-pill); padding: 6px 14px; font-size: 13px; font-weight: 500;
+}
+
+/* Landing FAQ: Stripe-style accordion cards with a solid expand button. */
+.faq-item {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 20px 24px; background: var(--surface); margin-bottom: 12px;
+}
+.faq-item summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; font-size: 17px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--border-strong); display: inline-flex; align-items: center;
+  justify-content: center; font-size: 18px; line-height: 1; font-weight: 400; color: var(--text-muted);
+}
+details.faq-item[open] summary::after {
+  content: "\2013"; background: var(--accent); color: var(--accent-text); border-color: transparent;
+}
+.faq-item p { margin-top: 12px; }
+
+/* Landing CTA: one solid colour block (Awwwards), white pill button. */
+.sy-public .cta-band {
+  background: var(--accent); color: var(--accent-text);
+  padding: 80px 0; border-bottom: 0;
+}
+.sy-public .cta-band h2 { color: inherit; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); }
+.sy-public .cta-band p { color: inherit; opacity: 0.85; font-size: 17px; }
+.sy-public .cta-band .btn-primary {
+  background: var(--accent-text); color: var(--accent); border-color: transparent;
+  border-radius: var(--radius-pill); padding-inline: 22px;
+}
+.sy-public .cta-band .btn-primary:hover { opacity: 0.92; transform: none; box-shadow: none; }
+
+@media (max-width: 860px) {
+  .sy-public .hero { padding: 56px 0; }
+  .sy-public .band, .sy-public .cta-band { padding: 56px 0; }
+  .page .page-head { margin-bottom: 24px; }
+}
