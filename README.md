@@ -43,8 +43,6 @@ acts as a stateless proxy for one request at a time.
   token estimate, a local API key warning before sending, long paste collapse and slash commands.
 - Date separators, per-message times with the full date on hover or focus, response details and a
   quote action for selected reply text. Chats export as HTML, plain text or print-ready PDF.
-- A resizable sidebar, pinned chats, date groups and a chat list that works with arrows, Home, End,
-  Enter, F2, Delete and type-ahead.
 - Key cards show a last four character hint, last used and last checked times, official key and
   billing help links, local per-provider notes and a sequential recheck-all action.
 - Multi-tab sync with Web Locks and conflict copies, a storage usage and cleanup view, rolling local
@@ -80,6 +78,15 @@ acts as a stateless proxy for one request at a time.
   and English as the fallback for any missing entry.
 - A first-run walkthrough that picks a provider, links to its key page, tests a key before it is
   stored, can be skipped or resumed, and can be restarted from the palette or the Help page.
+- A prompt library with reusable templates, folders and search. Templates use `{{variable}}`
+  placeholders that are filled in before the text lands in the message box, and the library opens
+  from the composer, the palette or a `?prompts=1` link.
+- A cost and usage card on the dashboard. Token counts are local estimates from your chats; spend
+  is computed only from rates you enter, with an optional monthly spend alert.
+- Search across all chats from the Chats page, with snippets that jump to the matching message.
+- A resizable sidebar, pinned chats, date groups and a chat list that works with arrows, Home, End,
+  Enter, F2, Delete and type-ahead. It remembers its width and collapsed state, and reopens from
+  the toolbar button or Ctrl+Shift+E.
 
 ## Architecture
 
@@ -597,14 +604,18 @@ switchyard/
     locales/          en.json, hi.json, es.json, fr.json, de.json, pt.json
     js/vendor/        KaTeX 0.16.11, marked 15.0.7 and DOMPurify 3.2.4 with licenses
                       and versions.json
-    assets/           favicon.svg, favicon-32.png, favicon-64.png,
-                      apple-touch-icon.png, logo.svg
+    assets/           favicon.svg, favicon-dark.svg, favicon-ready.svg,
+                      favicon-streaming.svg, favicon-32.png, favicon-64.png,
+                      apple-touch-icon.png, icon-192.png, icon-512.png,
+                      icon-maskable-512.png, logo.svg, social-preview.png
     tests/            node --test suite
 ```
 
-The PNG icons are generated from `scripts/make_favicons.py` and committed, so a normal install
-does not need Pillow. Regenerate them with `python scripts/make_favicons.py` after changing the
-mark.
+The mark is a track switch: two rails diverging at a switch blade, drawn as a flat SVG in
+`frontend/assets/logo.svg`. The PNG icons are generated from `scripts/make_favicons.py` and the
+social preview from `scripts/make_social_image.py`, both committed, so a normal install does not
+need Pillow. Regenerate them with `python scripts/make_favicons.py` and
+`python scripts/make_social_image.py` after changing the mark.
 
 ## The three placeholders to fill before launch
 
@@ -634,6 +645,26 @@ launch.
 - [ ] Check `curl -sI https://your-host/` for the Content Security Policy and HSTS headers.
 - [ ] Confirm the process manager restarts the server and that `/api/health` is monitored.
 - [ ] Confirm no request bodies or headers appear in your platform logs.
+
+## Version 2.4 additions
+
+The 2.4 release is a design and workflow pass: a flat redesign of every page, a Gemini-style chat
+view, a prompt library, a cost and usage card, search across all chats, a new track-switch logo,
+and sidebar fixes. The frontend is bundled with esbuild (`npm run build` after editing
+`frontend/js/`), with a Playwright suite (`npm run test:e2e`) covering the landing and app pages,
+chat sending and switching, language, theme, images, compare and the sidebar.
+
+- The redesign removes every gradient, uses one warm paper and solid teal palette with uniform
+  spacing, and keeps the chat page scoped to its own blue-grey styling so the other pages keep
+  their palette. Changing the interface language never changes the chat's reply language.
+- The prompt library stores up to 50 templates with `{{variable}}` placeholders, folders and
+  search, and opens from the composer, the palette or `?prompts=1`.
+- The dashboard card totals local token estimates per provider, computes spend only from rates
+  entered in Settings, and warns at a monthly alert amount.
+- The Chats page search matches message text, shows a snippet with the match highlighted, and jumps
+  to the message in the chat.
+- The sidebar drags to resize, collapses to the toolbar button, remembers both, and gains palette
+  and shortcut (Ctrl+Shift+E) toggles alongside a light/dark theme toggle.
 
 ## Version 2.2 additions
 

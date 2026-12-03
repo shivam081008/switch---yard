@@ -58,6 +58,10 @@ function paintChoices() {
   if (!host) return;
   host.replaceChildren();
   const models = configuredModels();
+  // With no configured models the alert above the form already explains what
+  // to do; hide the chooser panel instead of leaving an empty bordered box.
+  const fieldset = host.closest("fieldset");
+  if (fieldset) fieldset.hidden = models.length === 0;
   if (!models.length) {
     showAlert(t("compare.noModels"));
     return;

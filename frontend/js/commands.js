@@ -17,7 +17,7 @@ import {
   normalizeDisplay,
   resetDisplay,
 } from "./display.js";
-import { setTheme } from "./theme.js";
+import { getThemeChoice, resolveTheme, setTheme } from "./theme.js";
 import { applyAccent, applyDyslexiaFont, ACCENTS } from "./appearance.js";
 import { applyOverrides } from "./shortcuts.js";
 import { promptThreshold, setThreshold } from "./auto-switch-threshold.js";
@@ -38,6 +38,7 @@ import {
 export const SHORTCUT_PALETTE = "Ctrl+K";
 export const SHORTCUT_MODEL = "Ctrl+Shift+K";
 export const SHORTCUT_NEW_CHAT = "Ctrl+Shift+O";
+export const SHORTCUT_SIDEBAR = "Ctrl+Shift+E";
 export const SHORTCUT_CONVERT = "Ctrl+Shift+M";
 export const SHORTCUT_QUICK_CLEAR = "Ctrl+Shift+Delete";
 export const SHORTCUT_PIN = "Ctrl+Shift+P";
@@ -203,6 +204,23 @@ export const COMMANDS = [
     keywords: ["search", "find", "messages", "all chats", "history"],
     group: "group.chat",
     run: () => window.location.assign("/app/chats?search=1"),
+  },
+  {
+    id: "sidebar.toggle",
+    labelKey: "command.sidebarToggle",
+    keywords: ["sidebar", "chat list", "panel", "collapse", "expand", "hide", "show"],
+    shortcut: SHORTCUT_SIDEBAR,
+    group: "group.chat",
+    visible: () =>
+      typeof document !== "undefined" && Boolean(document.querySelector("#chat-sidebar")),
+    // Reuse the toolbar buttons so collapse state, persistence and aria
+    // stay owned by the sidebar module instead of being duplicated here.
+    run: () => {
+      if (typeof document === "undefined") return;
+      const collapsed = document.body.classList.contains("sidebar-collapsed");
+      const target = document.querySelector(collapsed ? "#sidebar-toggle" : "#sidebar-collapse");
+      target?.click();
+    },
   },
   {
     id: "chat.rename",
@@ -446,6 +464,19 @@ export const COMMANDS = [
     run: (ctx) => {
       setTheme("system");
       setChoice(ctx, "theme", "system");
+    },
+  },
+  {
+    id: "theme.toggle",
+    labelKey: "command.themeToggle",
+    keywords: ["theme", "toggle", "dark", "light", "appearance", "mode"],
+    group: "group.appearance",
+    // Same flip as the header button: the resolved theme decides, so a
+    // system-resolved dark page goes light and vice versa.
+    run: (ctx) => {
+      const next = resolveTheme(getThemeChoice()) === "dark" ? "light" : "dark";
+      setTheme(next);
+      setChoice(ctx, "theme", next);
     },
   },
   ...FONT_SIZES.map((step) => ({

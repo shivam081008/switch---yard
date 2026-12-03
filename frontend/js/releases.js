@@ -4,6 +4,18 @@
  */
 export const RELEASES = Object.freeze([
   {
+    version: "2.4.0",
+    date: "2026-12-03",
+    changes: [
+      "release.redesign",
+      "release.promptLibrary",
+      "release.usageDashboard",
+      "release.chatSearch",
+      "release.logo",
+      "release.sidebarRestore",
+    ],
+  },
+  {
     version: "2.3.0",
     date: "2026-12-02",
     changes: [

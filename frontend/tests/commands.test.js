@@ -47,6 +47,8 @@ const REQUIRED = [
   "theme.light",
   "theme.dark",
   "theme.system",
+  "theme.toggle",
+  "sidebar.toggle",
   "display.font.small",
   "display.font.largest",
   "display.width.narrow",

@@ -627,6 +627,9 @@ body.chat-app .error-panel { border-radius: 16px; }
   body.chat-app .model-chip { max-width: 46vw; padding: 6px 10px; }
   body.chat-app .model-chip-name { font-size: 14px; }
   body.chat-app .switch-label { display: none; }
+  /* The switch is pinned to the right edge on desktop; on a narrow bar that
+     leaves a dead gap, so let it sit with the model chip instead. */
+  body.chat-app #auto-switch-toggle { margin-left: 0; }
   body.chat-app #chat-settings-button { font-size: 12px; padding: 0 10px; }
 }
 

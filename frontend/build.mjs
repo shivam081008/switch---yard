@@ -45,7 +45,6 @@ await esbuild.build({
   platform: "browser",
   target: "es2022",
   minify: true,
-  sourcemap: true,
   legalComments: "none",
   outdir,
   entryNames: "[name]",
