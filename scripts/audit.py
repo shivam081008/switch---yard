@@ -200,7 +200,7 @@ def audit() -> list[str]:
                     findings.append(f"{location}: log call mentions a key or secret")
             if relative != "scripts/audit.py" and FAKE_CONTENT.search(line):
                 findings.append(f"{location}: fake or placeholder content")
-            if path.suffix.lower() == ".js" and "/vendor/" not in relative and "/tests/" not in relative:
+            if path.suffix.lower() == ".js" and "/vendor/" not in relative and "/tests/" not in relative and "/e2e/" not in relative:
                 if HARDCODED_UI.search(line):
                     findings.append(f"{location}: interface text outside the locale files")
             if path.name.startswith("requirements") and path.suffix == ".txt":

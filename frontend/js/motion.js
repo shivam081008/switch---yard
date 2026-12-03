@@ -1,6 +1,6 @@
 /* Switchyard motion layer: scroll reveal, tilt, scroll effects
    (progress bar, header shrink, hero parallax), counters.
-   Progressive enhancement only — nothing here changes data or calls the
+   Progressive enhancement only - nothing here changes data or calls the
    backend. All effects are disabled under prefers-reduced-motion. */
 (function () {
   "use strict";
@@ -45,7 +45,7 @@
     }
   }
 
-  /* Landing stat counters: 9+, 100%, 6 — count up once when visible. */
+  /* Landing stat counters: 9+, 100%, 6 - count up once when visible. */
   function countStats(root) {
     var scope = root || document;
     var nodes = scope.querySelectorAll ? scope.querySelectorAll(".sy-stat b") : [];

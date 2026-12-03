@@ -2478,7 +2478,7 @@ async function init() {
     renderAutoSwitch();
     /* Website language only: refresh chrome (meta, actions, date labels)
        in place. Message BODIES are never re-rendered, translated or
-       rebuilt here — not even while streaming — so a chat keeps the
+       rebuilt here - not even while streaming - so a chat keeps the
        language it was written in. */
     refreshMessageChrome();
     refreshUsageReadout();

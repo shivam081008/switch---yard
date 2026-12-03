@@ -18,7 +18,7 @@ export const MAX_PROMPT_NAME = 60;
 export const MAX_PROMPT_BODY = 4000;
 export const MAX_PROMPT_FOLDER = 40;
 
-/** {{name}}, {{ topic }}, {{my-var}} — names start with a letter. */
+/** {{name}}, {{ topic }}, {{my-var}} - names start with a letter. */
 export const VARIABLE_PATTERN = /\{\{\s*([A-Za-z][A-Za-z0-9_-]{0,39})\s*\}\}/g;
 
 export const STARTER_PROMPTS = Object.freeze([

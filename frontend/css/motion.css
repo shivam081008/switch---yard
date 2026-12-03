@@ -1,5 +1,5 @@
 /* Motion layer: reveal, hover physics, marquee, typing dots.
-   Flat and solid only — no aurora, no gradients. Loaded after
+   Flat and solid only - no aurora, no gradients. Loaded after
    components.css on every page. All animation respects
    prefers-reduced-motion. No JS required for the base effects. */
 @keyframes sy-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
@@ -12,14 +12,14 @@
 @keyframes sy-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes sy-spin-slow { to { transform: rotate(360deg); } }
 
-/* Film grain at 2.5% — subtle paper texture, pointer-events none. */
+/* Film grain at 2.5% - subtle paper texture, pointer-events none. */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 :root[data-theme="contrast"] body::after { display: none; }
 
-/* Scroll reveal: motion.js adds .is-visible. Works without JS too —
+/* Scroll reveal: motion.js adds .is-visible. Works without JS too -
    elements start visible and only hide once JS arms the observer. */
 .sy-reveal { transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 .sy-reveal-armed { opacity: 0; transform: translateY(22px); }

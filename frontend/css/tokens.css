@@ -1,5 +1,5 @@
 /*
- * Design tokens for Switchyard — solid-colour redesign (v2).
+ * Design tokens for Switchyard - solid-colour redesign (v2).
  * No gradients anywhere: flat warm paper + ink, one solid accent,
  * uniform radii and spacing. Class names / data attributes unchanged:
  * JS reads data-theme / data-accent / data-readable-font.
@@ -76,7 +76,7 @@
   --overlay: rgba(0,0,0,.66); --scrollbar: #4a4438;
   color-scheme: dark;
 }
-/* Accent choices — solid colours only. Ids kept for saved settings. */
+/* Accent choices - solid colours only. Ids kept for saved settings. */
 :root[data-accent="green"] { --accent:#0f766e; --accent-hover:#0b5a52; --accent-2:#0e7490; --accent-3:#b45309; --accent-soft:#dbede8; --link:#0b5a52; --focus:#0f766e; }
 :root[data-accent="blue"] { --accent:#1d4ed8; --accent-hover:#1e40af; --accent-2:#0e7490; --accent-3:#b45309; --accent-soft:#dbeafe; --link:#1d4ed8; --focus:#2563eb; }
 :root[data-accent="teal"] { --accent:#0e7490; --accent-hover:#155e75; --accent-2:#0f766e; --accent-3:#b45309; --accent-soft:#d9f0f7; --link:#0e7490; --focus:#0891b2; }
@@ -89,7 +89,7 @@
 :root[data-theme="dark"][data-accent="orange"] { --accent:#fb923c; --accent-hover:#fdba74; --accent-soft:#3a2312; --link:#fdba74; --focus:#fb923c; }
 :root[data-theme="dark"][data-accent="red"] { --accent:#fb7185; --accent-hover:#fda4af; --accent-soft:#3a151c; --link:#fda4af; --focus:#fb7185; }
 :root[data-theme="dark"][data-accent="slate"] { --accent:#cbd5e1; --accent-hover:#e2e8f0; --accent-soft:#232a35; --link:#e2e8f0; --focus:#cbd5e1; }
-/* High contrast — AAA, yellow accent, flat solids. */
+/* High contrast - AAA, yellow accent, flat solids. */
 :root[data-theme="contrast"] {
   --bg:#000; --surface:#000; --surface-2:#0a0a0a; --surface-3:#141414; --surface-glass:rgba(0,0,0,.95);
   --text:#fff; --text-muted:#e8e8e8; --text-subtle:#d4d4d4; --border:#fff; --border-strong:#fff;

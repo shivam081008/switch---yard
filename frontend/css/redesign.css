@@ -1,4 +1,4 @@
-/* Switchyard redesign layer v2 — solid colours only, loaded last.
+/* Switchyard redesign layer v2 - solid colours only, loaded last.
    No gradients anywhere. Flat warm paper + ink, one solid accent,
    uniform 12px cards and consistent spacing. No class or id is
    renamed, so all existing JS hooks keep working.
@@ -405,7 +405,7 @@ details summary:hover { color: var(--accent); }
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 
 /* ==========================================================================
-   Gemini-style chat experience (v3) — scoped to the chat page only
+   Gemini-style chat experience (v3) - scoped to the chat page only
    (body.chat-app). Other pages keep the warm-paper palette. Solid
    colours only, no gradients: the greeting, glow and gradient text
    Gemini uses are deliberately NOT copied. Layout, sidebar, centered
@@ -634,7 +634,7 @@ body.chat-app .error-panel { border-radius: 16px; }
 }
 
 /* ==========================================================================
-   v4 — Non-chat pages, Linear-inspired (Awwwards colour block, Stripe
+   v4 - Non-chat pages, Linear-inspired (Awwwards colour block, Stripe
    stats/accordions flattened). The chat page is untouched: it keeps its
    Gemini scope above, and .page / .sy-public selectors below never match
    it. Solid colours only, no gradients. No class or id is renamed.
@@ -825,7 +825,7 @@ details.faq-item[open] summary::after {
 }
 
 /* ==========================================================================
-   v5 — Modern typography + counter stability (performance/animation pass).
+   v5 - Modern typography + counter stability (performance/animation pass).
    ========================================================================== */
 .sy-public h1, .sy-public .band h2, .page .page-head h1, .doc-page h2,
 .cta-band h2, .hero h1 { text-wrap: balance; }
@@ -833,7 +833,7 @@ details.faq-item[open] summary::after {
 .sy-stat b { font-variant-numeric: tabular-nums; }
 
 /* ==========================================================================
-   v6 — Prompt library picker (flat, scoped to the dialog).
+   v6 - Prompt library picker (flat, scoped to the dialog).
    ========================================================================== */
 .prompts-dialog { width: min(600px, calc(100vw - 32px)); }
 .prompts-body { display: flex; flex-direction: column; gap: 12px; }
@@ -913,7 +913,7 @@ details.faq-item[open] summary::after {
 .prompts-variable-actions { justify-content: flex-start; }
 .prompts-edit-body { resize: vertical; min-height: 132px; font-family: var(--font-sans); }
 
-/* v6 — Usage and cost card on the dashboard. */
+/* v6 - Usage and cost card on the dashboard. */
 .usage-alert {
   padding: 10px 12px;
   border: 1px solid var(--warning);
@@ -946,7 +946,7 @@ details.faq-item[open] summary::after {
   .usage-rate-row { grid-template-columns: 1fr; }
 }
 
-/* v6 — Search match rows on the Chats page. */
+/* v6 - Search match rows on the Chats page. */
 .chat-row-snippet {
   margin: 4px 0 0;
   font-size: var(--fs-13);

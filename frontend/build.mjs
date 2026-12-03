@@ -4,7 +4,7 @@
  *
  * Each page keeps one entry point; shared code is split into hashed chunks
  * automatically. The vendored KaTeX build is UMD, so it is left external and
- * copied verbatim into dist/vendor/ instead of being bundled — its dynamic
+ * copied verbatim into dist/vendor/ instead of being bundled - its dynamic
  * import in js/math.js resolves relative to the chunk that imports it.
  * theme-init.js, display-init.js and motion.js stay unbundled classic
  * scripts: the first two must run before first paint, and motion.js is
