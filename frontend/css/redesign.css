@@ -403,3 +403,231 @@ details summary:hover { color: var(--accent); }
 /* Programmatically focused headings (dashboard/settings) must not show a
    full-width focus ring on load; keyboard focus on links/controls is kept. */
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+
+/* ==========================================================================
+   Gemini-style chat experience (v3) — scoped to the chat page only
+   (body.chat-app). Other pages keep the warm-paper palette. Solid
+   colours only, no gradients: the greeting, glow and gradient text
+   Gemini uses are deliberately NOT copied. Layout, sidebar, centered
+   column, pill composer and flat message styling are. No class or id
+   is renamed, so every JS hook keeps working.
+   ========================================================================== */
+
+/* Gemini palette, light. Scoped vars only apply when the theme is
+   explicitly light/dark, so the high-contrast theme is untouched. */
+:root[data-theme="light"] body.chat-app {
+  --bg: #ffffff; --bg-2: #f0f4f9;
+  --surface: #ffffff; --surface-2: #f0f4f9; --surface-3: #e2e8f0;
+  --surface-glass: #ffffff;
+  --text: #1f1f1f; --text-muted: #444746; --text-subtle: #70757a;
+  --border: #e0e3e7; --border-strong: #c7cbd1;
+  --accent: #0b57d0; --accent-hover: #0842a0;
+  --accent-2: #0b57d0; --accent-3: #0b57d0;
+  --accent-soft: #e8f0fe; --accent-text: #ffffff;
+  --link: #0b57d0; --focus: #0b57d0;
+  --danger: #b3261e; --danger-soft: #fce8e6;
+  --success: #137333; --success-soft: #e6f4ea;
+  --warning: #b06000; --warning-soft: #fef7e0;
+  --code-bg: #f0f4f9; --code-border: #e0e3e7;
+  --shadow-sm: 0 1px 2px rgba(31,31,31,.08);
+  --shadow-pop: 0 8px 24px -8px rgba(31,31,31,.18);
+  --shadow-ring: 0 0 0 3px #e8f0fe;
+  --scrollbar: #c7cbd1;
+  --chat-width: 768px;
+  --gemini-user: #e9eef6;
+  --gemini-hover: #e2e8f0;
+  --gemini-active: #d3e3fd;
+  --gemini-newchat: #d3e3fd; --gemini-newchat-text: #1f1f1f; --gemini-newchat-hover: #c2d8fb;
+}
+:root[data-theme="dark"] body.chat-app {
+  --bg: #1e1f20; --bg-2: #131314;
+  --surface: #282a2c; --surface-2: #1e1f20; --surface-3: #333438;
+  --surface-glass: #282a2c;
+  --text: #e3e3e3; --text-muted: #c4c7c5; --text-subtle: #9aa0a6;
+  --border: #3c4043; --border-strong: #5f6368;
+  --accent: #a8c7fa; --accent-hover: #c2e7ff;
+  --accent-2: #a8c7fa; --accent-3: #a8c7fa;
+  --accent-soft: #2d3a4a; --accent-text: #062e6f;
+  --link: #a8c7fa; --focus: #a8c7fa;
+  --danger: #f2b8b5; --danger-soft: #3c1a18;
+  --success: #a8dab5; --success-soft: #12301c;
+  --warning: #fbd98a; --warning-soft: #33270d;
+  --code-bg: #1e1f20; --code-border: #3c4043;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-pop: 0 18px 40px -14px rgba(0,0,0,.7);
+  --shadow-ring: 0 0 0 3px #2d3a4a;
+  --scrollbar: #5f6368;
+  --chat-width: 768px;
+  --gemini-user: #33383f;
+  --gemini-hover: #2a2b2d;
+  --gemini-active: #303f52;
+  --gemini-newchat: #2f3f56; --gemini-newchat-text: #a8c7fa; --gemini-newchat-hover: #3a4c66;
+}
+
+/* Slim flat header on the chat page; navigation stays. */
+body.chat-app .site-header { background: var(--surface); box-shadow: none; border-bottom: 1px solid var(--border); }
+body.chat-app .chat-layout { --sidebar-width: 280px; }
+
+/* Sidebar: flat blue-grey, pill New chat, pill chat list. */
+body.chat-app .chat-sidebar {
+  background: var(--surface-2); border-right: 0;
+  padding: 16px 12px; gap: 12px;
+}
+body.chat-app .sidebar-title {
+  font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted);
+}
+body.chat-app #new-chat {
+  min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 500;
+  border-radius: var(--radius-pill); border-color: transparent;
+  background: var(--gemini-newchat, var(--accent-soft)); color: var(--gemini-newchat-text, var(--text));
+  box-shadow: none;
+}
+body.chat-app #new-chat:hover:not(:disabled) {
+  background: var(--gemini-newchat-hover, var(--accent-soft)); color: var(--gemini-newchat-text, var(--text));
+  transform: none; box-shadow: none; border-color: transparent;
+}
+body.chat-app .chat-sidebar .search-field .input-search { background: var(--surface); border-radius: var(--radius-pill); }
+body.chat-app .chat-list { gap: 2px; }
+body.chat-app .chat-list-link {
+  border-radius: 24px; padding: 9px 14px; margin: 0; border: 1px solid transparent; gap: 2px;
+  transition: background-color var(--transition);
+}
+body.chat-app .chat-list-link:hover { background: var(--gemini-hover, var(--surface-3)); border-color: transparent; transform: none; box-shadow: none; }
+body.chat-app .chat-list-link:hover .chat-list-title { color: var(--text); }
+body.chat-app .chat-list-link.is-active {
+  background: var(--gemini-active, var(--accent-soft)); border-color: transparent; box-shadow: none;
+}
+body.chat-app .chat-list-link.is-active .chat-list-title { color: var(--text); font-weight: 500; }
+body.chat-app .chat-list-title { font-size: 14px; }
+body.chat-app .archived-toggle:hover { color: var(--accent); }
+
+/* Centered 768px column: toolbar, log, actions, composer all share the
+   same side padding so everything lines up like Gemini. */
+body.chat-app .chat-toolbar {
+  background: var(--surface); border-bottom: 0; box-shadow: none;
+  min-height: 52px; padding: 8px max(24px, calc((100% - 768px) / 2)); gap: 8px;
+}
+body.chat-app .model-chip {
+  border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent;
+  padding: 8px 12px; box-shadow: none;
+}
+body.chat-app .model-chip:hover { background: var(--surface-2); border-color: transparent; color: var(--text); transform: none; box-shadow: none; }
+body.chat-app .model-chip:hover .model-chip-name { color: var(--text); }
+body.chat-app .model-chip::after {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+body.chat-app .model-chip-provider { font-size: 14px; }
+body.chat-app .model-chip-name { font-family: var(--font-sans); font-size: 15px; font-weight: 500; }
+body.chat-app .chat-log {
+  padding: 24px max(24px, calc((100% - 768px) / 2)) 16px;
+  gap: 32px; background: var(--surface);
+}
+body.chat-app #chat-actions { padding: 0 max(24px, calc((100% - 768px) / 2)); }
+body.chat-app #chat-actions > * { max-width: none; }
+
+/* Greeting: large, solid, left-aligned, vertically centred in the
+   empty conversation, like Gemini's home screen. No suggestion chips
+   exist in this app, so the greeting + composer carry the screen. */
+body.chat-app .chat-main > .empty-state {
+  margin: 0; max-width: none; flex: 1 1 auto;
+  display: flex; flex-direction: column; align-items: flex-start;
+  /* safe center: centres when the greeting + cards fit, but never
+     clips the title off the top on short screens when they do not. */
+  justify-content: center;
+  justify-content: safe center;
+  padding: 0 max(24px, calc((100% - 768px) / 2)) 24px;
+  border: 0; background: transparent; box-shadow: none; border-radius: 0;
+  animation: none;
+}
+body.chat-app .chat-main > .empty-state .empty-title {
+  font-size: 40px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--text);
+}
+body.chat-app .chat-main > .empty-state .empty-text { font-size: 16px; max-width: 60ch; }
+body.chat-app .chat-log:empty { flex: 0 0 auto; padding-block: 0; }
+
+/* Messages, Gemini style: user = soft blue-grey bubble on the right,
+   assistant = plain full-width text, actions ghosted below. */
+body.chat-app .message { max-width: none; }
+body.chat-app .message-user {
+  background: var(--gemini-user, var(--accent-soft)); color: var(--text);
+  border-radius: 20px; padding: 12px 16px; max-width: min(75%, 600px);
+  box-shadow: none;
+}
+body.chat-app .message-user:hover { box-shadow: none; }
+body.chat-app .message-user .message-meta, body.chat-app .message-user .message-author { color: var(--text-muted); opacity: 1; }
+body.chat-app .message-user .message-model { background: var(--surface); border-color: var(--border); color: var(--text-muted); }
+body.chat-app .message-user .message-body p { color: var(--text); }
+body.chat-app .message-user .message-body a { color: var(--link); text-decoration-color: rgba(128,128,128,.55); }
+body.chat-app .message-user .message-body a:hover { color: var(--link); }
+body.chat-app .message-assistant .message-body {
+  background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0;
+}
+body.chat-app .message-assistant:hover .message-body { border-color: transparent; box-shadow: none; }
+body.chat-app .message-author { font-size: 13px; margin-bottom: 10px; }
+body.chat-app .message-actions .btn { border: 0; background: transparent; border-radius: 50%; }
+body.chat-app .message-actions .btn:hover { background: var(--surface-2); color: var(--text); transform: none; box-shadow: none; }
+body.chat-app .message-user .message-actions .btn { color: var(--text-muted); opacity: 1; }
+body.chat-app .message-user .message-actions .btn:hover { background: rgba(128,128,128,.16); color: var(--text); }
+body.chat-app .code-block { border-radius: 16px; }
+body.chat-app .markdown table { border-radius: 12px; }
+
+/* Pill composer: grey pill that turns white on focus, dark round send. */
+body.chat-app .composer {
+  padding: 0 max(24px, calc((100% - 768px) / 2)) 20px; background: var(--surface);
+}
+body.chat-app .composer-box {
+  border-radius: 28px; background: var(--surface-2); border: 1px solid var(--border);
+  padding: 14px 12px 10px 20px; box-shadow: none;
+}
+body.chat-app .composer-box:hover { border-color: var(--border-strong); transform: none; }
+body.chat-app .composer-box:focus-within {
+  background: var(--surface); border-color: var(--border-strong); box-shadow: var(--shadow-sm);
+}
+body.chat-app .composer-input { font-size: 16px; }
+body.chat-app .composer-input:focus::placeholder { color: var(--text-subtle); }
+body.chat-app .composer-send {
+  width: 40px; height: 40px; background: var(--text); color: var(--surface); box-shadow: none;
+}
+body.chat-app .composer-send:hover:not(:disabled) { background: var(--text); filter: none; opacity: .85; transform: scale(1.05); box-shadow: none; }
+body.chat-app .composer-send:disabled { background: var(--surface-3); color: var(--text-subtle); opacity: .6; filter: none; }
+body.chat-app .enhance-button { border-radius: var(--radius-pill); border: 1px solid var(--border); background: transparent; }
+body.chat-app .enhance-button:hover:not(:disabled) { color: var(--text); border-color: var(--border-strong); background: var(--surface); }
+body.chat-app .composer-hint { text-align: center; font-size: 12px; }
+body.chat-app .error-panel { border-radius: 16px; }
+
+@media (max-width: 860px) {
+  body.chat-app .chat-toolbar, body.chat-app .chat-log, body.chat-app #chat-actions,
+  body.chat-app .composer { padding-inline: 16px; }
+  body.chat-app .chat-main > .empty-state { padding-inline: 16px; }
+  body.chat-app .chat-main > .empty-state .empty-title { font-size: 32px; }
+  body.chat-app .chat-layout { --sidebar-width: 264px; }
+}
+
+/* ---------- Chats history page: flat Gemini-style list ---------- */
+#chats-list { gap: 4px; }
+#chats-list .chat-row {
+  background: transparent; border: 1px solid transparent; border-radius: 12px;
+  box-shadow: none; padding: 12px 16px; min-height: 64px;
+}
+#chats-list .chat-row:hover {
+  background: var(--surface-2); border-color: transparent; box-shadow: none; transform: none;
+}
+#chats-list .chat-row-actions .icon-btn { border-radius: 50%; }
+#chats-list .chat-row-actions .icon-btn:hover { background: var(--surface-3); color: var(--text); }
+.chats-toolbar { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+
+/* Narrow screens: the toolbar holds five controls. Hide the duplicated
+   context meter (the same percentage is shown under the composer),
+   let the bar wrap, and keep the model chip from crowding the switch. */
+@media (max-width: 720px) {
+  body.chat-app .usage-slot { display: none; }
+}
+@media (max-width: 480px) {
+  body.chat-app .chat-toolbar { flex-wrap: wrap; gap: 4px; row-gap: 2px; padding-inline: 12px; }
+  body.chat-app .model-chip { max-width: 46vw; padding: 6px 10px; }
+  body.chat-app .model-chip-name { font-size: 14px; }
+  body.chat-app .switch-label { display: none; }
+  body.chat-app #chat-settings-button { font-size: 12px; padding: 0 10px; }
+}
