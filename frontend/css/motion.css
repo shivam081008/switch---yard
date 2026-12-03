@@ -1,31 +1,20 @@
-/* Motion + atmosphere: aurora field, grain, reveal, hover physics.
-   Loaded after components.css on every page. All animation respects
+/* Motion layer: reveal, hover physics, marquee, typing dots.
+   Flat and solid only — no aurora, no gradients. Loaded after
+   components.css on every page. All animation respects
    prefers-reduced-motion. No JS required for the base effects. */
-@keyframes sy-drift-a { from { transform: translate3d(-6%, -4%, 0) scale(1); } to { transform: translate3d(7%, 6%, 0) scale(1.18); } }
-@keyframes sy-drift-b { from { transform: translate3d(5%, 3%, 0) scale(1.1); } to { transform: translate3d(-7%, -6%, 0) scale(0.94); } }
 @keyframes sy-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-@keyframes sy-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes sy-shimmer-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 @keyframes sy-message-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes sy-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes sy-pop { 0% { opacity: 0; transform: scale(0.94) translateY(6px); } 100% { opacity: 1; transform: none; } }
-@keyframes sy-pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 60% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } }
+@keyframes sy-pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,118,110,.45); } 60% { box-shadow: 0 0 0 7px rgba(15,118,110,0); } }
 @keyframes sy-typing { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
 @keyframes sy-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes sy-spin-slow { to { transform: rotate(360deg); } }
-@keyframes sy-gradient-pan { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
 
-/* Ambient aurora behind the whole app. JS adds .sy-aurora to body; the
-   landing page also carries its own .aurora-field markup. */
-.sy-aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
-.sy-aurora i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
-.sy-aurora i:nth-child(1) { width: 46vmax; height: 46vmax; left: -12%; top: -18%; background: var(--aurora-1); animation: sy-drift-a 22s ease-in-out infinite alternate; }
-.sy-aurora i:nth-child(2) { width: 38vmax; height: 38vmax; right: -10%; top: 22%; background: var(--aurora-2); animation: sy-drift-b 26s ease-in-out infinite alternate; }
-.sy-aurora i:nth-child(3) { width: 30vmax; height: 30vmax; left: 34%; bottom: -20%; background: var(--aurora-3); animation: sy-drift-a 30s ease-in-out infinite alternate-reverse; }
-:root[data-theme="contrast"] .sy-aurora { display: none; }
-
-/* Film grain at 4% — the cheap Awwwards win, pointer-events none. */
+/* Film grain at 2.5% — subtle paper texture, pointer-events none. */
 body::after {
-  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .035;
+  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 :root[data-theme="contrast"] body::after { display: none; }
@@ -42,13 +31,8 @@ body::after {
 .sy-reveal-armed.is-visible[data-reveal="right"],
 .sy-reveal-armed.is-visible[data-reveal="zoom"] { transform: none; }
 
-/* Gradient headline text + animated gradient buttons. */
-.sy-gradient-text {
-  background: var(--gradient-text); background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: sy-gradient-pan 7s linear infinite;
-}
-.sy-shimmer { background-size: 200% 100%; animation: sy-shimmer 2.6s linear infinite; }
+/* Solid-colour loading shimmer: an opacity pulse, no gradient sweep. */
+.sy-shimmer { animation: sy-shimmer-pulse 1.8s ease-in-out infinite; }
 
 /* Only the newest message enters softly. Animating every .message would
    replay on each re-render (including while streaming). */
@@ -62,8 +46,8 @@ body::after {
 
 .status-dot[data-status="ready"], .status-dot[data-status="configured"] { animation: sy-pulse-dot 2.2s ease-out infinite; }
 
-/* Provider marquee on the landing page. */
-.sy-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+/* Provider marquee on the landing page. No edge fade (that was a gradient mask). */
+.sy-marquee { overflow: hidden; }
 .sy-marquee-track { display: flex; gap: 12px; width: max-content; animation: sy-marquee 30s linear infinite; }
 .sy-marquee:hover .sy-marquee-track { animation-play-state: paused; }
 
@@ -72,6 +56,6 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
-  .sy-aurora i, .sy-marquee-track, .sy-gradient-text { animation: none !important; }
+  .sy-marquee-track { animation: none !important; }
   .sy-reveal-armed { opacity: 1 !important; transform: none !important; }
 }

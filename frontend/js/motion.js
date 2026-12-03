@@ -1,4 +1,4 @@
-/* Switchyard motion layer: aurora, scroll reveal, tilt, header depth.
+/* Switchyard motion layer: scroll reveal, tilt, header depth.
    Progressive enhancement only — nothing here changes data or calls the
    backend. All effects are disabled under prefers-reduced-motion. */
 (function () {
@@ -11,15 +11,6 @@
   try {
     finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   } catch (error) { finePointer = false; }
-
-  function addAurora() {
-    if (document.querySelector(".sy-aurora")) return;
-    var field = document.createElement("div");
-    field.className = "sy-aurora";
-    field.setAttribute("aria-hidden", "true");
-    field.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
-    document.body.prepend(field);
-  }
 
   var observer = null;
   function armReveal(root) {
@@ -96,14 +87,13 @@
       window.requestAnimationFrame(function () {
         ticking = false;
         header.style.boxShadow = window.scrollY > 8
-          ? "0 10px 30px -14px rgba(76,29,149,.30), 0 1px 0 rgba(255,255,255,.35)"
+          ? "0 10px 30px -14px rgba(32,29,23,.25), 0 1px 0 rgba(0,0,0,.04)"
           : "";
       });
     }, { passive: true });
   }
 
   function start() {
-    addAurora();
     armReveal(document);
     addTilt(document);
     watchDynamic();
