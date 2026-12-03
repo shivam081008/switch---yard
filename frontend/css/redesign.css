@@ -433,7 +433,6 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
   --shadow-pop: 0 8px 24px -8px rgba(31,31,31,.18);
   --shadow-ring: 0 0 0 3px #e8f0fe;
   --scrollbar: #c7cbd1;
-  --chat-width: 768px;
   --gemini-user: #e9eef6;
   --gemini-hover: #e2e8f0;
   --gemini-active: #d3e3fd;
@@ -457,7 +456,6 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
   --shadow-pop: 0 18px 40px -14px rgba(0,0,0,.7);
   --shadow-ring: 0 0 0 3px #2d3a4a;
   --scrollbar: #5f6368;
-  --chat-width: 768px;
   --gemini-user: #33383f;
   --gemini-hover: #2a2b2d;
   --gemini-active: #303f52;
@@ -500,11 +498,12 @@ body.chat-app .chat-list-link.is-active .chat-list-title { color: var(--text); f
 body.chat-app .chat-list-title { font-size: 14px; }
 body.chat-app .archived-toggle:hover { color: var(--accent); }
 
-/* Centered 768px column: toolbar, log, actions, composer all share the
-   same side padding so everything lines up like Gemini. */
+/* Centred column: toolbar, log, actions, composer all share the
+   same side padding so everything lines up like Gemini. The width
+   follows the Display chat-width setting; see display.js. */
 body.chat-app .chat-toolbar {
   background: var(--surface); border-bottom: 0; box-shadow: none;
-  min-height: 52px; padding: 8px max(24px, calc((100% - 768px) / 2)); gap: 8px;
+  min-height: 52px; padding: 8px max(24px, calc((100% - var(--chat-width, 720px)) / 2)); gap: 8px;
 }
 body.chat-app .model-chip {
   border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent;
@@ -520,10 +519,10 @@ body.chat-app .model-chip::after {
 body.chat-app .model-chip-provider { font-size: 14px; }
 body.chat-app .model-chip-name { font-family: var(--font-sans); font-size: 15px; font-weight: 500; }
 body.chat-app .chat-log {
-  padding: 24px max(24px, calc((100% - 768px) / 2)) 16px;
+  padding: 24px max(24px, calc((100% - var(--chat-width, 720px)) / 2)) 16px;
   gap: 32px; background: var(--surface);
 }
-body.chat-app #chat-actions { padding: 0 max(24px, calc((100% - 768px) / 2)); }
+body.chat-app #chat-actions { padding: 0 max(24px, calc((100% - var(--chat-width, 720px)) / 2)); }
 body.chat-app #chat-actions > * { max-width: none; }
 
 /* Greeting: large, solid, left-aligned, vertically centred in the
@@ -536,7 +535,7 @@ body.chat-app .chat-main > .empty-state {
      clips the title off the top on short screens when they do not. */
   justify-content: center;
   justify-content: safe center;
-  padding: 0 max(24px, calc((100% - 768px) / 2)) 24px;
+  padding: 0 max(24px, calc((100% - var(--chat-width, 720px)) / 2)) 24px;
   border: 0; background: transparent; box-shadow: none; border-radius: 0;
   animation: none;
 }
@@ -551,7 +550,7 @@ body.chat-app .chat-log:empty { flex: 0 0 auto; padding-block: 0; }
 body.chat-app .message { max-width: none; }
 body.chat-app .message-user {
   background: var(--gemini-user, var(--accent-soft)); color: var(--text);
-  border-radius: 20px; padding: 12px 16px; max-width: min(75%, 600px);
+  border-radius: 20px; padding: 12px 16px; max-width: min(75%, 680px);
   box-shadow: none;
 }
 body.chat-app .message-user:hover { box-shadow: none; }
@@ -574,7 +573,7 @@ body.chat-app .markdown table { border-radius: 12px; }
 
 /* Pill composer: grey pill that turns white on focus, dark round send. */
 body.chat-app .composer {
-  padding: 0 max(24px, calc((100% - 768px) / 2)) 20px; background: var(--surface);
+  padding: 0 max(24px, calc((100% - var(--chat-width, 720px)) / 2)) 12px; background: var(--surface);
 }
 body.chat-app .composer-box {
   border-radius: 28px; background: var(--surface-2); border: 1px solid var(--border);

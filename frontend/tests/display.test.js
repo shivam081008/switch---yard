@@ -43,7 +43,7 @@ test("the four chat widths map to a max width variable", () => {
   assert.deepEqual(CHAT_WIDTHS, ["narrow", "default", "wide", "full"]);
   assert.equal(chatWidthFor("narrow"), "560px");
   assert.equal(chatWidthFor("full"), "100%");
-  assert.equal(chatWidthFor("nonsense"), "720px");
+  assert.equal(chatWidthFor("nonsense"), "880px");
 });
 
 test("applyDisplay writes the variables and data attributes", () => {
@@ -96,7 +96,7 @@ test("reset restores and applies the default display settings", () => {
     letterSpacing: "default",
   });
   assert.equal(documentRef.variables["--font-scale"], "1");
-  assert.equal(documentRef.variables["--chat-width"], "720px");
+  assert.equal(documentRef.variables["--chat-width"], "880px");
   assert.equal(documentRef.documentElement.dataset.compact, "false");
 });
 

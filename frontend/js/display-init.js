@@ -16,8 +16,8 @@
   };
   var CHAT_WIDTHS = {
     narrow: "560px",
-    default: "720px",
-    wide: "860px",
+    default: "880px",
+    wide: "1024px",
     full: "100%",
   };
   var settings = null;
