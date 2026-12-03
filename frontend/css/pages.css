@@ -150,6 +150,12 @@ body.sidebar-collapsed .chat-layout {
   display: none;
 }
 
+/* The toggle is the way back in once the list is collapsed: it stays in the
+   toolbar when the sidebar (and its own collapse button) is hidden. */
+body.sidebar-collapsed .sidebar-toggle {
+  display: inline-flex;
+}
+
 .model-chip {
   display: inline-flex;
   align-items: center;

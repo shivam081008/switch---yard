@@ -1622,10 +1622,11 @@ body {
   top: 0;
   bottom: 0;
   left: var(--sidebar-width, 264px);
-  width: 6px;
+  width: 12px;
   transform: translateX(-50%);
   cursor: col-resize;
   background: transparent;
+  touch-action: none;
 }
 
 body.sidebar-collapsed .sidebar-resizer { display: none; }
@@ -1638,7 +1639,7 @@ body.sidebar-collapsed .sidebar-resizer { display: none; }
 
 .sidebar-resizer-grip {
   position: absolute;
-  inset: 40% 2px;
+  inset: 40% 5px;
   border-left: 2px solid var(--border-strong);
 }
 

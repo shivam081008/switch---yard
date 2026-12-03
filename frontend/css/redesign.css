@@ -466,7 +466,6 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 
 /* Slim flat header on the chat page; navigation stays. */
 body.chat-app .site-header { background: var(--surface); box-shadow: none; border-bottom: 1px solid var(--border); }
-body.chat-app .chat-layout { --sidebar-width: 280px; }
 
 /* Sidebar: flat blue-grey, pill New chat, pill chat list. */
 body.chat-app .chat-sidebar {
@@ -602,7 +601,6 @@ body.chat-app .error-panel { border-radius: 16px; }
   body.chat-app .composer { padding-inline: 16px; }
   body.chat-app .chat-main > .empty-state { padding-inline: 16px; }
   body.chat-app .chat-main > .empty-state .empty-title { font-size: 32px; }
-  body.chat-app .chat-layout { --sidebar-width: 264px; }
 }
 
 /* ---------- Chats history page: flat Gemini-style list ---------- */

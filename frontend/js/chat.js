@@ -1937,13 +1937,6 @@ function bindChrome() {
       renderSidebar();
     });
   }
-  const sidebarToggle = qs("#sidebar-toggle");
-  if (sidebarToggle) {
-    sidebarToggle.addEventListener("click", () => {
-      const open = document.body.classList.toggle("sidebar-open");
-      sidebarToggle.setAttribute("aria-expanded", String(open));
-    });
-  }
   bindChatListKeys();
   const searchInput = qs("#chat-search");
   document.addEventListener("keydown", (event) => {
