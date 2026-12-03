@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import Settings, get_settings
@@ -109,16 +110,35 @@ def configure_logging(settings: Settings) -> None:
     logging.getLogger("uvicorn.access").disabled = True
 
 
+_PAGE_RENDER_CACHE: dict[tuple[str, str, str, str], tuple[int, str]] = {}
+
+
 def render_page(settings: Settings, name: str) -> str:
     path: Path = settings.frontend_dir / name
     if not path.is_file():
         return FALLBACK_404
+    # The rendered text only depends on the file, its mtime, and the three
+    # settings values substituted into it. Cache on all four so an edit to
+    # any frontend file (which changes asset_version) re-renders, while
+    # repeat requests for an unchanged page skip the disk read entirely.
+    key = (str(path), settings.asset_version, settings.site_url, settings.version)
+    try:
+        mtime = path.stat().st_mtime_ns
+    except OSError:
+        mtime = 0
+    cached = _PAGE_RENDER_CACHE.get(key)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
     text = path.read_text(encoding="utf-8")
-    return (
+    rendered = (
         text.replace("ASSET_VERSION", settings.asset_version)
         .replace("SITE_URL", settings.site_url)
         .replace("APP_VERSION", settings.version)
     )
+    if len(_PAGE_RENDER_CACHE) > 64:
+        _PAGE_RENDER_CACHE.clear()
+    _PAGE_RENDER_CACHE[key] = (mtime, rendered)
+    return rendered
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -193,6 +213,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(summarize.router, prefix="/api")
     app.include_router(enhance.router, prefix="/api")
 
+    # GZip first in code = innermost, so SecurityHeaders (outermost) still
+    # sets cache/security headers on the compressed response. Starlette
+    # excludes text/event-stream by default, so chat streaming is untouched,
+    # and already-compressed fonts/images are skipped too.
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.add_middleware(SlowAPIMiddleware)
     app.add_middleware(BodySizeLimitMiddleware, settings=settings)
     if settings.allowed_hosts != ("*",):

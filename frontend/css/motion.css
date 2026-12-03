@@ -59,3 +59,41 @@ body::after {
   .sy-marquee-track { animation: none !important; }
   .sy-reveal-armed { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---- v5: smooth scrolling, progress bar, header shrink, entrances ---- */
+html { scroll-behavior: smooth; }
+
+/* Scroll progress: a 3px solid accent bar, driven by transform only. */
+.sy-progress {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  width: 100%; height: 3px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center; pointer-events: none;
+}
+
+/* Header compacts slightly once the page scrolls. */
+.header-inner { transition: height var(--dur) var(--ease); }
+.site-header.is-scrolled .header-inner, .pub-header.is-scrolled .header-inner { height: 52px; }
+
+/* Hero entrance: copy and figure rise in sequence once motion.js is
+   ready. Gated on .sy-motion-ready so a failed script never hides text. */
+.sy-motion-ready .hero-copy > * { animation: sy-rise 560ms var(--ease-out) both; }
+.sy-motion-ready .hero-copy > *:nth-child(2) { animation-delay: 80ms; }
+.sy-motion-ready .hero-copy > *:nth-child(3) { animation-delay: 160ms; }
+.sy-motion-ready .hero-copy > *:nth-child(4) { animation-delay: 240ms; }
+.sy-motion-ready .hero-figure { animation: sy-rise 640ms var(--ease-out) 120ms both; }
+
+/* FAQ answers fade in when a card opens. */
+details.faq-item[open] > p { animation: sy-rise 240ms var(--ease-out) both; }
+
+/* Press feedback on every button, transform only. */
+.btn:active { transform: scale(.97); }
+
+/* The failover line in the hero mock gently pulses. */
+.mock-switch { animation: sy-shimmer-pulse 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sy-progress { display: none; }
+  .sy-motion-ready .hero-copy > *, .sy-motion-ready .hero-figure,
+  details.faq-item[open] > p, .mock-switch { animation: none; }
+}

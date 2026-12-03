@@ -142,6 +142,7 @@ async function paintImages() {
     const image = document.createElement("img");
     image.alt = record.prompt ? String(record.prompt).slice(0, 120) : t("app.images.alt");
     image.loading = "lazy";
+    image.decoding = "async";
     if (record.blob instanceof Blob) image.src = URL.createObjectURL(record.blob);
     strip.append(image);
   }
