@@ -181,7 +181,7 @@ export const COMMANDS = [
     keywords: ["new", "chat", "start", "conversation"],
     shortcut: SHORTCUT_NEW_CHAT,
     group: "group.chat",
-    run: () => window.location.assign("/?new=1"),
+    run: () => window.location.assign("/app/chat?new=1"),
   },
   {
     id: "chat.open",

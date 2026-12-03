@@ -59,7 +59,7 @@ function exportDialog(chat, renderChats) {
 
 async function writeExport(chat, format) {
   if (format === "pdf") {
-    window.location.assign(`/?chat=${encodeURIComponent(chat.id)}&print=1`);
+    window.location.assign(`/app/chat?chat=${encodeURIComponent(chat.id)}&print=1`);
     return;
   }
   if (format === "text") {
@@ -304,7 +304,7 @@ function renderList() {
         el("div", { class: "chat-row-main" }, [
           el(
             "a",
-            { class: "chat-row-title", href: `/?chat=${encodeURIComponent(chat.id)}` },
+            { class: "chat-row-title", href: `/app/chat?chat=${encodeURIComponent(chat.id)}` },
             [
               chat.pinned ? icon("pin", { size: 11, className: "pin-mark" }) : null,
               el("span", { text: chat.title }),
@@ -603,7 +603,7 @@ async function init() {
     });
   }
   const newButton = qs("#chats-new");
-  if (newButton) newButton.addEventListener("click", () => window.location.assign("/?new=1"));
+  if (newButton) newButton.addEventListener("click", () => window.location.assign("/app/chat?new=1"));
   const head = qs(".page-head");
   if (head) {
     const allButton = el("button", {

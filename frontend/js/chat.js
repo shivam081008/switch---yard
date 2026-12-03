@@ -644,6 +644,31 @@ async function pickVersion(message, direction) {
   renderMessages();
 }
 
+function switchToChat(chat) {
+  if (state.streaming) {
+    showToast(t("chat.toast.stopFirst"), { kind: "warn" });
+    return;
+  }
+  if (state.chat && state.chat.id === chat.id) return;
+  state.chat = chat;
+  state.lastFailure = null;
+  state.thresholdNotice = "";
+  resetEnhance();
+  if (state.image) state.image.reset();
+  area().set(ACTIVE_CHAT_KEY, chat.id);
+  document.title = t("app.title.chatNamed", { title: chat.title });
+  const url = new URL(window.location.href);
+  url.searchParams.set("chat", chat.id);
+  url.searchParams.delete("new");
+  window.history.replaceState({}, "", url);
+  renderMessages();
+  renderSidebar();
+  renderModelButton();
+  refreshUsageReadout();
+  const input = qs("#composer-input");
+  if (input) input.focus();
+}
+
 function chatListItem(chat) {
   const isActive = Boolean(state.chat && state.chat.id === chat.id);
   const menuButton = el(
@@ -681,7 +706,7 @@ function chatListItem(chat) {
     "a",
     {
       class: `chat-list-link${isActive ? " is-active" : ""}`,
-      href: `/?chat=${encodeURIComponent(chat.id)}`,
+      href: `/app/chat?chat=${encodeURIComponent(chat.id)}`,
       "aria-current": isActive ? "true" : null,
       "data-chat-id": chat.id,
       tabindex: isActive ? "0" : "-1",
@@ -697,6 +722,11 @@ function chatListItem(chat) {
       }),
     ]
   );
+
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    switchToChat(chat);
+  });
 
   return el("li", { class: "chat-list-item" }, [
     el("div", { class: "chat-list-row" }, [link, menuButton]),
@@ -2349,7 +2379,8 @@ async function init() {
 
   const params = new URLSearchParams(window.location.search);
   const isNew = params.get("new") === "1";
-  const wanted = params.get("chat");
+  const pathMatch = window.location.pathname.match(/^\/app\/chat\/([^/?#]+)/);
+  const wanted = params.get("chat") || (pathMatch ? decodeURIComponent(pathMatch[1]) : null);
   const seededPrompt = params.get("prompt");
   if (seededPrompt && state.image) {
     state.image.setMode("image");

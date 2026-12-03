@@ -89,7 +89,7 @@ function tile(record) {
     openLightbox(list, Math.max(0, index), {
       onDownload: (item, number) => downloadRecord(item, number),
       onUsePrompt: (item) => {
-        window.location.assign(`/?new=1&prompt=${encodeURIComponent(item.prompt)}`);
+        window.location.assign(`/app/chat?new=1&prompt=${encodeURIComponent(item.prompt)}`);
       },
     });
   });
